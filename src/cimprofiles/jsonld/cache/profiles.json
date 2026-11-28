@@ -5,6 +5,9 @@
     "conventions": {
       "si": [
         "https://pnnl-cim-tools.github.io/CIM-Profiles/cgmes_2_4_0/0.2.0/units-si.jsonld"
+      ],
+      "cgmes": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cgmes_2_4_0/0.2.0/units-cgmes.jsonld"
       ]
     },
     "version": "0.2.0"

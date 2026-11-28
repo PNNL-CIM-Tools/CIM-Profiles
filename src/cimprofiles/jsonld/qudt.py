@@ -26,7 +26,7 @@ QUDT_UNITS = {
     'MegaW-PER-HZ': 'MWPerHz',                 # CGMES
     'W-PER-M2': 'WPerm2',
     # voltage and current
-    'V': 'V', 'KiloV': 'kV', 'MegaV': 'MV', 'A': 'A',
+    'MilliV': 'mV', 'V': 'V', 'KiloV': 'kV', 'MegaV': 'MV', 'A': 'A',
     'V-PER-V-A_Reactive': 'VPerVAr', 'KiloV-PER-V-A_Reactive': 'kVPerVAr',  # CGMES
     # impedance and admittance
     'OHM': 'ohm', 'OHM-PER-M': 'ohmPerm', 'S': 'S', 'S-PER-M': 'SPerm',

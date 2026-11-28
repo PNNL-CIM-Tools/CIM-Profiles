@@ -120,14 +120,14 @@
     "gad:Frame.PerimeterBoundaries": {
       "@type": "@id"
     },
-    "gad:Frame.fidelityTier": {
-      "@type": "xsd:integer"
-    },
     "gad:FrameModel.PerimeterBoundaryModels": {
       "@type": "@id"
     },
     "gad:FrameModel.RepresentedFrame": {
       "@type": "@id"
+    },
+    "gad:FrameModel.fidelityTier": {
+      "@type": "xsd:integer"
     },
     "gad:FrameworkEdition.IncludedBoundaries": {
       "@type": "@id"

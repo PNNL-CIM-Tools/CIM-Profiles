@@ -24860,23 +24860,6 @@ class Frame(MetaThing):
     Frame and therefore be located by a same query.
     '''
 
-    fidelityTier: Optional[int] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': True,
-        })
-    '''
-    Describes the level of modeling fidelity and aggregation used to describe
-    a specific frame representation. Depending on exchange needs, frames
-    with varying fidelity (e.g. positive sequence vs phase unbalanced)
-    can be exchanged
-    '''
-    
     EdgeModels: list[EdgeModel] = field(
         default_factory=list,
         metadata={
@@ -26376,6 +26359,23 @@ class FrameModel(GridModel):
     models.
     '''
 
+    fidelityTier: Optional[int] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': True,
+        })
+    '''
+    Describes the level of modeling fidelity and aggregation used to describe
+    a specific frame representation. Depending on exchange needs, frames
+    with varying fidelity (e.g. positive sequence vs phase unbalanced)
+    can be exchanged
+    '''
+    
     PerimeterBoundaryModels: list[BoundaryModel] = field(
         default_factory=list,
         metadata={
