@@ -1870,21 +1870,6 @@
       "qudt:hasQuantityKind": "cim:PerCent"
     },
     {
-      "@id": "cim:StatCom.maxNegativePower",
-      "qudt:hasUnit": "unit:KiloW",
-      "qudt:hasQuantityKind": "cim:ActivePower"
-    },
-    {
-      "@id": "cim:StatCom.maxPositivePower",
-      "qudt:hasUnit": "unit:KiloW",
-      "qudt:hasQuantityKind": "cim:ActivePower"
-    },
-    {
-      "@id": "cim:StatCom.p",
-      "qudt:hasUnit": "unit:KiloW",
-      "qudt:hasQuantityKind": "cim:ActivePower"
-    },
-    {
       "@id": "cim:StatComInfo.maxNegativeMW",
       "qudt:hasUnit": "unit:KiloW",
       "qudt:hasQuantityKind": "cim:ActivePower"
@@ -2450,6 +2435,11 @@
       "qudt:hasQuantityKind": "cim:Frequency"
     },
     {
+      "@id": "cim:Vehicle.odometerReading",
+      "qudt:hasUnit": "unit:M",
+      "qudt:hasQuantityKind": "cim:Length"
+    },
+    {
       "@id": "cim:VoltageAngleLimit.normalValue",
       "qudt:hasUnit": "unit:DEG",
       "qudt:hasQuantityKind": "cim:AngleDegrees"
@@ -2468,6 +2458,21 @@
       "@id": "cim:VoltageLimit.value",
       "qudt:hasUnit": "unit:V",
       "qudt:hasQuantityKind": "cim:Voltage"
+    },
+    {
+      "@id": "cim:Weight.maxWeight",
+      "qudt:hasUnit": "unit:KiloGM",
+      "qudt:hasQuantityKind": "cim:Mass"
+    },
+    {
+      "@id": "cim:Weight.minWeight",
+      "qudt:hasUnit": "unit:KiloGM",
+      "qudt:hasQuantityKind": "cim:Mass"
+    },
+    {
+      "@id": "cim:Weight.weight",
+      "qudt:hasUnit": "unit:KiloGM",
+      "qudt:hasQuantityKind": "cim:Mass"
     },
     {
       "@id": "cim:WireInfo.coreRadius",

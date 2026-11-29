@@ -2304,6 +2304,65 @@ class EarthModelKind(Enum):
     def __maxOccurs__(self):
         return 'unbounded'
     
+@stereotype(CIMStereotype.enumeration)
+class FACTSDeviceKind(Enum):
+    '''
+    Kind of FACTS device.
+    '''
+
+    statcom = 'statcom'
+    '''
+    Static synchronous compensator.
+    '''
+    
+    svc = 'svc'
+    '''
+    Static VAr compensator.
+    '''
+    
+    tcpar = 'tcpar'
+    '''
+    Thyristor-controlled phase-angle regulator.
+    '''
+    
+    tcsc = 'tcsc'
+    '''
+    Thyristor-controlled series capacitor.
+    '''
+    
+    tcvl = 'tcvl'
+    '''
+    Thyristor-controlled voltage limiter.
+    '''
+    
+    tsbr = 'tsbr'
+    '''
+    Thyristor-switched braking resistor.
+    '''
+    
+    tssc = 'tssc'
+    '''
+    Thyristor-switched series capacitor.
+    '''
+    
+    upfc = 'upfc'
+    '''
+    Unified power flow controller.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'InfAssets'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
 @stereotype(CIMStereotype.CIMDatatype)
 @dataclass(repr=False, eq=False)
 class Force(CIMUnit):
@@ -3658,6 +3717,49 @@ class Asset(IdentifiedObject):
     Reason asset retired.
     '''
     
+    Ownerships: list[Ownership] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'Ownership.Asset',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    All ownerships of this asset.
+    '''
+    
+    Warranty: list[Warranty] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'Warranty.Asset',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    '''
+    
+    Weight: list[Weight] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'Weight.Asset',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    '''
+    
     AssetContainer: Optional[AssetContainer] = field(
         default=None,
         metadata={
@@ -4374,6 +4476,33 @@ class AssetRequirement(IdentifiedObject):
     It is related to AssetInfo.
     '''
 
+    Weight: list[Weight] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'Weight.AssetSpecification',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Assets'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
     type: Optional[str] = field(
         default=None,
         metadata={
@@ -4401,19 +4530,6 @@ class AssetRequirement(IdentifiedObject):
         })
     '''
     '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Assets'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
     
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
@@ -7368,7 +7484,7 @@ class BatteryInfo(DCConductingAssetInfo):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['enumeration', 'GridAPPSD', 'Attribute'],
+        'stereotypes': ['GridAPPSD', 'enumeration', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://gridappsd.org/CIM/extension#',
@@ -8189,6 +8305,20 @@ class FACTSDevice(Asset):
     FACTS device asset.
     '''
 
+    kind: Optional[ FACTSDeviceKind ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['enumeration', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Kind of FACTS device.
+    '''
+    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -14472,6 +14602,21 @@ class Ownership(IdentifiedObject):
     Share of this ownership.
     '''
     
+    Asset: Optional[Asset] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'Asset.Ownerships',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Asset that is object of this ownership.
+    '''
+    
     AssetOwner: Optional[AssetOwner] = field(
         default=None,
         metadata={
@@ -14481,7 +14626,7 @@ class Ownership(IdentifiedObject):
         'maxOccurs': '1',
         'inverse': 'AssetOwner.Ownerships',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': False,
+        'serialize': True,
         })
     '''
     Asset owner that is subject in this ownership.
@@ -29264,73 +29409,6 @@ class Specimen(IdentifiedObject):
     
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class StatCom(Equipment):
-    '''
-    StatCom - Static Synchronous Compensator High speed continuous reactor
-    and capacitor.
-    '''
-
-    maxNegativePower: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    If an active power source is available in the STATCOM, the Maximum
-    MW that the STATCOM can absorb from the grid.
-    '''
-    
-    maxPositivePower: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    If an active power source is available in the STATCOM, the Maximum
-    MW that the STATCOM can provide to the grid
-    '''
-    
-    p: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Active power injection. Load sign convention is used, i.e. positive
-    sign means flow out from a node.
-    Starting value for a steady state solution.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Assets'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
 class StatComInfo(FACTSInfo):
     '''
     StatCom - Static Synchronous Compensator High speed continuous reactor
@@ -35230,6 +35308,20 @@ class Tool(Asset):
     Tool asset.
     '''
 
+    lastCalibrationDate: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    (if applicable) Date the tool was last calibrated.
+    '''
+    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -38139,30 +38231,6 @@ class ImpedanceLossTest(TransformerTest):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.ShadowExtension)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class NoLoadTest(TransformerTest):
-    '''
-    No-load test results determine core admittance parameters. They include
-    exciting current and core loss measurements from applying voltage to one
-    winding. The excitation may be positive sequence or zero sequence. The
-    test may be repeated at different voltages to measure saturation.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'AssetInfo'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.ToBeDeleted)
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
@@ -38191,50 +38259,6 @@ class OpenCircuitTest(TransformerTest):
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
 class RatioPolarityTest(TransformerTest):
-    '''
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://gridappsd.org/CIM/extension#'
-    @property
-    def __package__(self):
-        return 'AssetEXT'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.ToBeDeleted)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class ShortCircuitTest(TransformerTest):
-    '''
-    Short-circuit test results determine mesh impedance parameters. They include
-    load losses and leakage impedances. For three-phase windings, the excitation
-    can be a positive sequence (the default) or a zero sequence. There shall
-    be at least one grounded winding.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'AssetInfo'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.GridAPPSD)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class ShortCircuitWithstandTest(TransformerTest):
     '''
     '''
 
@@ -38830,6 +38854,48 @@ class UndergroundStructure(Structure):
     Underground structure.
     '''
 
+    hasVentilation: Optional[bool] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    True if vault is ventilating.
+    '''
+    
+    sealingWarrantyExpiresDate: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Date sealing warranty expires.
+    '''
+    
+    kind: Optional[ UndergroundStructureKind ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['enumeration', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    True if vault is ventilating.
+    '''
+    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -39166,6 +39232,49 @@ class Vehicle(Asset):
     Vehicle asset.
     '''
 
+    odometerReadDateTime: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Date and time the last odometer reading was recorded.
+    '''
+    
+    odometerReading: Optional[ Length ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Odometer reading of this vehicle as of the 'odometerReadingDateTime'.
+    Refer to associated ActivityRecords for earlier readings.
+    '''
+    
+    usageKind: Optional[ VehicleUsageKind ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['enumeration', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Kind of usage of the vehicle.
+    '''
+    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -39338,6 +39447,45 @@ class ElectricVehicleInfo(VehicleInfo):
     @property
     def __package__(self):
         return 'AssetInfoEXT'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.enumeration)
+class VehicleUsageKind(Enum):
+    '''
+    Usage of a vehicle.
+    '''
+
+    contractor = 'contractor'
+    '''
+    Contractor vehicle.
+    '''
+    
+    crew = 'crew'
+    '''
+    Crew vehicle.
+    '''
+    
+    other = 'other'
+    '''
+    Other vehicle.
+    '''
+    
+    user = 'user'
+    '''
+    User vehicle.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Work'
     @property
     def __minOccurs__(self):
         return '0'
@@ -39768,6 +39916,76 @@ class Warranty(IdentifiedObject):
     but may also cover physical abuse.
     '''
 
+    guaranteeDate: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Guarantee date.
+    '''
+    
+    isInherited: Optional[bool] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    True if the item is inherited
+    '''
+    
+    isPassOn: Optional[bool] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    True if the item is a pass on
+    '''
+    
+    warrantyEndDateTime: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Date and time warranty on asset expires.
+    '''
+    
+    Asset: Optional[Asset] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'Asset.Warranty',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -39790,12 +40008,150 @@ class Weight(IdentifiedObject):
     and multipliers are specified per dimension.
     '''
 
+    otherKind: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Other kind if "kind" field is populated with "other"
+    '''
+    
+    kind: Optional[ WeightKind ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['enumeration', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Kind weight
+    '''
+    
+    maxWeight: Optional[ Mass ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Max weight
+    '''
+    
+    minWeight: Optional[ Mass ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Minimum weight
+    '''
+    
+    weight: Optional[ Mass ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Weight
+    '''
+    
+    Asset: Optional[Asset] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'Asset.Weight',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
+    AssetSpecification: Optional[AssetRequirement] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'AssetRequirement.Weight',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
     @property
     def __package__(self):
         return 'BIM'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.enumeration)
+class WeightKind(Enum):
+    '''
+    Kind of weight
+    '''
+
+    empty = 'empty'
+    '''
+    Net weight without medium filled such as transmission transformer without
+    oil filled.
+    '''
+    
+    installed = 'installed'
+    '''
+    Total weight at installation
+    '''
+    
+    other = 'other'
+    '''
+    Other
+    '''
+    
+    transportation = 'transportation'
+    '''
+    Transportation weight
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Assets'
     @property
     def __minOccurs__(self):
         return '0'

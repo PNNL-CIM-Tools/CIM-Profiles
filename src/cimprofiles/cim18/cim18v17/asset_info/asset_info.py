@@ -4492,7 +4492,7 @@ class BatteryInfo(DCConductingAssetInfo):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['enumeration', 'GridAPPSD', 'Attribute'],
+        'stereotypes': ['GridAPPSD', 'enumeration', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://gridappsd.org/CIM/extension#',
@@ -6822,30 +6822,6 @@ class ImpedanceLossTest(TransformerTest):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.ShadowExtension)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class NoLoadTest(TransformerTest):
-    '''
-    No-load test results determine core admittance parameters. They include
-    exciting current and core loss measurements from applying voltage to one
-    winding. The excitation may be positive sequence or zero sequence. The
-    test may be repeated at different voltages to measure saturation.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'AssetInfo'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.ToBeDeleted)
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
@@ -6874,50 +6850,6 @@ class OpenCircuitTest(TransformerTest):
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
 class RatioPolarityTest(TransformerTest):
-    '''
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://gridappsd.org/CIM/extension#'
-    @property
-    def __package__(self):
-        return 'AssetEXT'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.ToBeDeleted)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class ShortCircuitTest(TransformerTest):
-    '''
-    Short-circuit test results determine mesh impedance parameters. They include
-    load losses and leakage impedances. For three-phase windings, the excitation
-    can be a positive sequence (the default) or a zero sequence. There shall
-    be at least one grounded winding.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'AssetInfo'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.GridAPPSD)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class ShortCircuitWithstandTest(TransformerTest):
     '''
     '''
 

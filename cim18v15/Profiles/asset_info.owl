@@ -55,6 +55,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-6f31">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>coreType</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#ReactorCoreKind"/>
@@ -271,6 +272,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-6f5b">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>capacitorRackType</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#CapacitorRackKind"/>
@@ -310,6 +312,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-6f63">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>formType</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#MeterFormKind"/>
@@ -327,6 +330,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-6f67">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#compound"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>quantity</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#StringQuantity"/>
@@ -382,6 +386,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-6f73">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>insulationKind</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#BushingInsulationKind"/>
@@ -398,6 +403,7 @@
     <owl:onProperty rdf:resource="http://gridappsd.org/CIM/extension#ElectricVehicleInfo.BatteryInfo"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-6f77">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>BatteryInfo</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#BatteryInfo"/>
@@ -480,6 +486,7 @@
     <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.AssetInfo"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-6f87">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#shadowextension"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>AssetInfo</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetInfo"/>
@@ -574,6 +581,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-6f99">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>outerJacketKind</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#CableOuterJacketKind"/>
@@ -668,6 +676,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-6fab">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>phaseCount</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#PhaseCountKind"/>
@@ -970,6 +979,7 @@
     <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#CatalogAssetType.AssetInfo"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-6fe7">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#shadowextension"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>AssetInfo</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetInfo"/>
@@ -1250,6 +1260,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7020">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>interruptingMedium</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#InterruptingMediumKind"/>
@@ -1335,6 +1346,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7032">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>insulationMedium</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#ReactorInsulationMediumKind"/>
@@ -1395,6 +1407,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7040">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>shieldMaterial</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#CableShieldMaterialKind"/>
@@ -1604,6 +1617,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7068">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#compound"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>rated10PctVoltTime</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#TimeInterval"/>
@@ -1621,6 +1635,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-706c">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>material</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#WireMaterialKind"/>
@@ -2047,6 +2062,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-70bf">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>wireConstructionKind</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#WireConstructionKind"/>
@@ -2064,6 +2080,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-70c3">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>kind</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#MediumKind"/>
@@ -2340,6 +2357,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-70f9">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>kind</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#CompositeSwitchKind"/>
@@ -2402,6 +2420,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7105">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>kind</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetKind"/>
@@ -2452,6 +2471,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-710f">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>insulationMaterial</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#WireInsulationKind"/>
@@ -2469,6 +2489,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7113">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>connectorType</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#ConnectorTypeKind"/>
@@ -2534,6 +2555,7 @@
     <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetInfoComponent.ChildAssetInfo"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7121">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#shadowextension"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>ChildAssetInfo</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetInfo"/>
@@ -2562,6 +2584,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7127">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>technology</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#ComTechnologyKind"/>
@@ -2579,6 +2602,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-712b">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>circulationAndCoolingType</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#CirculationAndCoolingKind"/>
@@ -2602,6 +2626,7 @@
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7130">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#add"/>
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>wireConstructionKind</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#WireConstructionKind"/>
@@ -2850,6 +2875,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7162">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>direction</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#ComDirectionKind"/>
@@ -2916,6 +2942,7 @@
     <owl:onProperty rdf:resource="http://gridappsd.org/CIM/extension#ChargingStation.ChargingConnector"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7170">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>ChargingConnector</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#ChargingConnectorInfo"/>
@@ -2999,6 +3026,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7180">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>constructionKind</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#CableConstructionKind"/>
@@ -3115,6 +3143,7 @@
     <owl:onProperty rdf:resource="http://gridappsd.org/CIM/extension#BundleConfiguration.WireInfo"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7198">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#shadowextension"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>WireInfo</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#WireInfo"/>
@@ -3320,6 +3349,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-71c0">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>oilPreservationType</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#OilPreservationKind"/>
@@ -3408,6 +3438,7 @@
     <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetInfoComponent.ParentAssetInfo"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-71d2">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#shadowextension"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>ParentAssetInfo</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetInfo"/>
@@ -3458,6 +3489,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-71dc">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>dischargeResistorType</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#DischargeResistorKind"/>
@@ -3630,6 +3662,8 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-71ff">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>batteryType</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#BatteryTypeKind"/>
@@ -3669,6 +3703,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7207">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>mechanismKind</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#OperatingMechanismKind"/>
@@ -3746,6 +3781,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7217">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>fusingType</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#CapacitorCanFusingKind"/>
@@ -4258,6 +4294,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7279">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>evType</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#EVTypeKind"/>
@@ -4544,6 +4581,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-72b1">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>terminalConnectionType</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#TerminalConnectionKind"/>
@@ -4588,6 +4626,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-72ba">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>svcReactiveControlType</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#SVCReactiveControlKind"/>
@@ -4638,6 +4677,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-72c4">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>phaseCode</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#PhaseCode"/>
@@ -4810,6 +4850,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-72e7">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>kind</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#MarineStructureKind"/>
@@ -4882,6 +4923,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-72f5">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>kind</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#AgentRoleKind"/>
@@ -9316,14 +9358,6 @@
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#MultiCoreCableInfo"/>
     <rdfs:subClassOf rdf:resource="#CableInfo"/>
   </rdf:Description>
-  <rdf:Description rdf:about="#NoLoadTest">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#concrete"/>
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#shadowextension"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label>NoLoadTest</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#NoLoadTest"/>
-    <rdfs:subClassOf rdf:resource="#TransformerTest"/>
-  </rdf:Description>
   <rdf:Description rdf:about="#OilPreservationKind">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
@@ -9770,22 +9804,6 @@
     <rdfs:subClassOf rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7240"/>
     <rdfs:subClassOf rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7242"/>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#ShortCircuitResponse"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="#ShortCircuitTest">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#concrete"/>
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#tobedeleted"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label>ShortCircuitTest</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#ShortCircuitTest"/>
-    <rdfs:subClassOf rdf:resource="#TransformerTest"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="#ShortCircuitWithstandTest">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#concrete"/>
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label>ShortCircuitWithstandTest</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#ShortCircuitWithstandTest"/>
-    <rdfs:subClassOf rdf:resource="#TransformerTest"/>
   </rdf:Description>
   <rdf:Description rdf:about="#ShuntCapacitorInfo">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#concrete"/>

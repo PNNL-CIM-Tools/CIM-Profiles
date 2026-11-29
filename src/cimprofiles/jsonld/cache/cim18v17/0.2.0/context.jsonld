@@ -2192,6 +2192,9 @@
     "cim:DuctBank.circuitCount": {
       "@type": "xsd:integer"
     },
+    "cim:FACTSDevice.kind": {
+      "@type": "@id"
+    },
     "cim:Guy.OverheadStructure": {
       "@type": "@id"
     },
@@ -2227,6 +2230,12 @@
     },
     "cim:MarineStructure.hasTemperatureMeasurement": {
       "@type": "xsd:boolean"
+    },
+    "cim:Ownership.Asset": {
+      "@type": "@id"
+    },
+    "cim:Ownership.AssetOwner": {
+      "@type": "@id"
     },
     "cim:Ownership.share": {
       "@type": "xsd:float"
@@ -2303,15 +2312,6 @@
     "cim:Specimen.specimenToLabDateTime": {
       "@type": "xsd:dateTime"
     },
-    "cim:StatCom.maxNegativePower": {
-      "@type": "xsd:float"
-    },
-    "cim:StatCom.maxPositivePower": {
-      "@type": "xsd:float"
-    },
-    "cim:StatCom.p": {
-      "@type": "xsd:float"
-    },
     "cim:Streetlight.Pole": {
       "@type": "@id"
     },
@@ -2341,6 +2341,60 @@
     },
     "cim:Structure.weedRemovedDate": {
       "@type": "xsd:date"
+    },
+    "cim:Tool.lastCalibrationDate": {
+      "@type": "xsd:date"
+    },
+    "cim:UndergroundStructure.hasVentilation": {
+      "@type": "xsd:boolean"
+    },
+    "cim:UndergroundStructure.kind": {
+      "@type": "@id"
+    },
+    "cim:UndergroundStructure.sealingWarrantyExpiresDate": {
+      "@type": "xsd:date"
+    },
+    "cim:Vehicle.odometerReadDateTime": {
+      "@type": "xsd:dateTime"
+    },
+    "cim:Vehicle.odometerReading": {
+      "@type": "xsd:float"
+    },
+    "cim:Vehicle.usageKind": {
+      "@type": "@id"
+    },
+    "cim:Warranty.Asset": {
+      "@type": "@id"
+    },
+    "cim:Warranty.guaranteeDate": {
+      "@type": "xsd:dateTime"
+    },
+    "cim:Warranty.isInherited": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Warranty.isPassOn": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Warranty.warrantyEndDateTime": {
+      "@type": "xsd:dateTime"
+    },
+    "cim:Weight.Asset": {
+      "@type": "@id"
+    },
+    "cim:Weight.AssetSpecification": {
+      "@type": "@id"
+    },
+    "cim:Weight.kind": {
+      "@type": "@id"
+    },
+    "cim:Weight.maxWeight": {
+      "@type": "xsd:float"
+    },
+    "cim:Weight.minWeight": {
+      "@type": "xsd:float"
+    },
+    "cim:Weight.weight": {
+      "@type": "xsd:float"
     },
     "cim:AgentRole.Agent": {
       "@type": "@id"
