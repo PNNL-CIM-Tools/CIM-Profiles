@@ -27,6 +27,22 @@
     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
   xml:base="http://www.gridappsd.org/vfm" > 
+  <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7cd7">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:minCardinality>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Identity.identifier"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7cd8">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7cd9"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Identity.identifier"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7cd9">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <rdfs:label>identifier</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://cim.ucaiug.io/cim101/draft#UUID"/>
+  </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7ffe">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:allValuesFrom rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7fff"/>
@@ -100,7 +116,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>Location</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#Location"/>
-    <rdfs:subClassOf rdf:resource="#Location"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7d4c">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -117,7 +132,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>GridModelParts</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#GridModel"/>
-    <rdfs:subClassOf rdf:resource="#GridModel"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7d4f">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -141,7 +155,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>ConnectivityNode</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#ConnectivityNode"/>
-    <rdfs:subClassOf rdf:resource="#ConnectivityNode"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7d54">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -199,7 +212,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>IncludedReferences</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#Reference"/>
-    <rdfs:subClassOf rdf:resource="#Reference"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7d62">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -241,7 +253,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>hasPreferredVersion</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/61970-552/ModelDescription/1#Model"/>
-    <rdfs:subClassOf rdf:resource="#Model"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7d6a">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -312,7 +323,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>PerimeterBoundaries</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#Boundary"/>
-    <rdfs:subClassOf rdf:resource="#Boundary"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7d76">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -373,7 +383,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>requires</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/61970-552/ModelDescription/1#Model"/>
-    <rdfs:subClassOf rdf:resource="#Model"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7d80">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -398,7 +407,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>publisher</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/61970-552/ModelDescription/1#Model"/>
-    <rdfs:subClassOf rdf:resource="#Model"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7d86">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -434,7 +442,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>PerimeterBoundaryModels</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#BoundaryModel"/>
-    <rdfs:subClassOf rdf:resource="#BoundaryModel"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7d8c">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -463,7 +470,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>JoinedBoundaryModels</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#BoundaryModel"/>
-    <rdfs:subClassOf rdf:resource="#BoundaryModel"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7d91">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -556,7 +562,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>RepresentedReference</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#Reference"/>
-    <rdfs:subClassOf rdf:resource="#Reference"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7da2">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -586,7 +591,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>spatial</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/61970-552/ModelDescription/1#Model"/>
-    <rdfs:subClassOf rdf:resource="#Model"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7da8">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -604,7 +608,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>isVersionOf</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/61970-552/ModelDescription/1#Model"/>
-    <rdfs:subClassOf rdf:resource="#Model"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7dac">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -622,7 +625,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>previousVersion</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/61970-552/ModelDescription/1#Model"/>
-    <rdfs:subClassOf rdf:resource="#Model"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7db0">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -652,7 +654,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>accessRights</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/61970-552/ModelDescription/1#Model"/>
-    <rdfs:subClassOf rdf:resource="#Model"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7db6">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -701,7 +702,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>conformsTo</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/61970-552/ModelDescription/1#Model"/>
-    <rdfs:subClassOf rdf:resource="#Model"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7dbe">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -735,7 +735,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>TerminatedBoundaryModel</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#BoundaryModel"/>
-    <rdfs:subClassOf rdf:resource="#BoundaryModel"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7dc5">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -758,7 +757,6 @@
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#dcat"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>accessService</rdfs:label>
-    <rdfs:subClassOf rdf:resource="#DataService"/>
     <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/dcat#DataService"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7dc9">
@@ -793,7 +791,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>DefinedBoundary</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#Boundary"/>
-    <rdfs:subClassOf rdf:resource="#Boundary"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7dd0">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -845,7 +842,6 @@
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#dcat"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>Catalog</rdfs:label>
-    <rdfs:subClassOf rdf:resource="#Catalog"/>
     <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/dcat#Catalog"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7dda">
@@ -924,7 +920,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>preferredVersion</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/61970-552/ModelDescription/1#Model"/>
-    <rdfs:subClassOf rdf:resource="#Model"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7dea">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -978,7 +973,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>nextVersion</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/61970-552/ModelDescription/1#Model"/>
-    <rdfs:subClassOf rdf:resource="#Model"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7df4">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -1035,7 +1029,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>IncludedBoundaries</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#Boundary"/>
-    <rdfs:subClassOf rdf:resource="#Boundary"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7dfe">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -1047,7 +1040,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>IncludedFrames</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#Frame"/>
-    <rdfs:subClassOf rdf:resource="#Frame"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7e00">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -1075,7 +1067,6 @@
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#eumd"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>ModelDataset</rdfs:label>
-    <rdfs:subClassOf rdf:resource="#ModelDataset"/>
     <rdfs:subClassOf rdf:resource="https://cim4.eu/ns/Metadata-European#ModelDataset"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7e06">
@@ -1180,7 +1171,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>ConnectivityNodeContainer</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#ConnectivityNodeContainer"/>
-    <rdfs:subClassOf rdf:resource="#ConnectivityNodeContainer"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7e19">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -1222,7 +1212,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>license</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/61970-552/ModelDescription/1#Model"/>
-    <rdfs:subClassOf rdf:resource="#Model"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7e21">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -1250,7 +1239,6 @@
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#dcat"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>Dataset</rdfs:label>
-    <rdfs:subClassOf rdf:resource="#Dataset"/>
     <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/dcat#Dataset"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7e27">
@@ -1262,7 +1250,6 @@
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#dcat"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>Catalog</rdfs:label>
-    <rdfs:subClassOf rdf:resource="#Catalog"/>
     <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/dcat#Catalog"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7e29">
@@ -1297,7 +1284,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>ReplacedFrame</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#Frame"/>
-    <rdfs:subClassOf rdf:resource="#Frame"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7e30">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -1436,7 +1422,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>temporal</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://purl.org/dc/terms/PeriodOfTime"/>
-    <rdfs:subClassOf rdf:resource="#PeriodOfTime"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7e48">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -1478,7 +1463,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>type</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/61970-552/ModelDescription/1#Model"/>
-    <rdfs:subClassOf rdf:resource="#Model"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7e50">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -1555,7 +1539,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>alternativeVersionOf</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/61970-552/ModelDescription/1#Model"/>
-    <rdfs:subClassOf rdf:resource="#Model"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7e5e">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -1636,7 +1619,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>ModelAuthority</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#ModelAuthority"/>
-    <rdfs:subClassOf rdf:resource="#ModelAuthority"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7e6f">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -1658,7 +1640,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>RepresentedFrame</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#Frame"/>
-    <rdfs:subClassOf rdf:resource="#Frame"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7e74">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -1759,7 +1740,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>source</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/61970-552/ModelDescription/1#Model"/>
-    <rdfs:subClassOf rdf:resource="#Model"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7e86">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -2128,6 +2108,13 @@
     <rdfs:subClassOf rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7df6"/>
     <rdfs:subClassOf rdf:nodeID="Xd2X5110c776Xa3X1a21f91a678Xa3X-7e64"/>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#IdentifiedObject"/>
+    <rdfs:subClassOf rdf:resource="#Identity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#Identity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7cd7"/>
+    <rdfs:subClassOf rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7cd8"/>
+    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#Identity"/>
   </rdf:Description>
   <rdf:Description rdf:about="#Location">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#concrete"/>

@@ -341,8 +341,10 @@ parts, so re-run the build after regenerating any part.
    already-merged base class.
 4. For classes that appear in only one sub-profile: adopting the class
    as-is but reparenting it onto the merged base if the base was rebuilt.
-5. Enums, CIMUnit subclasses, and the shared `Identity` root are taken from
-   the first profile that defines them.
+5. Enums and CIMUnit subclasses are taken from the first profile that defines
+   them. `Identity` is the core `cimprofiles.identity.Identity`, unless a
+   sub-profile has its own (CIM18: `class Identity(Identity)`, which gives the
+   identifier its namespace): those are merged like any other class.
 
 When sub-profiles declare different base classes for the same class name, the most
 specific ones are used (`most_specific_bases`), all of them for a class with several

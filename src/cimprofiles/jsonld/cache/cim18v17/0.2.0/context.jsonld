@@ -5819,25 +5819,7 @@
     "cim:SimulationSettings.simulationResultsRecordedEvery": {
       "@type": "xsd:float"
     },
-    "gad:Boundary.BoundaryModels": {
-      "@type": "@id"
-    },
-    "gad:Boundary.Frames": {
-      "@type": "@id"
-    },
-    "gad:Boundary.FrameworkEditions": {
-      "@type": "@id"
-    },
     "gad:BoundaryModel.DefinedBoundary": {
-      "@type": "@id"
-    },
-    "gad:BoundaryModel.EdgeModels": {
-      "@type": "@id"
-    },
-    "gad:BoundaryModel.EquivalentModels": {
-      "@type": "@id"
-    },
-    "gad:BoundaryModel.FrameModels": {
       "@type": "@id"
     },
     "eu:BoundaryPoint.ConnectivityNode": {
@@ -5852,16 +5834,7 @@
     "dcat:Catalog": {
       "@type": "@id"
     },
-    "eu:ConnectivityNode.BoundaryPoint": {
-      "@type": "@id"
-    },
-    "cim:ConnectivityNodeContainer.ConnectivityNodes": {
-      "@type": "@id"
-    },
     "dcat:Dataset": {
-      "@type": "@id"
-    },
-    "dcat:Distribution": {
       "@type": "@id"
     },
     "gad:EdgeModel.ReplacedFrame": {
@@ -5870,25 +5843,7 @@
     "gad:EdgeModel.TerminatedBoundaryModel": {
       "@type": "@id"
     },
-    "prov:Entity.atLocation": {
-      "@type": "xsd:anyURI"
-    },
-    "prov:Entity.generatedAtTime": {
-      "@type": "xsd:dateTime"
-    },
-    "prov:Entity.invalidatedAtTime": {
-      "@type": "xsd:dateTime"
-    },
     "gad:EquivalentModel.JoinedBoundaryModels": {
-      "@type": "@id"
-    },
-    "gad:Frame.EdgeModels": {
-      "@type": "@id"
-    },
-    "gad:Frame.FrameModels": {
-      "@type": "@id"
-    },
-    "gad:Frame.FrameworkEditions": {
       "@type": "@id"
     },
     "gad:Frame.Location": {
@@ -5921,12 +5876,6 @@
     "gad:GridAssembly.GridModelParts": {
       "@type": "@id"
     },
-    "gad:GridModel.GridAssemblies": {
-      "@type": "@id"
-    },
-    "gad:Location.Frames": {
-      "@type": "@id"
-    },
     "md:Model.ModelDataset": {
       "@type": "@id"
     },
@@ -5935,9 +5884,6 @@
     },
     "md:Model.created": {
       "@type": "xsd:dateTime"
-    },
-    "md:Model.hasAlternativeVersion": {
-      "@type": "@id"
     },
     "md:Model.hasPreferredVersion": {
       "@type": "@id"
@@ -5951,52 +5897,7 @@
     "md:Model.scenarioTime": {
       "@type": "xsd:dateTime"
     },
-    "gad:ModelAuthority.ModeledFrames": {
-      "@type": "@id"
-    },
-    "eumd:ModelDataset.Model": {
-      "@type": "@id"
-    },
-    "dcat:Record": {
-      "@type": "@id"
-    },
-    "gad:Reference.FrameworkEditions": {
-      "@type": "@id"
-    },
-    "gad:Reference.ReferenceModels": {
-      "@type": "@id"
-    },
     "gad:ReferenceModel.RepresentedReference": {
-      "@type": "@id"
-    },
-    "dct:Resource1": {
-      "@type": "@id"
-    },
-    "dct:Resource10": {
-      "@type": "@id"
-    },
-    "dct:Resource11": {
-      "@type": "@id"
-    },
-    "dct:Resource2": {
-      "@type": "@id"
-    },
-    "dct:Resource3": {
-      "@type": "@id"
-    },
-    "dct:Resource4": {
-      "@type": "@id"
-    },
-    "dct:Resource6": {
-      "@type": "@id"
-    },
-    "dcat:Resource7": {
-      "@type": "@id"
-    },
-    "dcat:Resource8": {
-      "@type": "@id"
-    },
-    "dcat:Service": {
       "@type": "@id"
     },
     "dct:accessRights": {
@@ -6024,9 +5925,6 @@
       "@type": "@id"
     },
     "dct:isReferencedBy": {
-      "@type": "@id"
-    },
-    "dct:isRequiredBy": {
       "@type": "@id"
     },
     "dct:license": {

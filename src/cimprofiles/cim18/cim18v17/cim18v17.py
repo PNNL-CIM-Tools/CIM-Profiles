@@ -39,6 +39,7 @@ from enum import Enum
 from typing import Optional
 from cimprofiles.identity import Identity, stereotype
 from cimprofiles.units import CIMUnit, UnitSymbol, UnitMultiplier
+from uuid import UUID
 _log = logging.getLogger(__name__)
 BASE_URI = 'http://www.gridappsd.org/vfm#'
 ONTOLOGY_URI = 'http://cim.ucaiug.io/cim101/draft#'
@@ -56,134 +57,6 @@ NAMESPACES = {
     'prov': 'http://www.w3.org/ns/prov#',
 }
 
-@dataclass(repr=False, eq=False)
-class Anchor(Identity):
-    '''
-    Anchor.
-    '''
-
-    anchorRodCount: Optional[int] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Number of anchor rods used.
-    '''
-    
-    anchorKind: Optional[ AnchorKind ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['enumeration', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Kind of anchor.
-    '''
-    
-    anchorRodLength: Optional[ Length ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Length of anchor rod(s) used.
-    '''
-    
-    OverheadStructure: Optional[OverheadStructure] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'OverheadStructure.Anchor',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Assets'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@dataclass(repr=False, eq=False)
-class AssetOwner(Identity):
-    '''
-    Owner of the asset.
-    '''
-
-    Ownerships: list[Ownership] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['ShadowExtension'],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'Ownership.AssetOwner',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    All ownerships of this owner.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Assets'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@dataclass(repr=False, eq=False)
-class AssetUser(Identity):
-    '''
-    Organisation that is a user of the asset.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Assets'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 class CIMStereotype(Enum):
     AggregateOf = "AggregateOf"
     Attribute = "Attribute"
@@ -229,125 +102,6 @@ class CIMStereotype(Enum):
     md = "md"
     prov = "prov"
 
-@stereotype(CIMStereotype.NC)
-@dataclass(repr=False, eq=False)
-class ACDCTimePoint(Identity):
-    '''
-    ACDC values for a given point in time.
-    '''
-
-    atTime: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The time the data is valid for.
-    '''
-    
-    p: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Active power at the point of common coupling. Load sign convention
-    is used, i.e. positive sign means flow out from a node.
-    Starting value for a steady state solution in the case a simplified
-    power flow model is used.
-    '''
-    
-    q: Optional[ ReactivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Reactive power at the point of common coupling. Load sign convention
-    is used, i.e. positive sign means flow out from a node.
-    Starting value for a steady state solution in the case a simplified
-    power flow model is used.
-    '''
-    
-    targetPpcc: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Real power injection target in AC grid, at point of common coupling.
-    Load sign convention is used, i.e. positive sign means flow out from
-    a node.
-    '''
-    
-    targetUdc: Optional[ Voltage ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Target value for DC voltage magnitude. The attribute shall be a positive
-    value.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtSchedule'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Compound)
-@dataclass(repr=False, eq=False)
-class AcceptanceTest(Identity):
-    '''
-    Acceptance test for assets.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Assets'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.CIMDatatype)
 @dataclass(repr=False, eq=False)
 class ActivePower(CIMUnit):
@@ -405,71 +159,6 @@ class ActivePowerChangeRate(CIMUnit):
         return '1'
     
 
-@stereotype(CIMStereotype.Concrete)
-@stereotype(CIMStereotype.NC)
-@dataclass(repr=False, eq=False)
-class ActivePowerLimitTimePoint(Identity):
-    '''
-    Active power limit for a given point in time.
-    '''
-
-    atTime: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The time the data is valid for.
-    '''
-    
-    value: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Value of active power limit. The attribute shall be a positive value
-    or zero.
-    '''
-    
-    ActivePowerLimitSchedule: Optional[ActivePowerLimitSchedule] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['OfAggregate', 'NC'],
-        'minOccurs': '1',
-        'maxOccurs': '1',
-        'inverse': 'ActivePowerLimitSchedule.ActivePowerLimitTimePoint',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The active power limit schedule that has this time point.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtSchedule'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.GridAPPSD)
 @stereotype(CIMStereotype.CIMDatatype)
 @dataclass(repr=False, eq=False)
@@ -636,28 +325,6 @@ class AgentRoleKind(Enum):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class AgentRoleQualification(Identity):
-    '''
-    A qualification required for an agent to play an agent role. For example,
-    certain skills are required and must be certified in order for a person
-    (typically a member of a crew) to be qualified to perform a task.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Common'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.enumeration)
 class AnchorKind(Enum):
     '''
@@ -789,71 +456,6 @@ class ApparentPower(CIMUnit):
         return '1'
     
 
-@stereotype(CIMStereotype.Concrete)
-@stereotype(CIMStereotype.NC)
-@dataclass(repr=False, eq=False)
-class ApparentPowerLimitTimePoint(Identity):
-    '''
-    Apparent power limit for a given point in time.
-    '''
-
-    atTime: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The time the data is valid for.
-    '''
-    
-    value: Optional[ ApparentPower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The apparent power limit. The attribute shall be a positive value or
-    zero.
-    '''
-    
-    ApparentPowerLimitSchedule: Optional[ApparentPowerLimitSchedule] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['OfAggregate', 'NC'],
-        'minOccurs': '1',
-        'maxOccurs': '1',
-        'inverse': 'ApparentPowerLimitSchedule.ApparentPowerLimitTimePoint',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The apparent power limit schedule that has this time point.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtSchedule'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.CIMDatatype)
 @dataclass(repr=False, eq=False)
 class Area(CIMUnit):
@@ -882,718 +484,6 @@ class Area(CIMUnit):
         return '1'
     
 
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class AreaConfiguration(Identity):
-    '''
-    Configuration by which switch open/close positions group quasi-static connected
-    areas into topological area(s).
-    '''
-
-    priority: Optional[int] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Indexing of a given switching configuration. A priority of 1 means
-    the configuration indicates all switches are in their normal-open /
-    normal-closed configuration.
-    '''
-    
-    ConnectedArea: list[ConnectedArea] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'ConnectedArea.AreaConfiguration',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': False,
-        })
-    '''
-    Set of persistent connectivity-based areas grouped into larger topological
-    area based on current switching configuration.
-    '''
-    
-    TopologicalArea: list[TopologicalArea] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'TopologicalArea.AreaConfiguration',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': False,
-        })
-    '''
-    Larger topological area(s) containing given connected areas for the
-    current area configuration
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'TopologyEXT'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.NC)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class AssessedElementRegularTimePoint(Identity):
-    '''
-    Assessed element instruction value at a given point in time.
-    '''
-
-    enabled: Optional[bool] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    It identifies if the assessed element is enabled. True means enabled,
-    False means disabled.
-    '''
-    
-    appointedMargin: Optional[ PerCent ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The percentage (appointed to a region) of the remaining margin obtained
-    in the grid model to reach its current limit. The maximum percentage
-    shall by default be 10% of the remaining margin.
-    It is only used when an assessed element is considered conservative
-    for a region.
-    The allowed value range is [0,100].
-    '''
-    
-    maxFlow: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Maximum flow on an a conducting equipment or a collection of conducting
-    equipment forming a power transfer corridor. For assessed elements
-    that is becomes critical due to contingency, this value represents
-    the maximum flow with remedial action taken into consideration.
-    '''
-    
-    scannedThresholdMargin: Optional[ PerCent ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Threshold percentage that a scanned element can be overloaded, on a
-    given element, on top of any overload prior to optimisation (default=
-    5%). e.g. Initial loading of the element is 110%, with a 5% scanned
-    threshold margin, the new maximum is 115% of the limit (e.g. PATL,
-    TATL, etc).
-    The allowed value range is [0,100].
-    '''
-    
-    virtualPositiveMargin: Optional[ PerCent ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    A margin defined only for scanned AssessedElement (If AssessedElement.ScannedForRegion
-    is present) in order to represent the influence of available remedial
-    action which is not cross-border relevant remedial action.
-    The margin is modifying the limits used for the assessment whatever
-    the limit it is (e.g. PATL, TATL).This symbolizes a remedial action
-    that can be applied internally by the System Operator. It will be resolved
-    by the System Operator and not by the optimization of remedial actions.
-    The attribute shall be a positive value.
-    The allowed value range is [0,100].
-    '''
-    
-    AssessedElementRegularSchedule: Optional[AssessedElementRegularSchedule] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['OfAggregate', 'NC'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'AssessedElementRegularSchedule.AssessedElementRegularTimePoint',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Assessed element regular schedule which has assessed element regular
-    time points.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtSchedule'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@stereotype(CIMStereotype.NC)
-@dataclass(repr=False, eq=False)
-class AssessedElementTimePoint(Identity):
-    '''
-    Assessed element instruction value at a given point in time.
-    '''
-
-    atTime: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The time the data is valid for.
-    '''
-    
-    coordinatedValidationAdjustmentJustification: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    A text description provided by the coordinated capacity calculator
-    (CCC) for justifying the reduction of Remaining Available Margin (RAM)
-    by means of Coordinated Validation Adjustment (CVA). This justification
-    is not intended for any application processing purpose, it should only
-    be used for reporting.
-    '''
-    
-    criticalElementContingencyJustification: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Justification indicating the kind of critical element contingency.
-    This justification is not intended for any application processing purpose,
-    it should only be used for reporting.
-    '''
-    
-    enabled: Optional[bool] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    It identifies if the assessed element is enabled. True means enabled,
-    False means disabled.
-    '''
-    
-    individualValidationAdjustmentJustification: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    A text description provided by System Operators for justifying the
-    reduction of Remaining Available Margin (RAM) by means of Individual
-    Validation Adjustment (IVA). This justification is not intended for
-    any application processing purpose, it should only be used for reporting.
-    '''
-    
-    targetRemainingAvailableMarginJustification: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Justification indicating the target remaining available margin. This
-    justification is not intended for any application processing purpose,
-    it should only be used for reporting.
-    '''
-    
-    appointedMargin: Optional[ PerCent ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The percentage (appointed to a region) of the remaining margin obtained
-    in the grid model to reach its current limit. The maximum percentage
-    shall by default be 10% of the remaining margin.
-    It is only used when an assessed element is considered conservative
-    for a region.
-    The allowed value range is [0,100].
-    '''
-    
-    coordinatedValidationAdjustment: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    A positive value expressed in MW, calculated and provided by the coordinated
-    capacity calculator (CCC) for the reduction of Remaining Available
-    Margin (RAM) in order to ensure grid security.
-    '''
-    
-    exclusionReason: Optional[ SecuredExclusionReasonKind ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Reason for not associating this assessed element with a secured region.
-    '''
-    
-    individualValidationAdjustment: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    A positive value expressed in MW, calculated and provided by System
-    Operators from their individual validation process for the reduction
-    of Remaining Available Margin in order to ensure grid security.
-    '''
-    
-    individualValidationAdjustmentShare: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    A positive value expressed in MW, calculated by the coordinated capacity
-    calculator (CCC) based on the provided Individual Validation Adjustment
-    (IVA) by System Operators in order to show the actual reduction of
-    Remaining Available Margin (RAM). Individual Validation Adjustment
-    Share is a positive non-zero value. It is equal or less than the Individual
-    Validation Adjustment value.
-    '''
-    
-    maxFlow: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Maximum flow on an a conducting equipment or a collection of conducting
-    equipment forming a power transfer corridor. For assessed elements
-    that is becomes critical due to contingency, this value represents
-    the maximum flow with remedial action taken into consideration.
-    '''
-    
-    scannedThresholdMargin: Optional[ PerCent ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Threshold percentage that a scanned element can be overloaded, on a
-    given element, on top of any overload prior to optimisation (default=
-    5%). e.g. Initial loading of the element is 110%, with a 5% scanned
-    threshold margin, the new maximum is 115% of the limit (e.g. PATL,
-    TATL, etc).
-    The allowed value range is [0,100].
-    '''
-    
-    virtualPositiveMargin: Optional[ PerCent ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    A margin defined only for scanned AssessedElement (If AssessedElement.ScannedForRegion
-    is present) in order to represent the influence of available remedial
-    action which is not cross-border relevant remedial action.
-    The margin is modifying the limits used for the assessment whatever
-    the limit it is (e.g. PATL, TATL).This symbolizes a remedial action
-    that can be applied internally by the System Operator. It will be resolved
-    by the System Operator and not by the optimization of remedial actions.
-    The attribute shall be a positive value.
-    The allowed value range is [0,100].
-    '''
-    
-    AssessedElementSchedule: Optional[AssessedElementSchedule] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['OfAggregate', 'NC'],
-        'minOccurs': '1',
-        'maxOccurs': '1',
-        'inverse': 'AssessedElementSchedule.AssessedElementTimePoint',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The assessed element schedule that has this time point.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtSchedule'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@stereotype(CIMStereotype.NC)
-@dataclass(repr=False, eq=False)
-class AssessedElementWithContingency(Identity):
-    '''
-    Combination of an assessed element and a contingency.
-    '''
-
-    mRID: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Master resource identifier issued by a model authority. The mRID is
-    unique within an exchange context. Global uniqueness is easily achieved
-    by using a UUID, as specified in RFC 4122, for the mRID. The use of
-    UUID is strongly recommended.
-    For CIMXML data files in RDF syntax conforming to IEC 61970-552, the
-    mRID is mapped to rdf:ID or rdf:about attributes that identify CIM
-    object elements.
-    '''
-    
-    enabled: Optional[bool] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    If true, the assessed element with contingency is enabled, otherwise
-    it is disabled.
-    '''
-    
-    normalEnabled: Optional[bool] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    If true, the assessed element with contingency is enabled, otherwise
-    it is disabled under normal operating conditions.
-    '''
-    
-    combinationConstraintKind: Optional[ ElementCombinationConstraintKind ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Defines the combination constraint of the AssessedElement and Contingency.
-    If included, this assessed element is only assessed for this contingency.
-    Else if excluded, this assessed element should not be assessed for
-    this contingency. Considered shall not be used for this combination.
-    '''
-    
-    GenericEnablingSchedule: list[GenericEnablingSchedule] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['NC'],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'GenericEnablingSchedule.AssessedElementWithContingency',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': False,
-        })
-    '''
-    Enabling schedule which belongs to the assessed element with contingency.
-    '''
-    
-    AssessedElement: Optional[AssessedElement] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['NC'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'AssessedElement.AssessedElementWithContingency',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The assessed element defined for this contingency and assessed element
-    combination.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtAssessedElement'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.NC)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class AssessedElementWithRemedialAction(Identity):
-    '''
-    Combination of an assessed element and a remedial action
-    '''
-
-    mRID: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Master resource identifier issued by a model authority. The mRID is
-    unique within an exchange context. Global uniqueness is easily achieved
-    by using a UUID, as specified in RFC 4122, for the mRID. The use of
-    UUID is strongly recommended.
-    For CIMXML data files in RDF syntax conforming to IEC 61970-552, the
-    mRID is mapped to rdf:ID or rdf:about attributes that identify CIM
-    object elements.
-    '''
-    
-    enabled: Optional[bool] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    If true, the assessed element with remedial action is enabled, otherwise
-    it is disabled.
-    '''
-    
-    normalEnabled: Optional[bool] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    If true, the assessed element with remedial action is enabled, otherwise
-    it is disabled under normal operating conditions.
-    '''
-    
-    combinationConstraintKind: Optional[ ElementCombinationConstraintKind ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Defines the combination constraint of the AssessedElement and Remedial
-    Action. If included, this remedial action is only assessed for this
-    assessed element. Else if excluded, this remedial action should not
-    be used for this assessed element. Else if considered, this remedial
-    action can be considered for this assessed element.
-    '''
-    
-    GenericEnablingSchedule: list[GenericEnablingSchedule] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['NC'],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'GenericEnablingSchedule.AssessedElementWithRemedialAction',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': False,
-        })
-    '''
-    Enabling schedule which belongs to the assessed element with remedial
-    action.
-    '''
-    
-    AssessedElement: Optional[AssessedElement] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['NC'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'AssessedElement.AssessedElementWithRemedialAction',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The assessed element defined for this assessed element and remedial
-    action combination.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtAssessedElement'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.enumeration)
 @stereotype(CIMStereotype.Attribute)
 class AssetKind(Enum):
@@ -1803,201 +693,6 @@ class AsynchronousMachineKind(Enum):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.Concrete)
-@stereotype(CIMStereotype.NC)
-@dataclass(repr=False, eq=False)
-class AsynchronousMachineTimePoint(Identity):
-    '''
-    Asynchronous machine values for a given point in time.
-    '''
-
-    atTime: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The time the data is valid for.
-    '''
-    
-    asynchronousMachineType: Optional[ AsynchronousMachineKind ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
-        'minOccurs': '1',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Indicates the type of Asynchronous Machine (motor or generator).
-    '''
-    
-    AsynchronousMachineSchedule: Optional[AsynchronousMachineSchedule] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['OfAggregate', 'NC'],
-        'minOccurs': '1',
-        'maxOccurs': '1',
-        'inverse': 'AsynchronousMachineSchedule.AsynchronousMachineTimePoint',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The asynchronous machine schedule that has this time point.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtSchedule'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class AutomationBlockGroup(Identity):
-    '''
-    Grouping of function block that are operated with the same priority as
-    settings.
-    '''
-
-    priority: Optional[int] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Value 0 means ignore priority. 1 means the highest priority, 2 is the
-    second highest priority.
-    '''
-    
-    FunctionBlock: list[FunctionBlock] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'FunctionBlock.AutomationBlockGroup',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': False,
-        })
-    '''
-    Function block which belongs to an automation block group.
-    '''
-    
-    AutomationFunction: Optional[AutomationFunction] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['OfAggregate'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'AutomationFunction.AutomationBlockGroup',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Automation function which has automation block group.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Protection'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.NC)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class AvailabilityTimePoint(Identity):
-    '''
-    Availability instruction value at a given point in time.
-    '''
-
-    atTime: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The time the data is valid for.
-    '''
-    
-    available: Optional[bool] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    It identifies if the element is available. True means available, False
-    means unavailable.
-    '''
-    
-    GenericAvailabilitySchedule: Optional[GenericAvailableSchedule] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['OfAggregate', 'NC'],
-        'minOccurs': '1',
-        'maxOccurs': '1',
-        'inverse': 'GenericAvailableSchedule.AvailabilityTimePoint',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The availability schedule which belongs to the availability timepoint.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtSchedule'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.NC)
 @stereotype(CIMStereotype.enumeration)
 @stereotype(CIMStereotype.Attribute)
@@ -2142,85 +837,6 @@ class BatteryTypeKind(Enum):
         return 'unbounded'
     
 @stereotype(CIMStereotype.NC)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class BatteryUnitTimePoint(Identity):
-    '''
-    Battery unit values for a given point in time.
-    '''
-
-    atTime: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The time the data is valid for.
-    '''
-    
-    batteryState: Optional[ BatteryStateKind ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
-        'minOccurs': '1',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The current state of the battery (charging, full, etc.).
-    '''
-    
-    storedE: Optional[ RealEnergy ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Amount of energy currently stored. The attribute shall be a positive
-    value or zero and lower than BatteryUnit.ratedE.
-    '''
-    
-    BatteryUnitSchedule: Optional[BatteryUnitSchedule] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['OfAggregate', 'NC'],
-        'minOccurs': '1',
-        'maxOccurs': '1',
-        'inverse': 'BatteryUnitSchedule.BatteryUnitTimePoint',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The battery unit schedule that has this time point.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtSchedule'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.NC)
 @stereotype(CIMStereotype.enumeration)
 @stereotype(CIMStereotype.Attribute)
 class BidDirectionKind(Enum):
@@ -2286,71 +902,6 @@ class BoilerControlMode(Enum):
     @property
     def __package__(self):
         return 'GenerationTrainingSimulation'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class BranchGroupTerminal(Identity):
-    '''
-    A specific directed terminal flow for a branch group.
-    '''
-
-    positiveFlowIn: Optional[bool] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The flow into the terminal is summed if set true. The flow out of the
-    terminal is summed if set false.
-    '''
-    
-    BranchGroup: Optional[BranchGroup] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['OfAggregate'],
-        'minOccurs': '1',
-        'maxOccurs': '1',
-        'inverse': 'BranchGroup.BranchGroupTerminal',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The branch group to which the directed branch group terminals belong.
-    '''
-    
-    Terminal: Optional[Terminal] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['ShadowExtension'],
-        'minOccurs': '1',
-        'maxOccurs': '1',
-        'inverse': 'Terminal.BranchGroupTerminal',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The terminal to be summed.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'OperationalLimits'
     @property
     def __minOccurs__(self):
         return '0'
@@ -2612,118 +1163,6 @@ class BushingInsulationKind(Enum):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.Concrete)
-@stereotype(CIMStereotype.GridAPPSD)
-@stereotype(CIMStereotype.MCT)
-@dataclass(repr=False, eq=False)
-class CableArmorInfo(Identity):
-    '''
-    '''
-
-    diameterOverArmor: Optional[ Length ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': True,
-        })
-    '''
-    '''
-    
-    layLength: Optional[ Length ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': True,
-        })
-    '''
-    '''
-    
-    strandRadius: Optional[ Length ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': True,
-        })
-    '''
-    '''
-    
-    tapeLap: Optional[ PerCent ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': True,
-        })
-    '''
-    '''
-    
-    tapeThickness: Optional[ Length ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': True,
-        })
-    '''
-    '''
-    
-    TapeWidth: Optional[ Length ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': True,
-        })
-    '''
-    '''
-    
-    Thickness: Optional[ Length ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': True,
-        })
-    '''
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://gridappsd.org/CIM/extension#'
-    @property
-    def __package__(self):
-        return 'AssetInfoEXT'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.enumeration)
 @stereotype(CIMStereotype.Attribute)
 class CableConstructionKind(Enum):
@@ -2970,26 +1409,6 @@ class CapacitancePerLength(CIMUnit):
         return '1'
     
 
-@stereotype(CIMStereotype.GridAPPSD)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class CapacitorBankPhaseInfo(Identity):
-    '''
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://gridappsd.org/CIM/extension#'
-    @property
-    def __package__(self):
-        return 'AssetInfoEXT'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.enumeration)
 @stereotype(CIMStereotype.Attribute)
 class CapacitorCanFusingKind(Enum):
@@ -3053,275 +1472,6 @@ class CapacitorRackKind(Enum):
     @property
     def __package__(self):
         return 'Assets'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@stereotype(CIMStereotype.NC)
-@dataclass(repr=False, eq=False)
-class CapacityTimePoint(Identity):
-    '''
-    Capacity instruction value at a given point in time.
-    '''
-
-    atTime: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The time the data is valid for.
-    '''
-    
-    maxAllocatedP: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The maximum active power that can be imported to the bidding zone.
-    Load sign convention is used, i.e. negative number means an import,
-    positive number means an export.
-    '''
-    
-    maxAllocatedQ: Optional[ ReactivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The maximum reactive power that can be imported to the bidding zone.
-    Load sign convention is used, i.e. negative number means an import,
-    positive number means an export.
-    '''
-    
-    maxP: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Maximum active power.
-    '''
-    
-    maxQ: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Maximum reactive power.
-    '''
-    
-    minAllocatedP: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The minimum active power that can be imported to the bidding zone.
-    Load sign convention is used, i.e. negative number means an import,
-    positive number means an export.
-    '''
-    
-    minAllocatedQ: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The minimum reactive power that can be imported to the bidding zone.
-    Load sign convention is used, i.e. negative number means an import,
-    positive number means an export.
-    '''
-    
-    minP: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Minimum active power.
-    '''
-    
-    minQ: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Minimum reactive power.
-    '''
-    
-    CapacitySchedule: Optional[CapacitySchedule] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['OfAggregate', 'NC'],
-        'minOccurs': '1',
-        'maxOccurs': '1',
-        'inverse': 'CapacitySchedule.CapacityTimePoint',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The capacity schedule which belongs to the capacity timepoint.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtSchedule'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@stereotype(CIMStereotype.dcat)
-@dataclass(repr=False, eq=False)
-class CatalogRecord(Identity):
-    '''
-    A record in a data catalog, describing the registration of a single dataset
-    or data service.
-    '''
-
-    description: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['dct', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://purl.org/dc/terms/',
-        'serialize': True,
-        })
-    '''
-    An account of the resource.
-    Description may include but is not limited to: an abstract, a table
-    of contents, a graphical representation, or a free-text account of
-    the resource.
-    '''
-    
-    issued: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['dct', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://purl.org/dc/terms/',
-        'serialize': True,
-        })
-    '''
-    The date of listing (i.e. formal recording) of the corresponding dataset
-    or service in the catalog.
-    '''
-    
-    modified: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['dct', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://purl.org/dc/terms/',
-        'serialize': True,
-        })
-    '''
-    Date on which the resource was changed.
-    Recommended practice is to describe the date, date/time, or period
-    of time as recommended for the property Date, of which this is a subproperty.
-    '''
-    
-    title: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['dct', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://purl.org/dc/terms/',
-        'serialize': True,
-        })
-    '''
-    A name given to the record.
-    '''
-    
-    Catalog: Optional[Catalog] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['dcat'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'Catalog.Record',
-        'namespace': 'http://www.w3.org/ns/dcat#',
-        'serialize': True,
-        })
-    '''
-    The catalog the record is based on.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://www.w3.org/ns/dcat#'
-    @property
-    def __package__(self):
-        return 'DCAT'
     @property
     def __minOccurs__(self):
         return '0'
@@ -3469,54 +1619,6 @@ class ComDirectionKind(Enum):
     @property
     def __package__(self):
         return 'Metering'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class ComModuleInfo(Identity):
-    '''
-    Communication module asset informtion
-    '''
-
-    direction: Optional[ ComDirectionKind ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['enumeration', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Communication direction.
-    '''
-    
-    technology: Optional[ ComTechnologyKind ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['enumeration', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Communication technology.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'AssetInfo'
     @property
     def __minOccurs__(self):
         return '0'
@@ -4110,287 +2212,6 @@ class ConnectorTypeKind(Enum):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.NC)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class ContingencyTimePoint(Identity):
-    '''
-    Contingency instruction value at a given point in time.
-    '''
-
-    atTime: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The time the data is valid for.
-    '''
-    
-    mustStudy: Optional[bool] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Set true if must study this contingency.
-    '''
-    
-    probability: Optional[ PerCent ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Probability of occurrence. The allowed value range is [0,100].
-    '''
-    
-    ContingencySchedule: Optional[ContingencySchedule] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['OfAggregate', 'NC'],
-        'minOccurs': '1',
-        'maxOccurs': '1',
-        'inverse': 'ContingencySchedule.ContingencyTimePoint',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The contingency schedule that has this time point.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtSchedule'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@stereotype(CIMStereotype.NC)
-@dataclass(repr=False, eq=False)
-class ContingencyWithRemedialAction(Identity):
-    '''
-    Combination of a contingency and a remedial action. ContingencyWithRemedialAction
-    shall not be instantiated for preventive RemedialAction (RemedialAction.kind
-    equals RemedialActionKind.preventive).
-    '''
-
-    mRID: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Master resource identifier issued by a model authority. The mRID is
-    unique within an exchange context. Global uniqueness is easily achieved
-    by using a UUID, as specified in RFC 4122, for the mRID. The use of
-    UUID is strongly recommended.
-    For CIMXML data files in RDF syntax conforming to IEC 61970-552, the
-    mRID is mapped to rdf:ID or rdf:about attributes that identify CIM
-    object elements.
-    '''
-    
-    enabled: Optional[bool] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    If true, the contingency with remedial action is enabled, otherwise
-    it is disabled.
-    '''
-    
-    normalEnabled: Optional[bool] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    If true, the contingency with remedial action is enabled, otherwise
-    it is disabled under normal operating conditions.
-    '''
-    
-    combinationConstraintKind: Optional[ ElementCombinationConstraintKind ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Defines the combination constraint of the Contingency and Remedial
-    Action. If included, this remedial action can only be applied for this
-    contingency. Else if excluded, this remedial action should not be used
-    for this contingency. Else if considered, this remedial action can
-    be considered for this contingency.
-    '''
-    
-    GenericEnablingSchedule: list[GenericEnablingSchedule] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['NC'],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'GenericEnablingSchedule.ContingencyWithRemedialAction',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': False,
-        })
-    '''
-    Enabling schedule associated to a contingency with remedial action.
-    '''
-    
-    Contingency: Optional[Contingency] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['NC'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'Contingency.ContingencyWithRemedialAction',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The contingency that is associated with a remedial action, i.e. the
-    contingency that is the cause for the creation of a remedial action
-    and justifies it or would usually be resolved with a remedial action.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtContingency'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@stereotype(CIMStereotype.NC)
-@dataclass(repr=False, eq=False)
-class ControlAreaTimePoint(Identity):
-    '''
-    Participation factor for a given point in time.
-    '''
-
-    atTime: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The time the data is valid for.
-    '''
-    
-    netInterchange: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The specified positive net interchange into the control area, i.e.
-    positive sign means flow into the area.
-    '''
-    
-    pTolerance: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Active power net interchange tolerance. The attribute shall be a positive
-    value or zero.
-    '''
-    
-    ControlAreaSchedule: Optional[ControlAreaSchedule] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['OfAggregate', 'NC'],
-        'minOccurs': '1',
-        'maxOccurs': '1',
-        'inverse': 'ControlAreaSchedule.ControlAreaTimePoint',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The control area schedule that has this time point.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtSchedule'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.ToBeDeleted)
 @stereotype(CIMStereotype.enumeration)
 @stereotype(CIMStereotype.Attribute)
@@ -4618,102 +2439,6 @@ class CostRate(CIMUnit):
     
 
 @stereotype(CIMStereotype.NC)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class CostVolumePotentialTimePoint(Identity):
-    '''
-    Cost volume potential value at a given point in time.
-    '''
-
-    atTime: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The time the data is valid for.
-    '''
-    
-    price: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Maximum active power.
-    '''
-    
-    currency: Optional[ Currency ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The maximum reactive power that can be imported to the bidding zone.
-    Load sign convention is used, i.e. negative number means an import,
-    positive number means an export.
-    '''
-    
-    p: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The maximum active power that can be imported to the bidding zone.
-    Load sign convention is used, i.e. negative number means an import,
-    positive number means an export.
-    '''
-    
-    CostVolumePotentialSchedule: Optional[CostVolumePotentialSchedule] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['OfAggregate', 'NC'],
-        'minOccurs': '1',
-        'maxOccurs': '1',
-        'inverse': 'CostVolumePotentialSchedule.CostVolumePotentialTimePoint',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The cost volume potential schedule that has this time point.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtSchedule'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.NC)
 @stereotype(CIMStereotype.enumeration)
 @stereotype(CIMStereotype.Attribute)
 class CriticalElementContingencyKind(Enum):
@@ -4748,157 +2473,6 @@ class CriticalElementContingencyKind(Enum):
     @property
     def __package__(self):
         return 'ExtAssessedElement'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.NC)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class CrossBorderRelevance(Identity):
-    '''
-    Combination of an assessed element and one or more bidding zone border
-    that are affected by the assessment.
-    '''
-
-    GenericEnablingSchedule: list[GenericEnablingSchedule] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['NC'],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'GenericEnablingSchedule.CrossBorderRelevance',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': False,
-        })
-    '''
-    Enabling schedule which belongs to the cross border relevant.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtAssessedElement'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.NC)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class CsConverterTimePoint(ACDCTimePoint):
-    '''
-    CSConverter values for a given point in time.
-    '''
-
-    operatingMode: Optional[ CsOperatingModeKind ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
-        'minOccurs': '1',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Indicates whether the DC pole is operating as an inverter or as a rectifier.
-    It is converter�s control variable used in power flow.
-    '''
-    
-    pPccControl: Optional[ CsPpccControlKind ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
-        'minOccurs': '1',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Kind of active power control.
-    '''
-    
-    targetAlpha: Optional[ AngleDegrees ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Target firing angle. It is converter�s control variable used in power
-    flow. It is only applicable for rectifier if continuous tap changer
-    control is used. Allowed values are within the range minAlpha&lt;=targetAlpha&lt;=maxAlpha.
-    The attribute shall be a positive value.
-    '''
-    
-    targetGamma: Optional[ AngleDegrees ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Target extinction angle. It is converter�s control variable used in
-    power flow. It is only applicable for inverter if continuous tap changer
-    control is used. Allowed values are within the range minGamma&lt;=targetGamma&lt;=maxGamma.
-    The attribute shall be a positive value.
-    '''
-    
-    targetIdc: Optional[ CurrentFlow ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['NC', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    DC current target value. It is converter�s control variable used in
-    power flow. The attribute shall be a positive value.
-    '''
-    
-    CsConverterSchedule: Optional[CsConverterSchedule] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['OfAggregate', 'NC'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'CsConverterSchedule.CsConverterTimePoint',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    The CS converter schedule that has this time point.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtSchedule'
     @property
     def __minOccurs__(self):
         return '0'
@@ -5800,169 +3374,6 @@ class Currency(Enum):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class CurrentDroopOverride(Identity):
-    '''
-    Current droop override uses the following logic:
-    - When the current exceeds a threshold the device executes the following
-    transitions: 1) When injecting an inductive voltage or in monitoring mode
-    the device tends to inject a voltage proportional to the difference between
-    the line current and the aforementioned threshold. 2) When injecting a
-    capacitive voltage the device transitions to monitoring mode.
-    - If the aforementioned proportional voltage is lower than the initial
-    one, the voltage injection remains unchanged.
-    Current droop override is not applied when the device operates in currentDroop
-    mode.
-    '''
-
-    mRID: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Master resource identifier issued by a model authority. The mRID is
-    unique within an exchange context. Global uniqueness is easily achieved
-    by using a UUID, as specified in RFC 4122, for the mRID. The use of
-    UUID is strongly recommended.
-    For CIMXML data files in RDF syntax conforming to IEC 61970-552, the
-    mRID is mapped to rdf:ID or rdf:about attributes that identify CIM
-    object elements.
-    '''
-    
-    droopCapacitive: Optional[float] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Droop in capacitive region. The unit is V/A.
-    '''
-    
-    droopInductive: Optional[float] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Droop in inductive region. The unit is V/A.
-    '''
-    
-    enabled: Optional[bool] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    True, if the current droop override is enabled (active). Otherwise
-    false.
-    '''
-    
-    offsetCapacitiveI: Optional[ CurrentFlow ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Offset in capacitive region.
-    '''
-    
-    offsetInductiveI: Optional[ CurrentFlow ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Offset in capacitive region.
-    '''
-    
-    targetValueCapacitiveI: Optional[ CurrentFlow ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Setpoint when control is active in capacitive region.
-    '''
-    
-    targetValueInductiveI: Optional[ CurrentFlow ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Setpoint when control is active in inductive region.
-    '''
-    
-    SSSCController: Optional[SSSCController] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'SSSCController.CurrentDroopOverride',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The SSSC controller to which this CurrentDroopOverride applies to.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'FACTS'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.CIMDatatype)
 @dataclass(repr=False, eq=False)
 class CurrentFlow(CIMUnit):
@@ -5992,123 +3403,6 @@ class CurrentFlow(CIMUnit):
         return '1'
     
 
-@stereotype(CIMStereotype.NC)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class CurrentLimitTimePoint(Identity):
-    '''
-    Current limit values for a given point in time.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtSchedule'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class CurveData(Identity):
-    '''
-    Multi-purpose data points for defining a curve. The use of this generic
-    class is discouraged if a more specific class can be used to specify the
-    X and Y axis values along with their specific data types.
-    '''
-
-    xvalue: Optional[float] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The data value of the X-axis variable, depending on the X-axis units.
-    '''
-    
-    y1value: Optional[float] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The data value of the first Y-axis variable, depending on the Y-axis
-    units.
-    '''
-    
-    y2value: Optional[float] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The data value of the second Y-axis variable (if present), depending
-    on the Y-axis units.
-    '''
-    
-    y3value: Optional[float] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The data value of the third Y-axis variable (if present), depending
-    on the Y-axis units.
-    '''
-    
-    Curve: Optional[Curve] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['OfAggregate'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'Curve.CurveDatas',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The curve of this curve data point.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Core'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.enumeration)
 @stereotype(CIMStereotype.Attribute)
 class CurveStyle(Enum):
@@ -6574,28 +3868,6 @@ class DayOfWeekKind(Enum):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.Compound)
-@dataclass(repr=False, eq=False)
-class DeploymentDate(Identity):
-    '''
-    Dates for deployment events of an asset. May have multiple deployment type
-    dates for this device and a compound type allows a query to return multiple
-    dates.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Assets'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.enumeration)
 class DeploymentStateKind(Enum):
     '''
@@ -6729,6 +4001,3512 @@ class Displacement(CIMUnit):
         return '1'
     
 
+@stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
+class EVTypeKind(Enum):
+    '''
+    Type of EV (e.g., BEV, PHEV, bus, truck, motorcycle).
+    '''
+
+    bEV = 'bEV'
+    '''
+    battery electric vehicle
+    '''
+    
+    bus = 'bus'
+    '''
+    bus
+    '''
+    
+    motorcycle = 'motorcycle'
+    '''
+    motorcycle
+    '''
+    
+    other = 'other'
+    '''
+    other
+    '''
+    
+    phEV = 'phEV'
+    '''
+    plugin hybrid electric vehicle
+    '''
+    
+    truck = 'truck'
+    '''
+    truck
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'AssetEXT'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.GridAPPSD)
+@stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
+class EarthModelKind(Enum):
+    '''
+    '''
+
+    carson = 'carson'
+    '''
+    '''
+    
+    deri = 'deri'
+    '''
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://gridappsd.org/CIM/extension#'
+    @property
+    def __package__(self):
+        return 'WiresEXT'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.NC)
+@stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
+class ElementCombinationConstraintKind(Enum):
+    '''
+    Kind of constraint for an element combination.
+    '''
+
+    considered = 'considered'
+    '''
+    Element combination can be considered.
+    '''
+    
+    excluded = 'excluded'
+    '''
+    Element combination is excluded.
+    '''
+    
+    included = 'included'
+    '''
+    Element combination is included.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://entsoe.eu/ns/nc#'
+    @property
+    def __package__(self):
+        return 'ExtAssessedElement'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.CIMDatatype)
+@dataclass(repr=False, eq=False)
+class Emission(CIMUnit):
+    '''
+    Quantity of emission per fuel heat content.
+    '''
+
+    value: float = field()
+    multiplier: UnitMultiplier = field(default=UnitMultiplier.none)
+    @property # read-only
+    def unit(self):
+        return UnitSymbol.kgPerJ
+    def __init__(self, value, input_unit: str='kgPerJ', input_multiplier: Optional[str]=None):
+        self.__pint__(value=value, input_unit=input_unit, input_multiplier=input_multiplier)
+    @property
+    def __namespace__(self):
+        return '#'
+    @property
+    def __package__(self):
+        return 'Domain'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return '1'
+    
+
+@stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
+class EmissionType(Enum):
+    '''
+    The type of emission.
+    '''
+
+    carbonDioxide = 'carbonDioxide'
+    '''
+    Carbon dioxide.
+    '''
+    
+    carbonDisulfide = 'carbonDisulfide'
+    '''
+    Carbon disulfide.
+    '''
+    
+    chlorine = 'chlorine'
+    '''
+    Chlorine.
+    '''
+    
+    hydrogenSulfide = 'hydrogenSulfide'
+    '''
+    Hydrogen sulfide.
+    '''
+    
+    nitrogenOxide = 'nitrogenOxide'
+    '''
+    Nitrogen oxide.
+    '''
+    
+    sulfurDioxide = 'sulfurDioxide'
+    '''
+    Sulfur dioxide.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Production'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
+class EmissionValueSource(Enum):
+    '''
+    The source of the emission value.
+    '''
+
+    calculated = 'calculated'
+    '''
+    Calculated.
+    '''
+    
+    measured = 'measured'
+    '''
+    Measured.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Production'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.NC)
+@stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
+class EnergyDemandKind(Enum):
+    '''
+    Kind of energy demand.
+    '''
+
+    consumption = 'consumption'
+    '''
+    '''
+    
+    export = 'export'
+    '''
+    '''
+    
+    _import = '_import'
+    '''
+    '''
+    
+    production = 'production'
+    '''
+    '''
+    
+    storage = 'storage'
+    '''
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://entsoe.eu/ns/nc#'
+    @property
+    def __package__(self):
+        return 'ExtSchedule'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.CIMDatatype)
+@dataclass(repr=False, eq=False)
+class Force(CIMUnit):
+    '''
+    Force in newtons. It shall be a positive value or zero.
+    '''
+
+    value: float = field()
+    multiplier: UnitMultiplier = field(default=UnitMultiplier.none)
+    @property # read-only
+    def unit(self):
+        return UnitSymbol.N
+    def __init__(self, value, input_unit: str='N', input_multiplier: Optional[str]=None):
+        self.__pint__(value=value, input_unit=input_unit, input_multiplier=input_multiplier)
+    @property
+    def __namespace__(self):
+        return '#'
+    @property
+    def __package__(self):
+        return 'Domain'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return '1'
+    
+
+@stereotype(CIMStereotype.CIMDatatype)
+@dataclass(repr=False, eq=False)
+class Frequency(CIMUnit):
+    '''
+    Cycles per second.
+    '''
+
+    value: float = field()
+    multiplier: UnitMultiplier = field(default=UnitMultiplier.none)
+    @property # read-only
+    def unit(self):
+        return UnitSymbol.Hz
+    def __init__(self, value, input_unit: str='Hz', input_multiplier: Optional[str]=None):
+        self.__pint__(value=value, input_unit=input_unit, input_multiplier=input_multiplier)
+    @property
+    def __namespace__(self):
+        return '#'
+    @property
+    def __package__(self):
+        return 'Domain'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return '1'
+    
+
+@stereotype(CIMStereotype.ShadowExtension)
+@stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
+class FuelType(Enum):
+    '''
+    Type of fuel.
+    '''
+
+    brownCoalLignite = 'brownCoalLignite'
+    '''
+    Brown coal lignite.
+    '''
+    
+    coal = 'coal'
+    '''
+    Generic coal, not including lignite type.
+    '''
+    
+    coalDerivedGas = 'coalDerivedGas'
+    '''
+    Coal derived gas.
+    '''
+    
+    diesel = 'diesel'
+    '''
+    Diesel
+    '''
+    
+    gas = 'gas'
+    '''
+    Natural gas.
+    '''
+    
+    hardCoal = 'hardCoal'
+    '''
+    Hard coal.
+    '''
+    
+    lignite = 'lignite'
+    '''
+    The fuel is lignite coal. Note that this is a special type of coal,
+    so the other enum of coal is reserved for hard coal types or if the
+    exact type of coal is not known.
+    '''
+    
+    oil = 'oil'
+    '''
+    Oil.
+    '''
+    
+    oilShale = 'oilShale'
+    '''
+    Oil Shale.
+    '''
+    
+    other = 'other'
+    '''
+    Any fuel type not included in the rest of the enumerated value.
+    '''
+    
+    peat = 'peat'
+    '''
+    Peat.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Production'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.enumeration)
+class FuseCurveKind(Enum):
+    '''
+    This enumeration class expresses types of fuse characteristic curves.
+    '''
+
+    minimumMeltCurve = 'minimumMeltCurve'
+    '''
+    The curve for minimum melting curve.
+    '''
+    
+    totalClearingTimeCurve = 'totalClearingTimeCurve'
+    '''
+    The curve for total clearing time.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Protection'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
+class GeneratorControlMode(Enum):
+    '''
+    Unit control modes.
+    '''
+
+    pulse = 'pulse'
+    '''
+    Pulse control mode.
+    '''
+    
+    setpoint = 'setpoint'
+    '''
+    Setpoint control mode.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Production'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
+class GeneratorControlSource(Enum):
+    '''
+    The source of controls for a generating unit.
+    '''
+
+    agc = 'agc'
+    '''
+    '''
+    
+    con = 'con'
+    '''
+    '''
+    
+    edc = 'edc'
+    '''
+    '''
+    
+    fwd = 'fwd'
+    '''
+    '''
+    
+    lfc = 'lfc'
+    '''
+    '''
+    
+    manual = 'manual'
+    '''
+    '''
+    
+    mrn = 'mrn'
+    '''
+    '''
+    
+    off = 'off'
+    '''
+    '''
+    
+    offAGC = 'offAGC'
+    '''
+    Off of automatic generation control (AGC).
+    '''
+    
+    onAGC = 'onAGC'
+    '''
+    On automatic generation control (AGC).
+    '''
+    
+    plantControl = 'plantControl'
+    '''
+    Plant is controlling.
+    '''
+    
+    pmp = 'pmp'
+    '''
+    '''
+    
+    rel = 'rel'
+    '''
+    '''
+    
+    res = 'res'
+    '''
+    '''
+    
+    scp = 'scp'
+    '''
+    '''
+    
+    unavailable = 'unavailable'
+    '''
+    Not available.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Production'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
+class GeothermalUnitKind(Enum):
+    '''
+    Kind of geothermal.
+    '''
+
+    binaryCycle = 'binaryCycle'
+    '''
+    The moderately hot geothermal water is passed by a secondary fluid
+    with a much lower boiling point than water.
+    '''
+    
+    drySteam = 'drySteam'
+    '''
+    Uses geothermal steam of 150 degree Celsius or greater to turn turbines.
+    '''
+    
+    flashSteam = 'flashSteam'
+    '''
+    Pull deep, high-pressure hot water into lower-pressure tanks and use
+    the resulting flashed steam to drive turbines.
+    '''
+    
+    other = 'other'
+    '''
+    Other type of geothermal generating unit.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Production'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.CIMDatatype)
+@dataclass(repr=False, eq=False)
+class HeatRate(CIMUnit):
+    '''
+    Heat generated, in energy per time unit of elapsed time.
+    '''
+
+    value: float = field()
+    multiplier: UnitMultiplier = field(default=UnitMultiplier.none)
+    @property # read-only
+    def unit(self):
+        return UnitSymbol.J
+    def __init__(self, value, input_unit: str='J', input_multiplier: Optional[str]=None):
+        self.__pint__(value=value, input_unit=input_unit, input_multiplier=input_multiplier)
+    @property
+    def __namespace__(self):
+        return '#'
+    @property
+    def __package__(self):
+        return 'Domain'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return '1'
+    
+
+@stereotype(CIMStereotype.CIMDatatype)
+@dataclass(repr=False, eq=False)
+class Hours(CIMUnit):
+    '''
+    Time specified in hours.
+    '''
+
+    value: float = field()
+    multiplier: UnitMultiplier = field(default=UnitMultiplier.none)
+    @property # read-only
+    def unit(self):
+        return UnitSymbol.h
+    def __init__(self, value, input_unit: str='h', input_multiplier: Optional[str]=None):
+        self.__pint__(value=value, input_unit=input_unit, input_multiplier=input_multiplier)
+    @property
+    def __namespace__(self):
+        return '#'
+    @property
+    def __package__(self):
+        return 'Domain'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return '1'
+    
+
+@stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
+class HydroEnergyConversionKind(Enum):
+    '''
+    Specifies the capability of the hydro generating unit to convert energy
+    as a generator or pump.
+    '''
+
+    generator = 'generator'
+    '''
+    Able to generate power, but not able to pump water for energy storage.
+    '''
+    
+    pumpAndGenerator = 'pumpAndGenerator'
+    '''
+    Able to both generate power and pump water for energy storage.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Production'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
+class HydroPlantStorageKind(Enum):
+    '''
+    The type of hydro power plant.
+    '''
+
+    pumpedStorage = 'pumpedStorage'
+    '''
+    Pumped storage.
+    '''
+    
+    runOfRiver = 'runOfRiver'
+    '''
+    Run of river.
+    '''
+    
+    storage = 'storage'
+    '''
+    Storage.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Production'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
+class HydroTurbineKind(Enum):
+    '''
+    Type of turbine.
+    '''
+
+    francis = 'francis'
+    '''
+    Francis.
+    '''
+    
+    kaplan = 'kaplan'
+    '''
+    Kaplan.
+    '''
+    
+    pelton = 'pelton'
+    '''
+    Pelton.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'GenerationTrainingSimulation'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@dataclass(repr=False, eq=False)
+class Identity(Identity):
+    '''
+    This is a root class to provide common identification for all classes.
+    '''
+
+    identifier: Optional[UUID] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    A universally unique object identifier. Used to uniquely identify persistent
+    objects between CIM messages.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Core'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.NC)
+@dataclass(repr=False, eq=False)
+class ACDCTimePoint(Identity):
+    '''
+    ACDC values for a given point in time.
+    '''
+
+    atTime: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The time the data is valid for.
+    '''
+    
+    p: Optional[ ActivePower ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Active power at the point of common coupling. Load sign convention
+    is used, i.e. positive sign means flow out from a node.
+    Starting value for a steady state solution in the case a simplified
+    power flow model is used.
+    '''
+    
+    q: Optional[ ReactivePower ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Reactive power at the point of common coupling. Load sign convention
+    is used, i.e. positive sign means flow out from a node.
+    Starting value for a steady state solution in the case a simplified
+    power flow model is used.
+    '''
+    
+    targetPpcc: Optional[ ActivePower ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Real power injection target in AC grid, at point of common coupling.
+    Load sign convention is used, i.e. positive sign means flow out from
+    a node.
+    '''
+    
+    targetUdc: Optional[ Voltage ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Target value for DC voltage magnitude. The attribute shall be a positive
+    value.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://entsoe.eu/ns/nc#'
+    @property
+    def __package__(self):
+        return 'ExtSchedule'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Compound)
+@dataclass(repr=False, eq=False)
+class AcceptanceTest(Identity):
+    '''
+    Acceptance test for assets.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Assets'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@stereotype(CIMStereotype.NC)
+@dataclass(repr=False, eq=False)
+class ActivePowerLimitTimePoint(Identity):
+    '''
+    Active power limit for a given point in time.
+    '''
+
+    atTime: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The time the data is valid for.
+    '''
+    
+    value: Optional[ ActivePower ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Value of active power limit. The attribute shall be a positive value
+    or zero.
+    '''
+    
+    ActivePowerLimitSchedule: Optional[ActivePowerLimitSchedule] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['OfAggregate', 'NC'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'ActivePowerLimitSchedule.ActivePowerLimitTimePoint',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The active power limit schedule that has this time point.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://entsoe.eu/ns/nc#'
+    @property
+    def __package__(self):
+        return 'ExtSchedule'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class AgentRoleQualification(Identity):
+    '''
+    A qualification required for an agent to play an agent role. For example,
+    certain skills are required and must be certified in order for a person
+    (typically a member of a crew) to be qualified to perform a task.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Common'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@dataclass(repr=False, eq=False)
+class Anchor(Identity):
+    '''
+    Anchor.
+    '''
+
+    anchorRodCount: Optional[int] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Number of anchor rods used.
+    '''
+    
+    anchorKind: Optional[ AnchorKind ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['enumeration', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Kind of anchor.
+    '''
+    
+    anchorRodLength: Optional[ Length ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Length of anchor rod(s) used.
+    '''
+    
+    OverheadStructure: Optional[OverheadStructure] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'OverheadStructure.Anchor',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Assets'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@stereotype(CIMStereotype.NC)
+@dataclass(repr=False, eq=False)
+class ApparentPowerLimitTimePoint(Identity):
+    '''
+    Apparent power limit for a given point in time.
+    '''
+
+    atTime: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The time the data is valid for.
+    '''
+    
+    value: Optional[ ApparentPower ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The apparent power limit. The attribute shall be a positive value or
+    zero.
+    '''
+    
+    ApparentPowerLimitSchedule: Optional[ApparentPowerLimitSchedule] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['OfAggregate', 'NC'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'ApparentPowerLimitSchedule.ApparentPowerLimitTimePoint',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The apparent power limit schedule that has this time point.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://entsoe.eu/ns/nc#'
+    @property
+    def __package__(self):
+        return 'ExtSchedule'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class AreaConfiguration(Identity):
+    '''
+    Configuration by which switch open/close positions group quasi-static connected
+    areas into topological area(s).
+    '''
+
+    priority: Optional[int] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Indexing of a given switching configuration. A priority of 1 means
+    the configuration indicates all switches are in their normal-open /
+    normal-closed configuration.
+    '''
+    
+    ConnectedArea: list[ConnectedArea] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'ConnectedArea.AreaConfiguration',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    Set of persistent connectivity-based areas grouped into larger topological
+    area based on current switching configuration.
+    '''
+    
+    TopologicalArea: list[TopologicalArea] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'TopologicalArea.AreaConfiguration',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    Larger topological area(s) containing given connected areas for the
+    current area configuration
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'TopologyEXT'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.NC)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class AssessedElementRegularTimePoint(Identity):
+    '''
+    Assessed element instruction value at a given point in time.
+    '''
+
+    enabled: Optional[bool] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    It identifies if the assessed element is enabled. True means enabled,
+    False means disabled.
+    '''
+    
+    appointedMargin: Optional[ PerCent ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The percentage (appointed to a region) of the remaining margin obtained
+    in the grid model to reach its current limit. The maximum percentage
+    shall by default be 10% of the remaining margin.
+    It is only used when an assessed element is considered conservative
+    for a region.
+    The allowed value range is [0,100].
+    '''
+    
+    maxFlow: Optional[ ActivePower ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Maximum flow on an a conducting equipment or a collection of conducting
+    equipment forming a power transfer corridor. For assessed elements
+    that is becomes critical due to contingency, this value represents
+    the maximum flow with remedial action taken into consideration.
+    '''
+    
+    scannedThresholdMargin: Optional[ PerCent ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Threshold percentage that a scanned element can be overloaded, on a
+    given element, on top of any overload prior to optimisation (default=
+    5%). e.g. Initial loading of the element is 110%, with a 5% scanned
+    threshold margin, the new maximum is 115% of the limit (e.g. PATL,
+    TATL, etc).
+    The allowed value range is [0,100].
+    '''
+    
+    virtualPositiveMargin: Optional[ PerCent ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    A margin defined only for scanned AssessedElement (If AssessedElement.ScannedForRegion
+    is present) in order to represent the influence of available remedial
+    action which is not cross-border relevant remedial action.
+    The margin is modifying the limits used for the assessment whatever
+    the limit it is (e.g. PATL, TATL).This symbolizes a remedial action
+    that can be applied internally by the System Operator. It will be resolved
+    by the System Operator and not by the optimization of remedial actions.
+    The attribute shall be a positive value.
+    The allowed value range is [0,100].
+    '''
+    
+    AssessedElementRegularSchedule: Optional[AssessedElementRegularSchedule] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['OfAggregate', 'NC'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'AssessedElementRegularSchedule.AssessedElementRegularTimePoint',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Assessed element regular schedule which has assessed element regular
+    time points.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://entsoe.eu/ns/nc#'
+    @property
+    def __package__(self):
+        return 'ExtSchedule'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@stereotype(CIMStereotype.NC)
+@dataclass(repr=False, eq=False)
+class AssessedElementTimePoint(Identity):
+    '''
+    Assessed element instruction value at a given point in time.
+    '''
+
+    atTime: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The time the data is valid for.
+    '''
+    
+    coordinatedValidationAdjustmentJustification: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    A text description provided by the coordinated capacity calculator
+    (CCC) for justifying the reduction of Remaining Available Margin (RAM)
+    by means of Coordinated Validation Adjustment (CVA). This justification
+    is not intended for any application processing purpose, it should only
+    be used for reporting.
+    '''
+    
+    criticalElementContingencyJustification: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Justification indicating the kind of critical element contingency.
+    This justification is not intended for any application processing purpose,
+    it should only be used for reporting.
+    '''
+    
+    enabled: Optional[bool] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    It identifies if the assessed element is enabled. True means enabled,
+    False means disabled.
+    '''
+    
+    individualValidationAdjustmentJustification: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    A text description provided by System Operators for justifying the
+    reduction of Remaining Available Margin (RAM) by means of Individual
+    Validation Adjustment (IVA). This justification is not intended for
+    any application processing purpose, it should only be used for reporting.
+    '''
+    
+    targetRemainingAvailableMarginJustification: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Justification indicating the target remaining available margin. This
+    justification is not intended for any application processing purpose,
+    it should only be used for reporting.
+    '''
+    
+    appointedMargin: Optional[ PerCent ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The percentage (appointed to a region) of the remaining margin obtained
+    in the grid model to reach its current limit. The maximum percentage
+    shall by default be 10% of the remaining margin.
+    It is only used when an assessed element is considered conservative
+    for a region.
+    The allowed value range is [0,100].
+    '''
+    
+    coordinatedValidationAdjustment: Optional[ ActivePower ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    A positive value expressed in MW, calculated and provided by the coordinated
+    capacity calculator (CCC) for the reduction of Remaining Available
+    Margin (RAM) in order to ensure grid security.
+    '''
+    
+    exclusionReason: Optional[ SecuredExclusionReasonKind ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Reason for not associating this assessed element with a secured region.
+    '''
+    
+    individualValidationAdjustment: Optional[ ActivePower ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    A positive value expressed in MW, calculated and provided by System
+    Operators from their individual validation process for the reduction
+    of Remaining Available Margin in order to ensure grid security.
+    '''
+    
+    individualValidationAdjustmentShare: Optional[ ActivePower ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    A positive value expressed in MW, calculated by the coordinated capacity
+    calculator (CCC) based on the provided Individual Validation Adjustment
+    (IVA) by System Operators in order to show the actual reduction of
+    Remaining Available Margin (RAM). Individual Validation Adjustment
+    Share is a positive non-zero value. It is equal or less than the Individual
+    Validation Adjustment value.
+    '''
+    
+    maxFlow: Optional[ ActivePower ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Maximum flow on an a conducting equipment or a collection of conducting
+    equipment forming a power transfer corridor. For assessed elements
+    that is becomes critical due to contingency, this value represents
+    the maximum flow with remedial action taken into consideration.
+    '''
+    
+    scannedThresholdMargin: Optional[ PerCent ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Threshold percentage that a scanned element can be overloaded, on a
+    given element, on top of any overload prior to optimisation (default=
+    5%). e.g. Initial loading of the element is 110%, with a 5% scanned
+    threshold margin, the new maximum is 115% of the limit (e.g. PATL,
+    TATL, etc).
+    The allowed value range is [0,100].
+    '''
+    
+    virtualPositiveMargin: Optional[ PerCent ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    A margin defined only for scanned AssessedElement (If AssessedElement.ScannedForRegion
+    is present) in order to represent the influence of available remedial
+    action which is not cross-border relevant remedial action.
+    The margin is modifying the limits used for the assessment whatever
+    the limit it is (e.g. PATL, TATL).This symbolizes a remedial action
+    that can be applied internally by the System Operator. It will be resolved
+    by the System Operator and not by the optimization of remedial actions.
+    The attribute shall be a positive value.
+    The allowed value range is [0,100].
+    '''
+    
+    AssessedElementSchedule: Optional[AssessedElementSchedule] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['OfAggregate', 'NC'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'AssessedElementSchedule.AssessedElementTimePoint',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The assessed element schedule that has this time point.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://entsoe.eu/ns/nc#'
+    @property
+    def __package__(self):
+        return 'ExtSchedule'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@stereotype(CIMStereotype.NC)
+@dataclass(repr=False, eq=False)
+class AssessedElementWithContingency(Identity):
+    '''
+    Combination of an assessed element and a contingency.
+    '''
+
+    mRID: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Master resource identifier issued by a model authority. The mRID is
+    unique within an exchange context. Global uniqueness is easily achieved
+    by using a UUID, as specified in RFC 4122, for the mRID. The use of
+    UUID is strongly recommended.
+    For CIMXML data files in RDF syntax conforming to IEC 61970-552, the
+    mRID is mapped to rdf:ID or rdf:about attributes that identify CIM
+    object elements.
+    '''
+    
+    enabled: Optional[bool] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    If true, the assessed element with contingency is enabled, otherwise
+    it is disabled.
+    '''
+    
+    normalEnabled: Optional[bool] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    If true, the assessed element with contingency is enabled, otherwise
+    it is disabled under normal operating conditions.
+    '''
+    
+    combinationConstraintKind: Optional[ ElementCombinationConstraintKind ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Defines the combination constraint of the AssessedElement and Contingency.
+    If included, this assessed element is only assessed for this contingency.
+    Else if excluded, this assessed element should not be assessed for
+    this contingency. Considered shall not be used for this combination.
+    '''
+    
+    GenericEnablingSchedule: list[GenericEnablingSchedule] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['NC'],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'GenericEnablingSchedule.AssessedElementWithContingency',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': False,
+        })
+    '''
+    Enabling schedule which belongs to the assessed element with contingency.
+    '''
+    
+    AssessedElement: Optional[AssessedElement] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['NC'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'AssessedElement.AssessedElementWithContingency',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The assessed element defined for this contingency and assessed element
+    combination.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://entsoe.eu/ns/nc#'
+    @property
+    def __package__(self):
+        return 'ExtAssessedElement'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.NC)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class AssessedElementWithRemedialAction(Identity):
+    '''
+    Combination of an assessed element and a remedial action
+    '''
+
+    mRID: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Master resource identifier issued by a model authority. The mRID is
+    unique within an exchange context. Global uniqueness is easily achieved
+    by using a UUID, as specified in RFC 4122, for the mRID. The use of
+    UUID is strongly recommended.
+    For CIMXML data files in RDF syntax conforming to IEC 61970-552, the
+    mRID is mapped to rdf:ID or rdf:about attributes that identify CIM
+    object elements.
+    '''
+    
+    enabled: Optional[bool] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    If true, the assessed element with remedial action is enabled, otherwise
+    it is disabled.
+    '''
+    
+    normalEnabled: Optional[bool] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    If true, the assessed element with remedial action is enabled, otherwise
+    it is disabled under normal operating conditions.
+    '''
+    
+    combinationConstraintKind: Optional[ ElementCombinationConstraintKind ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Defines the combination constraint of the AssessedElement and Remedial
+    Action. If included, this remedial action is only assessed for this
+    assessed element. Else if excluded, this remedial action should not
+    be used for this assessed element. Else if considered, this remedial
+    action can be considered for this assessed element.
+    '''
+    
+    GenericEnablingSchedule: list[GenericEnablingSchedule] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['NC'],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'GenericEnablingSchedule.AssessedElementWithRemedialAction',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': False,
+        })
+    '''
+    Enabling schedule which belongs to the assessed element with remedial
+    action.
+    '''
+    
+    AssessedElement: Optional[AssessedElement] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['NC'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'AssessedElement.AssessedElementWithRemedialAction',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The assessed element defined for this assessed element and remedial
+    action combination.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://entsoe.eu/ns/nc#'
+    @property
+    def __package__(self):
+        return 'ExtAssessedElement'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@dataclass(repr=False, eq=False)
+class AssetOwner(Identity):
+    '''
+    Owner of the asset.
+    '''
+
+    Ownerships: list[Ownership] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['ShadowExtension'],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'Ownership.AssetOwner',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    All ownerships of this owner.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Assets'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@dataclass(repr=False, eq=False)
+class AssetUser(Identity):
+    '''
+    Organisation that is a user of the asset.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Assets'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@stereotype(CIMStereotype.NC)
+@dataclass(repr=False, eq=False)
+class AsynchronousMachineTimePoint(Identity):
+    '''
+    Asynchronous machine values for a given point in time.
+    '''
+
+    atTime: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The time the data is valid for.
+    '''
+    
+    asynchronousMachineType: Optional[ AsynchronousMachineKind ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Indicates the type of Asynchronous Machine (motor or generator).
+    '''
+    
+    AsynchronousMachineSchedule: Optional[AsynchronousMachineSchedule] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['OfAggregate', 'NC'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'AsynchronousMachineSchedule.AsynchronousMachineTimePoint',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The asynchronous machine schedule that has this time point.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://entsoe.eu/ns/nc#'
+    @property
+    def __package__(self):
+        return 'ExtSchedule'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class AutomationBlockGroup(Identity):
+    '''
+    Grouping of function block that are operated with the same priority as
+    settings.
+    '''
+
+    priority: Optional[int] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Value 0 means ignore priority. 1 means the highest priority, 2 is the
+    second highest priority.
+    '''
+    
+    FunctionBlock: list[FunctionBlock] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'FunctionBlock.AutomationBlockGroup',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    Function block which belongs to an automation block group.
+    '''
+    
+    AutomationFunction: Optional[AutomationFunction] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['OfAggregate'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'AutomationFunction.AutomationBlockGroup',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Automation function which has automation block group.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Protection'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.NC)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class AvailabilityTimePoint(Identity):
+    '''
+    Availability instruction value at a given point in time.
+    '''
+
+    atTime: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The time the data is valid for.
+    '''
+    
+    available: Optional[bool] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    It identifies if the element is available. True means available, False
+    means unavailable.
+    '''
+    
+    GenericAvailabilitySchedule: Optional[GenericAvailableSchedule] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['OfAggregate', 'NC'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'GenericAvailableSchedule.AvailabilityTimePoint',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The availability schedule which belongs to the availability timepoint.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://entsoe.eu/ns/nc#'
+    @property
+    def __package__(self):
+        return 'ExtSchedule'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.NC)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class BatteryUnitTimePoint(Identity):
+    '''
+    Battery unit values for a given point in time.
+    '''
+
+    atTime: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The time the data is valid for.
+    '''
+    
+    batteryState: Optional[ BatteryStateKind ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The current state of the battery (charging, full, etc.).
+    '''
+    
+    storedE: Optional[ RealEnergy ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Amount of energy currently stored. The attribute shall be a positive
+    value or zero and lower than BatteryUnit.ratedE.
+    '''
+    
+    BatteryUnitSchedule: Optional[BatteryUnitSchedule] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['OfAggregate', 'NC'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'BatteryUnitSchedule.BatteryUnitTimePoint',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The battery unit schedule that has this time point.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://entsoe.eu/ns/nc#'
+    @property
+    def __package__(self):
+        return 'ExtSchedule'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class BranchGroupTerminal(Identity):
+    '''
+    A specific directed terminal flow for a branch group.
+    '''
+
+    positiveFlowIn: Optional[bool] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The flow into the terminal is summed if set true. The flow out of the
+    terminal is summed if set false.
+    '''
+    
+    BranchGroup: Optional[BranchGroup] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['OfAggregate'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'BranchGroup.BranchGroupTerminal',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The branch group to which the directed branch group terminals belong.
+    '''
+    
+    Terminal: Optional[Terminal] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['ShadowExtension'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'Terminal.BranchGroupTerminal',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The terminal to be summed.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'OperationalLimits'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@stereotype(CIMStereotype.GridAPPSD)
+@stereotype(CIMStereotype.MCT)
+@dataclass(repr=False, eq=False)
+class CableArmorInfo(Identity):
+    '''
+    '''
+
+    diameterOverArmor: Optional[ Length ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
+    layLength: Optional[ Length ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
+    strandRadius: Optional[ Length ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
+    tapeLap: Optional[ PerCent ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
+    tapeThickness: Optional[ Length ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
+    TapeWidth: Optional[ Length ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
+    Thickness: Optional[ Length ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://gridappsd.org/CIM/extension#'
+    @property
+    def __package__(self):
+        return 'AssetInfoEXT'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.GridAPPSD)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class CapacitorBankPhaseInfo(Identity):
+    '''
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://gridappsd.org/CIM/extension#'
+    @property
+    def __package__(self):
+        return 'AssetInfoEXT'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@stereotype(CIMStereotype.NC)
+@dataclass(repr=False, eq=False)
+class CapacityTimePoint(Identity):
+    '''
+    Capacity instruction value at a given point in time.
+    '''
+
+    atTime: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The time the data is valid for.
+    '''
+    
+    maxAllocatedP: Optional[ ActivePower ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The maximum active power that can be imported to the bidding zone.
+    Load sign convention is used, i.e. negative number means an import,
+    positive number means an export.
+    '''
+    
+    maxAllocatedQ: Optional[ ReactivePower ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The maximum reactive power that can be imported to the bidding zone.
+    Load sign convention is used, i.e. negative number means an import,
+    positive number means an export.
+    '''
+    
+    maxP: Optional[ ActivePower ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Maximum active power.
+    '''
+    
+    maxQ: Optional[ ActivePower ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Maximum reactive power.
+    '''
+    
+    minAllocatedP: Optional[ ActivePower ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The minimum active power that can be imported to the bidding zone.
+    Load sign convention is used, i.e. negative number means an import,
+    positive number means an export.
+    '''
+    
+    minAllocatedQ: Optional[ ActivePower ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The minimum reactive power that can be imported to the bidding zone.
+    Load sign convention is used, i.e. negative number means an import,
+    positive number means an export.
+    '''
+    
+    minP: Optional[ ActivePower ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Minimum active power.
+    '''
+    
+    minQ: Optional[ ActivePower ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Minimum reactive power.
+    '''
+    
+    CapacitySchedule: Optional[CapacitySchedule] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['OfAggregate', 'NC'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'CapacitySchedule.CapacityTimePoint',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The capacity schedule which belongs to the capacity timepoint.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://entsoe.eu/ns/nc#'
+    @property
+    def __package__(self):
+        return 'ExtSchedule'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@stereotype(CIMStereotype.dcat)
+@dataclass(repr=False, eq=False)
+class CatalogRecord(Identity):
+    '''
+    A record in a data catalog, describing the registration of a single dataset
+    or data service.
+    '''
+
+    description: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['dct', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://purl.org/dc/terms/',
+        'serialize': True,
+        })
+    '''
+    An account of the resource.
+    Description may include but is not limited to: an abstract, a table
+    of contents, a graphical representation, or a free-text account of
+    the resource.
+    '''
+    
+    issued: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['dct', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://purl.org/dc/terms/',
+        'serialize': True,
+        })
+    '''
+    The date of listing (i.e. formal recording) of the corresponding dataset
+    or service in the catalog.
+    '''
+    
+    modified: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['dct', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://purl.org/dc/terms/',
+        'serialize': True,
+        })
+    '''
+    Date on which the resource was changed.
+    Recommended practice is to describe the date, date/time, or period
+    of time as recommended for the property Date, of which this is a subproperty.
+    '''
+    
+    title: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['dct', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://purl.org/dc/terms/',
+        'serialize': True,
+        })
+    '''
+    A name given to the record.
+    '''
+    
+    Catalog: Optional[Catalog] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['dcat'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'Catalog.Record',
+        'namespace': 'http://www.w3.org/ns/dcat#',
+        'serialize': True,
+        })
+    '''
+    The catalog the record is based on.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://www.w3.org/ns/dcat#'
+    @property
+    def __package__(self):
+        return 'DCAT'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class ComModuleInfo(Identity):
+    '''
+    Communication module asset informtion
+    '''
+
+    direction: Optional[ ComDirectionKind ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['enumeration', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Communication direction.
+    '''
+    
+    technology: Optional[ ComTechnologyKind ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['enumeration', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Communication technology.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'AssetInfo'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.NC)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class ContingencyTimePoint(Identity):
+    '''
+    Contingency instruction value at a given point in time.
+    '''
+
+    atTime: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The time the data is valid for.
+    '''
+    
+    mustStudy: Optional[bool] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Set true if must study this contingency.
+    '''
+    
+    probability: Optional[ PerCent ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Probability of occurrence. The allowed value range is [0,100].
+    '''
+    
+    ContingencySchedule: Optional[ContingencySchedule] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['OfAggregate', 'NC'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'ContingencySchedule.ContingencyTimePoint',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The contingency schedule that has this time point.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://entsoe.eu/ns/nc#'
+    @property
+    def __package__(self):
+        return 'ExtSchedule'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@stereotype(CIMStereotype.NC)
+@dataclass(repr=False, eq=False)
+class ContingencyWithRemedialAction(Identity):
+    '''
+    Combination of a contingency and a remedial action. ContingencyWithRemedialAction
+    shall not be instantiated for preventive RemedialAction (RemedialAction.kind
+    equals RemedialActionKind.preventive).
+    '''
+
+    mRID: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Master resource identifier issued by a model authority. The mRID is
+    unique within an exchange context. Global uniqueness is easily achieved
+    by using a UUID, as specified in RFC 4122, for the mRID. The use of
+    UUID is strongly recommended.
+    For CIMXML data files in RDF syntax conforming to IEC 61970-552, the
+    mRID is mapped to rdf:ID or rdf:about attributes that identify CIM
+    object elements.
+    '''
+    
+    enabled: Optional[bool] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    If true, the contingency with remedial action is enabled, otherwise
+    it is disabled.
+    '''
+    
+    normalEnabled: Optional[bool] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    If true, the contingency with remedial action is enabled, otherwise
+    it is disabled under normal operating conditions.
+    '''
+    
+    combinationConstraintKind: Optional[ ElementCombinationConstraintKind ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Defines the combination constraint of the Contingency and Remedial
+    Action. If included, this remedial action can only be applied for this
+    contingency. Else if excluded, this remedial action should not be used
+    for this contingency. Else if considered, this remedial action can
+    be considered for this contingency.
+    '''
+    
+    GenericEnablingSchedule: list[GenericEnablingSchedule] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['NC'],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'GenericEnablingSchedule.ContingencyWithRemedialAction',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': False,
+        })
+    '''
+    Enabling schedule associated to a contingency with remedial action.
+    '''
+    
+    Contingency: Optional[Contingency] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['NC'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'Contingency.ContingencyWithRemedialAction',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The contingency that is associated with a remedial action, i.e. the
+    contingency that is the cause for the creation of a remedial action
+    and justifies it or would usually be resolved with a remedial action.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://entsoe.eu/ns/nc#'
+    @property
+    def __package__(self):
+        return 'ExtContingency'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@stereotype(CIMStereotype.NC)
+@dataclass(repr=False, eq=False)
+class ControlAreaTimePoint(Identity):
+    '''
+    Participation factor for a given point in time.
+    '''
+
+    atTime: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The time the data is valid for.
+    '''
+    
+    netInterchange: Optional[ ActivePower ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The specified positive net interchange into the control area, i.e.
+    positive sign means flow into the area.
+    '''
+    
+    pTolerance: Optional[ ActivePower ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Active power net interchange tolerance. The attribute shall be a positive
+    value or zero.
+    '''
+    
+    ControlAreaSchedule: Optional[ControlAreaSchedule] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['OfAggregate', 'NC'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'ControlAreaSchedule.ControlAreaTimePoint',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The control area schedule that has this time point.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://entsoe.eu/ns/nc#'
+    @property
+    def __package__(self):
+        return 'ExtSchedule'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.NC)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class CostVolumePotentialTimePoint(Identity):
+    '''
+    Cost volume potential value at a given point in time.
+    '''
+
+    atTime: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The time the data is valid for.
+    '''
+    
+    price: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Maximum active power.
+    '''
+    
+    currency: Optional[ Currency ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The maximum reactive power that can be imported to the bidding zone.
+    Load sign convention is used, i.e. negative number means an import,
+    positive number means an export.
+    '''
+    
+    p: Optional[ ActivePower ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The maximum active power that can be imported to the bidding zone.
+    Load sign convention is used, i.e. negative number means an import,
+    positive number means an export.
+    '''
+    
+    CostVolumePotentialSchedule: Optional[CostVolumePotentialSchedule] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['OfAggregate', 'NC'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'CostVolumePotentialSchedule.CostVolumePotentialTimePoint',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The cost volume potential schedule that has this time point.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://entsoe.eu/ns/nc#'
+    @property
+    def __package__(self):
+        return 'ExtSchedule'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.NC)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class CrossBorderRelevance(Identity):
+    '''
+    Combination of an assessed element and one or more bidding zone border
+    that are affected by the assessment.
+    '''
+
+    GenericEnablingSchedule: list[GenericEnablingSchedule] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['NC'],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'GenericEnablingSchedule.CrossBorderRelevance',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': False,
+        })
+    '''
+    Enabling schedule which belongs to the cross border relevant.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://entsoe.eu/ns/nc#'
+    @property
+    def __package__(self):
+        return 'ExtAssessedElement'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.NC)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class CsConverterTimePoint(ACDCTimePoint):
+    '''
+    CSConverter values for a given point in time.
+    '''
+
+    operatingMode: Optional[ CsOperatingModeKind ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Indicates whether the DC pole is operating as an inverter or as a rectifier.
+    It is converter�s control variable used in power flow.
+    '''
+    
+    pPccControl: Optional[ CsPpccControlKind ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Kind of active power control.
+    '''
+    
+    targetAlpha: Optional[ AngleDegrees ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Target firing angle. It is converter�s control variable used in power
+    flow. It is only applicable for rectifier if continuous tap changer
+    control is used. Allowed values are within the range minAlpha&lt;=targetAlpha&lt;=maxAlpha.
+    The attribute shall be a positive value.
+    '''
+    
+    targetGamma: Optional[ AngleDegrees ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    Target extinction angle. It is converter�s control variable used in
+    power flow. It is only applicable for inverter if continuous tap changer
+    control is used. Allowed values are within the range minGamma&lt;=targetGamma&lt;=maxGamma.
+    The attribute shall be a positive value.
+    '''
+    
+    targetIdc: Optional[ CurrentFlow ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['NC', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    DC current target value. It is converter�s control variable used in
+    power flow. The attribute shall be a positive value.
+    '''
+    
+    CsConverterSchedule: Optional[CsConverterSchedule] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['OfAggregate', 'NC'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'CsConverterSchedule.CsConverterTimePoint',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The CS converter schedule that has this time point.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://entsoe.eu/ns/nc#'
+    @property
+    def __package__(self):
+        return 'ExtSchedule'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class CurrentDroopOverride(Identity):
+    '''
+    Current droop override uses the following logic:
+    - When the current exceeds a threshold the device executes the following
+    transitions: 1) When injecting an inductive voltage or in monitoring mode
+    the device tends to inject a voltage proportional to the difference between
+    the line current and the aforementioned threshold. 2) When injecting a
+    capacitive voltage the device transitions to monitoring mode.
+    - If the aforementioned proportional voltage is lower than the initial
+    one, the voltage injection remains unchanged.
+    Current droop override is not applied when the device operates in currentDroop
+    mode.
+    '''
+
+    mRID: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Master resource identifier issued by a model authority. The mRID is
+    unique within an exchange context. Global uniqueness is easily achieved
+    by using a UUID, as specified in RFC 4122, for the mRID. The use of
+    UUID is strongly recommended.
+    For CIMXML data files in RDF syntax conforming to IEC 61970-552, the
+    mRID is mapped to rdf:ID or rdf:about attributes that identify CIM
+    object elements.
+    '''
+    
+    droopCapacitive: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Droop in capacitive region. The unit is V/A.
+    '''
+    
+    droopInductive: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Droop in inductive region. The unit is V/A.
+    '''
+    
+    enabled: Optional[bool] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    True, if the current droop override is enabled (active). Otherwise
+    false.
+    '''
+    
+    offsetCapacitiveI: Optional[ CurrentFlow ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Offset in capacitive region.
+    '''
+    
+    offsetInductiveI: Optional[ CurrentFlow ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Offset in capacitive region.
+    '''
+    
+    targetValueCapacitiveI: Optional[ CurrentFlow ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Setpoint when control is active in capacitive region.
+    '''
+    
+    targetValueInductiveI: Optional[ CurrentFlow ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Setpoint when control is active in inductive region.
+    '''
+    
+    SSSCController: Optional[SSSCController] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'SSSCController.CurrentDroopOverride',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The SSSC controller to which this CurrentDroopOverride applies to.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'FACTS'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.NC)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class CurrentLimitTimePoint(Identity):
+    '''
+    Current limit values for a given point in time.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://entsoe.eu/ns/nc#'
+    @property
+    def __package__(self):
+        return 'ExtSchedule'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class CurveData(Identity):
+    '''
+    Multi-purpose data points for defining a curve. The use of this generic
+    class is discouraged if a more specific class can be used to specify the
+    X and Y axis values along with their specific data types.
+    '''
+
+    xvalue: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The data value of the X-axis variable, depending on the X-axis units.
+    '''
+    
+    y1value: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The data value of the first Y-axis variable, depending on the Y-axis
+    units.
+    '''
+    
+    y2value: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The data value of the second Y-axis variable (if present), depending
+    on the Y-axis units.
+    '''
+    
+    y3value: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The data value of the third Y-axis variable (if present), depending
+    on the Y-axis units.
+    '''
+    
+    Curve: Optional[Curve] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['OfAggregate'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'Curve.CurveDatas',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The curve of this curve data point.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Core'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Compound)
+@dataclass(repr=False, eq=False)
+class DeploymentDate(Identity):
+    '''
+    Dates for deployment events of an asset. May have multiple deployment type
+    dates for this device and a compound type allows a query to return multiple
+    dates.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Assets'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
 @stereotype(CIMStereotype.Concrete)
 @stereotype(CIMStereotype.dcat)
 @dataclass(repr=False, eq=False)
@@ -7053,228 +7831,6 @@ class Distribution(Identity):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.enumeration)
-@stereotype(CIMStereotype.Attribute)
-class EVTypeKind(Enum):
-    '''
-    Type of EV (e.g., BEV, PHEV, bus, truck, motorcycle).
-    '''
-
-    bEV = 'bEV'
-    '''
-    battery electric vehicle
-    '''
-    
-    bus = 'bus'
-    '''
-    bus
-    '''
-    
-    motorcycle = 'motorcycle'
-    '''
-    motorcycle
-    '''
-    
-    other = 'other'
-    '''
-    other
-    '''
-    
-    phEV = 'phEV'
-    '''
-    plugin hybrid electric vehicle
-    '''
-    
-    truck = 'truck'
-    '''
-    truck
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'AssetEXT'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.GridAPPSD)
-@stereotype(CIMStereotype.enumeration)
-@stereotype(CIMStereotype.Attribute)
-class EarthModelKind(Enum):
-    '''
-    '''
-
-    carson = 'carson'
-    '''
-    '''
-    
-    deri = 'deri'
-    '''
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://gridappsd.org/CIM/extension#'
-    @property
-    def __package__(self):
-        return 'WiresEXT'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.NC)
-@stereotype(CIMStereotype.enumeration)
-@stereotype(CIMStereotype.Attribute)
-class ElementCombinationConstraintKind(Enum):
-    '''
-    Kind of constraint for an element combination.
-    '''
-
-    considered = 'considered'
-    '''
-    Element combination can be considered.
-    '''
-    
-    excluded = 'excluded'
-    '''
-    Element combination is excluded.
-    '''
-    
-    included = 'included'
-    '''
-    Element combination is included.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtAssessedElement'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.CIMDatatype)
-@dataclass(repr=False, eq=False)
-class Emission(CIMUnit):
-    '''
-    Quantity of emission per fuel heat content.
-    '''
-
-    value: float = field()
-    multiplier: UnitMultiplier = field(default=UnitMultiplier.none)
-    @property # read-only
-    def unit(self):
-        return UnitSymbol.kgPerJ
-    def __init__(self, value, input_unit: str='kgPerJ', input_multiplier: Optional[str]=None):
-        self.__pint__(value=value, input_unit=input_unit, input_multiplier=input_multiplier)
-    @property
-    def __namespace__(self):
-        return '#'
-    @property
-    def __package__(self):
-        return 'Domain'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return '1'
-    
-
-@stereotype(CIMStereotype.enumeration)
-@stereotype(CIMStereotype.Attribute)
-class EmissionType(Enum):
-    '''
-    The type of emission.
-    '''
-
-    carbonDioxide = 'carbonDioxide'
-    '''
-    Carbon dioxide.
-    '''
-    
-    carbonDisulfide = 'carbonDisulfide'
-    '''
-    Carbon disulfide.
-    '''
-    
-    chlorine = 'chlorine'
-    '''
-    Chlorine.
-    '''
-    
-    hydrogenSulfide = 'hydrogenSulfide'
-    '''
-    Hydrogen sulfide.
-    '''
-    
-    nitrogenOxide = 'nitrogenOxide'
-    '''
-    Nitrogen oxide.
-    '''
-    
-    sulfurDioxide = 'sulfurDioxide'
-    '''
-    Sulfur dioxide.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Production'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.enumeration)
-@stereotype(CIMStereotype.Attribute)
-class EmissionValueSource(Enum):
-    '''
-    The source of the emission value.
-    '''
-
-    calculated = 'calculated'
-    '''
-    Calculated.
-    '''
-    
-    measured = 'measured'
-    '''
-    Measured.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Production'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.Concrete)
 @stereotype(CIMStereotype.NC)
 @dataclass(repr=False, eq=False)
@@ -7407,47 +7963,6 @@ class EnergyConnectionTimePoint(Identity):
         })
     '''
     The energy connection schedule that has this time point.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtSchedule'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.NC)
-@stereotype(CIMStereotype.enumeration)
-@stereotype(CIMStereotype.Attribute)
-class EnergyDemandKind(Enum):
-    '''
-    Kind of energy demand.
-    '''
-
-    consumption = 'consumption'
-    '''
-    '''
-    
-    export = 'export'
-    '''
-    '''
-    
-    _import = '_import'
-    '''
-    '''
-    
-    production = 'production'
-    '''
-    '''
-    
-    storage = 'storage'
-    '''
     '''
     
     @property
@@ -7795,34 +8310,6 @@ class ExternalNetworkInjectionTimePoint(Identity):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.CIMDatatype)
-@dataclass(repr=False, eq=False)
-class Force(CIMUnit):
-    '''
-    Force in newtons. It shall be a positive value or zero.
-    '''
-
-    value: float = field()
-    multiplier: UnitMultiplier = field(default=UnitMultiplier.none)
-    @property # read-only
-    def unit(self):
-        return UnitSymbol.N
-    def __init__(self, value, input_unit: str='N', input_multiplier: Optional[str]=None):
-        self.__pint__(value=value, input_unit=input_unit, input_multiplier=input_multiplier)
-    @property
-    def __namespace__(self):
-        return '#'
-    @property
-    def __package__(self):
-        return 'Domain'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return '1'
-    
-
 @dataclass(repr=False, eq=False)
 class Foundation(Anchor):
     '''
@@ -7843,34 +8330,6 @@ class Foundation(Anchor):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.CIMDatatype)
-@dataclass(repr=False, eq=False)
-class Frequency(CIMUnit):
-    '''
-    Cycles per second.
-    '''
-
-    value: float = field()
-    multiplier: UnitMultiplier = field(default=UnitMultiplier.none)
-    @property # read-only
-    def unit(self):
-        return UnitSymbol.Hz
-    def __init__(self, value, input_unit: str='Hz', input_multiplier: Optional[str]=None):
-        self.__pint__(value=value, input_unit=input_unit, input_multiplier=input_multiplier)
-    @property
-    def __namespace__(self):
-        return '#'
-    @property
-    def __package__(self):
-        return 'Domain'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return '1'
-    
-
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
 class FrequencyMonitoringTerminal(Identity):
@@ -7950,84 +8409,6 @@ class FrequencyMonitoringTerminal(Identity):
     @property
     def __package__(self):
         return 'Control'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.ShadowExtension)
-@stereotype(CIMStereotype.enumeration)
-@stereotype(CIMStereotype.Attribute)
-class FuelType(Enum):
-    '''
-    Type of fuel.
-    '''
-
-    brownCoalLignite = 'brownCoalLignite'
-    '''
-    Brown coal lignite.
-    '''
-    
-    coal = 'coal'
-    '''
-    Generic coal, not including lignite type.
-    '''
-    
-    coalDerivedGas = 'coalDerivedGas'
-    '''
-    Coal derived gas.
-    '''
-    
-    diesel = 'diesel'
-    '''
-    Diesel
-    '''
-    
-    gas = 'gas'
-    '''
-    Natural gas.
-    '''
-    
-    hardCoal = 'hardCoal'
-    '''
-    Hard coal.
-    '''
-    
-    lignite = 'lignite'
-    '''
-    The fuel is lignite coal. Note that this is a special type of coal,
-    so the other enum of coal is reserved for hard coal types or if the
-    exact type of coal is not known.
-    '''
-    
-    oil = 'oil'
-    '''
-    Oil.
-    '''
-    
-    oilShale = 'oilShale'
-    '''
-    Oil Shale.
-    '''
-    
-    other = 'other'
-    '''
-    Any fuel type not included in the rest of the enumerated value.
-    '''
-    
-    peat = 'peat'
-    '''
-    Peat.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Production'
     @property
     def __minOccurs__(self):
         return '0'
@@ -8125,35 +8506,6 @@ class FunctionTypeOutput(Identity):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.enumeration)
-class FuseCurveKind(Enum):
-    '''
-    This enumeration class expresses types of fuse characteristic curves.
-    '''
-
-    minimumMeltCurve = 'minimumMeltCurve'
-    '''
-    The curve for minimum melting curve.
-    '''
-    
-    totalClearingTimeCurve = 'totalClearingTimeCurve'
-    '''
-    The curve for total clearing time.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Protection'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
 class FuseInfo(Identity):
@@ -8234,124 +8586,6 @@ class GeneratingUnitTimePoint(Identity):
     @property
     def __package__(self):
         return 'ExtSchedule'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.enumeration)
-@stereotype(CIMStereotype.Attribute)
-class GeneratorControlMode(Enum):
-    '''
-    Unit control modes.
-    '''
-
-    pulse = 'pulse'
-    '''
-    Pulse control mode.
-    '''
-    
-    setpoint = 'setpoint'
-    '''
-    Setpoint control mode.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Production'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.enumeration)
-@stereotype(CIMStereotype.Attribute)
-class GeneratorControlSource(Enum):
-    '''
-    The source of controls for a generating unit.
-    '''
-
-    agc = 'agc'
-    '''
-    '''
-    
-    con = 'con'
-    '''
-    '''
-    
-    edc = 'edc'
-    '''
-    '''
-    
-    fwd = 'fwd'
-    '''
-    '''
-    
-    lfc = 'lfc'
-    '''
-    '''
-    
-    manual = 'manual'
-    '''
-    '''
-    
-    mrn = 'mrn'
-    '''
-    '''
-    
-    off = 'off'
-    '''
-    '''
-    
-    offAGC = 'offAGC'
-    '''
-    Off of automatic generation control (AGC).
-    '''
-    
-    onAGC = 'onAGC'
-    '''
-    On automatic generation control (AGC).
-    '''
-    
-    plantControl = 'plantControl'
-    '''
-    Plant is controlling.
-    '''
-    
-    pmp = 'pmp'
-    '''
-    '''
-    
-    rel = 'rel'
-    '''
-    '''
-    
-    res = 'res'
-    '''
-    '''
-    
-    scp = 'scp'
-    '''
-    '''
-    
-    unavailable = 'unavailable'
-    '''
-    Not available.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Production'
     @property
     def __minOccurs__(self):
         return '0'
@@ -8529,48 +8763,6 @@ class Circle(GeometricElement):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.enumeration)
-@stereotype(CIMStereotype.Attribute)
-class GeothermalUnitKind(Enum):
-    '''
-    Kind of geothermal.
-    '''
-
-    binaryCycle = 'binaryCycle'
-    '''
-    The moderately hot geothermal water is passed by a secondary fluid
-    with a much lower boiling point than water.
-    '''
-    
-    drySteam = 'drySteam'
-    '''
-    Uses geothermal steam of 150 degree Celsius or greater to turn turbines.
-    '''
-    
-    flashSteam = 'flashSteam'
-    '''
-    Pull deep, high-pressure hot water into lower-pressure tanks and use
-    the resulting flashed steam to drive turbines.
-    '''
-    
-    other = 'other'
-    '''
-    Other type of geothermal generating unit.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Production'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.Concrete)
 @stereotype(CIMStereotype.NC)
 @dataclass(repr=False, eq=False)
@@ -8682,34 +8874,6 @@ class Guy(Anchor):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.CIMDatatype)
-@dataclass(repr=False, eq=False)
-class HeatRate(CIMUnit):
-    '''
-    Heat generated, in energy per time unit of elapsed time.
-    '''
-
-    value: float = field()
-    multiplier: UnitMultiplier = field(default=UnitMultiplier.none)
-    @property # read-only
-    def unit(self):
-        return UnitSymbol.J
-    def __init__(self, value, input_unit: str='J', input_multiplier: Optional[str]=None):
-        self.__pint__(value=value, input_unit=input_unit, input_multiplier=input_multiplier)
-    @property
-    def __namespace__(self):
-        return '#'
-    @property
-    def __package__(self):
-        return 'Domain'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return '1'
-    
-
 @stereotype(CIMStereotype.Concrete)
 @stereotype(CIMStereotype.NC)
 @dataclass(repr=False, eq=False)
@@ -8789,135 +8953,6 @@ class HourPeriod(Identity):
     @property
     def __package__(self):
         return 'ExtSchedule'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.CIMDatatype)
-@dataclass(repr=False, eq=False)
-class Hours(CIMUnit):
-    '''
-    Time specified in hours.
-    '''
-
-    value: float = field()
-    multiplier: UnitMultiplier = field(default=UnitMultiplier.none)
-    @property # read-only
-    def unit(self):
-        return UnitSymbol.h
-    def __init__(self, value, input_unit: str='h', input_multiplier: Optional[str]=None):
-        self.__pint__(value=value, input_unit=input_unit, input_multiplier=input_multiplier)
-    @property
-    def __namespace__(self):
-        return '#'
-    @property
-    def __package__(self):
-        return 'Domain'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return '1'
-    
-
-@stereotype(CIMStereotype.enumeration)
-@stereotype(CIMStereotype.Attribute)
-class HydroEnergyConversionKind(Enum):
-    '''
-    Specifies the capability of the hydro generating unit to convert energy
-    as a generator or pump.
-    '''
-
-    generator = 'generator'
-    '''
-    Able to generate power, but not able to pump water for energy storage.
-    '''
-    
-    pumpAndGenerator = 'pumpAndGenerator'
-    '''
-    Able to both generate power and pump water for energy storage.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Production'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.enumeration)
-@stereotype(CIMStereotype.Attribute)
-class HydroPlantStorageKind(Enum):
-    '''
-    The type of hydro power plant.
-    '''
-
-    pumpedStorage = 'pumpedStorage'
-    '''
-    Pumped storage.
-    '''
-    
-    runOfRiver = 'runOfRiver'
-    '''
-    Run of river.
-    '''
-    
-    storage = 'storage'
-    '''
-    Storage.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Production'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.enumeration)
-@stereotype(CIMStereotype.Attribute)
-class HydroTurbineKind(Enum):
-    '''
-    Type of turbine.
-    '''
-
-    francis = 'francis'
-    '''
-    Francis.
-    '''
-    
-    kaplan = 'kaplan'
-    '''
-    Kaplan.
-    '''
-    
-    pelton = 'pelton'
-    '''
-    Pelton.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'GenerationTrainingSimulation'
     @property
     def __minOccurs__(self):
         return '0'
@@ -16455,7 +16490,7 @@ class EarthResistivity(IdentifiedObject):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['GridAPPSD', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'GridAPPSD', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://gridappsd.org/CIM/extension#',
@@ -20736,7 +20771,7 @@ class ImpedanceTapChangerTablePoint(Identity):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'ImpedanceTapChangerTable.ImpedanceTapChangerTablePoint',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -27426,7 +27461,7 @@ class NonlinearShuntCompensatorPoint(Identity):
         metadata={
         'type': 'Association',
         'stereotypes': ['OfAggregate'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'NonlinearShuntCompensator.NonlinearShuntCompensatorPoints',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -47063,7 +47098,7 @@ class EVSE(PowerElectronicsConnection):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['GridAPPSD', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'GridAPPSD', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://gridappsd.org/CIM/extension#',
@@ -71418,7 +71453,7 @@ class WireConfiguration(EquipmentConfiguration):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['GridAPPSD', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'GridAPPSD', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://gridappsd.org/CIM/extension#',

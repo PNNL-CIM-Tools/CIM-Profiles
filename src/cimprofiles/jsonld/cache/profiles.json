@@ -1,7 +1,7 @@
 {
   "cgmes_2_4_0": {
     "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cgmes_2_4_0/0.2.0/context.jsonld",
-    "default": "si",
+    "default": "cgmes",
     "conventions": {
       "si": [
         "https://pnnl-cim-tools.github.io/CIM-Profiles/cgmes_2_4_0/0.2.0/units-si.jsonld"

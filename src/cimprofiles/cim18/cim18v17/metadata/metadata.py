@@ -3,6 +3,7 @@ import logging
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Optional
+from uuid import UUID
 from cimprofiles.identity import Identity, stereotype
 from cimprofiles.units import CIMUnit, UnitSymbol, UnitMultiplier
 _log = logging.getLogger(__name__)
@@ -35,6 +36,746 @@ BASE_URI = 'http://www.gridappsd.org/vfm#'
 ONTOLOGY_URI = 'http://cim.ucaiug.io/cim101/draft#'
 NAMESPACES = {'cim': 'http://cim.ucaiug.io/cim101/draft#', 'adms': 'http://www.w3.org/ns/adms#', 'dcat': 'http://www.w3.org/ns/dcat#', 'dcterms': 'http://purl.org/dc/terms/', 'eu': 'http://iec.ch/TC57/CIM100-European#', 'eumd': 'https://cim4.eu/ns/Metadata-European#', 'gad': 'http://gridappsd.org/CIM/extension#', 'md': 'http://iec.ch/TC57/61970-552/ModelDescription/1#', 'prov': 'http://www.w3.org/ns/prov#'}
 
+@dataclass(repr=False, eq=False)
+class Identity(Identity):
+    '''
+    This is a root class to provide common identification for all classes.
+    '''
+
+    identifier: Optional[UUID] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    A universally unique object identifier. Used to uniquely identify persistent
+    objects between CIM messages.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Core'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@dataclass(repr=False, eq=False)
+class IdentifiedObject(Identity):
+    '''
+    This is a class that provides common identification for all classes needing
+    identification and naming attributes.
+    '''
+
+    mRID: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Master resource identifier issued by a model authority. The mRID is
+    unique within an exchange context. Global uniqueness is easily achieved
+    by using a UUID, as specified in IETF RFC 4122, for the mRID. The use
+    of UUID is strongly recommended.
+    For CIMXML data files in RDF syntax conforming to IEC 61970-552, the
+    mRID is mapped to rdf:ID or rdf:about attributes that identify CIM
+    object elements.
+    '''
+    
+    description: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The description is a free human readable text describing or naming
+    the object. It may be non unique and may not correlate to a naming
+    hierarchy.
+    '''
+    
+    name: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The name is any free human readable and possibly non unique text naming
+    the object.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Core'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Description)
+@stereotype(CIMStereotype.ByReference)
+@stereotype(CIMStereotype.ShadowExtension)
+@stereotype(CIMStereotype.Concrete)
+@stereotype(CIMStereotype.European)
+@dataclass(repr=False, eq=False)
+class ConnectivityNode(IdentifiedObject):
+    '''
+    Connectivity nodes are points where terminals of AC conducting equipment
+    are connected together with zero impedance.
+    '''
+
+    BoundaryPoint: Optional[BoundaryPoint] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['European'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'BoundaryPoint.ConnectivityNode',
+        'namespace': 'http://iec.ch/TC57/CIM100-European#',
+        'serialize': False,
+        })
+    '''
+    The boundary point associated with the connectivity node.
+    '''
+    
+    ConnectivityNodeContainer: Optional[ConnectivityNodeContainer] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'ConnectivityNodeContainer.ConnectivityNodes',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Container of this connectivity node.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Core'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Description)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class Location(IdentifiedObject):
+    '''
+    rdfs:isDefinedBy : http://www.w3.org/ns/prov-o#
+    <http://www.w3.org/ns/prov#n> : "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-attribute"^^xsd:anyURI
+    <http://www.w3.org/ns/prov#category> : "expanded"^^xsd:string
+    rdfs:seeAlso : http://www.w3.org/ns/prov#atLocation
+    rdfs:label : "Location"^^xsd:string
+    <http://www.w3.org/ns/prov#dm> : "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-attribute-location"^^xsd:anyURI
+    <http://www.w3.org/ns/prov#definition> : "A location can be an identifiable
+    geographic place (ISO 19112), but it can also be a non-geographic place
+    such as a directory, row, or column. As such, there are numerous ways in
+    which location can be expressed, such as by a coordinate, address, landmark,
+    and so forth."@en
+    '''
+
+    Frames: list[Frame] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'Frame.Location',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': False,
+        })
+    '''
+    The set of frames from different profile parts that are part of the
+    same location
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'prov'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.GridAPPSD)
+@dataclass(repr=False, eq=False)
+class MetaThing(IdentifiedObject):
+    '''
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://gridappsd.org/CIM/extension#'
+    @property
+    def __package__(self):
+        return 'MetadataEXT'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.GridAPPSD)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class Boundary(MetaThing):
+    '''
+    Framework agreements divide the grid into electrical territories called
+    Frames. A Boundary exists wherever Frames are adjacent and identifies a
+    location that requires a BoundaryModel to define precisely how the adjacent
+    frame models join.
+    '''
+
+    BoundaryModels: list[BoundaryModel] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'BoundaryModel.DefinedBoundary',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': False,
+        })
+    '''
+    '''
+    
+    Frames: list[Frame] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'Frame.PerimeterBoundaries',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': False,
+        })
+    '''
+    '''
+    
+    FrameworkEditions: list[FrameworkEdition] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'FrameworkEdition.IncludedBoundaries',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': False,
+        })
+    '''
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://gridappsd.org/CIM/extension#'
+    @property
+    def __package__(self):
+        return 'MetadataEXT'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.GridAPPSD)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class Frame(MetaThing):
+    '''
+    Defines a region of a framework for which grid models may be defined unilaterally
+    provided only that they join properly with a set of reference models and
+    perimeter boundary models defined by the framework.
+    When a framework agreement is undertaken by a group of authorities, the
+    first task is to agree on the set of frames that will best support the
+    use cases that the participants have in view. The general objective is
+    to partition the grid of interest into frame parts such that:
+    * The modeling for a frame will be supplied from one authority.
+    * The modeling for the use cases of interest can be directed simply by
+    identifying frames to be included or excluded.
+    Note that a new Frame object is required if any of its perimeter boundaries
+    are different. A new Frame may, however, retain the same name as a previous
+    Frame and therefore be located by a same query.
+    '''
+
+    EdgeModels: list[EdgeModel] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'EdgeModel.ReplacedFrame',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': False,
+        })
+    '''
+    '''
+    
+    FrameModels: list[FrameModel] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'FrameModel.RepresentedFrame',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': False,
+        })
+    '''
+    '''
+    
+    FrameworkEditions: list[FrameworkEdition] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'FrameworkEdition.IncludedFrames',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': False,
+        })
+    '''
+    '''
+    
+    Location: Optional[Location] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'Location.Frames',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': True,
+        })
+    '''
+    The location describing the overall footprint of a set of frames
+    '''
+    
+    ModelAuthority: Optional[ModelAuthority] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['GridAPPSD'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'ModelAuthority.ModeledFrames',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': True,
+        })
+    '''
+    The model authority responsible for modeling the portion of the electric
+    grid described by this frame
+    '''
+    
+    PerimeterBoundaries: list[Boundary] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['GridAPPSD'],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'Boundary.Frames',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://gridappsd.org/CIM/extension#'
+    @property
+    def __package__(self):
+        return 'MetadataEXT'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.GridAPPSD)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class Reference(MetaThing):
+    '''
+    Identifies that a framework has decided to make a kind of reference model
+    available. Framework policy will specify how the reference models are to
+    be used.
+    '''
+
+    FrameworkEditions: list[FrameworkEdition] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'FrameworkEdition.IncludedReferences',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': False,
+        })
+    '''
+    '''
+    
+    ReferenceModels: list[ReferenceModel] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'ReferenceModel.RepresentedReference',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': False,
+        })
+    '''
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://gridappsd.org/CIM/extension#'
+    @property
+    def __package__(self):
+        return 'MetadataEXT'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.GridAPPSD)
+@dataclass(repr=False, eq=False)
+class ModelAuthority(IdentifiedObject):
+    '''
+    '''
+
+    ModeledFrames: list[Frame] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'Frame.ModelAuthority',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': False,
+        })
+    '''
+    The set of frames maintained by this modeling authority
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://gridappsd.org/CIM/extension#'
+    @property
+    def __package__(self):
+        return 'MetadataEXT'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.ShadowExtension)
+@dataclass(repr=False, eq=False)
+class PowerSystemResource(IdentifiedObject):
+    '''
+    A power system resource (PSR) can be an item of equipment such as a switch,
+    an equipment container containing many individual items of equipment such
+    as a substation, or an organisational entity such as sub-control area.
+    Power system resources can have measurements associated.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'CoreEXT'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.European)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class BoundaryPoint(PowerSystemResource):
+    '''
+    Designates a connection point at which one or more model authority sets
+    shall connect to. The location of the connection point as well as other
+    properties are agreed between organisations responsible for the interconnection,
+    hence all attributes of the class represent this agreement. It is primarily
+    used in a boundary model authority set which can contain one or many BoundaryPoint-s
+    among other Equipment-s and their connections.
+    '''
+
+    fromEndIsoCode: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['European', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://iec.ch/TC57/CIM100-European#',
+        'serialize': True,
+        })
+    '''
+    The ISO code of the region which the "From" side of the Boundary point
+    belongs to or it is connected to.
+    The ISO code is a two-character country code as defined by ISO 3166
+    (http://www.iso.org/iso/country_codes). The length of the string is
+    2 characters maximum.
+    '''
+    
+    fromEndName: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['European', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://iec.ch/TC57/CIM100-European#',
+        'serialize': True,
+        })
+    '''
+    A human readable name with length of the string 64 characters maximum.
+    It covers the following two cases:
+    -if the Boundary point is placed on a tie-line, it is the name (IdentifiedObject.name)
+    of the substation at which the "From" side of the tie-line is connected
+    to.
+    -if the Boundary point is placed in a substation, it is the name (IdentifiedObject.name)
+    of the element (e.g. PowerTransformer, ACLineSegment, Switch, etc.)
+    at which the "From" side of the Boundary point is connected to.
+    '''
+    
+    fromEndNameTso: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['European', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://iec.ch/TC57/CIM100-European#',
+        'serialize': True,
+        })
+    '''
+    Identifies the name of the transmission system operator, distribution
+    system operator or other entity at which the "From" side of the interconnection
+    is connected to. The length of the string is 64 characters maximum.
+    '''
+    
+    isDirectCurrent: Optional[bool] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['European', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://iec.ch/TC57/CIM100-European#',
+        'serialize': True,
+        })
+    '''
+    If true, this boundary point is a point of common coupling (PCC) of
+    a direct current (DC) interconnection, otherwise the interconnection
+    is AC (default).
+    '''
+    
+    isExcludedFromAreaInterchange: Optional[bool] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['European', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://iec.ch/TC57/CIM100-European#',
+        'serialize': True,
+        })
+    '''
+    If true, this boundary point is on the interconnection that is excluded
+    from control area interchange calculation and consequently has no related
+    tie flows. Otherwise, the interconnection is included in control area
+    interchange and a TieFlow is required at all sides of the boundary
+    point (default).
+    '''
+    
+    toEndIsoCode: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['European', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://iec.ch/TC57/CIM100-European#',
+        'serialize': True,
+        })
+    '''
+    The ISO code of the region which the "To" side of the Boundary point
+    belongs to or is connected to.
+    The ISO code is a two-character country code as defined by ISO 3166
+    (http://www.iso.org/iso/country_codes). The length of the string is
+    2 characters maximum.
+    '''
+    
+    toEndName: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['European', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://iec.ch/TC57/CIM100-European#',
+        'serialize': True,
+        })
+    '''
+    A human readable name with length of the string 64 characters maximum.
+    It covers the following two cases:
+    -if the Boundary point is placed on a tie-line, it is the name (IdentifiedObject.name)
+    of the substation at which the "To" side of the tie-line is connected
+    to.
+    -if the Boundary point is placed in a substation, it is the name (IdentifiedObject.name)
+    of the element (e.g. PowerTransformer, ACLineSegment, Switch, etc.)
+    at which the "To" side of the Boundary point is connected to.
+    '''
+    
+    toEndNameTso: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['European', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://iec.ch/TC57/CIM100-European#',
+        'serialize': True,
+        })
+    '''
+    Identifies the name of the transmission system operator, distribution
+    system operator or other entity at which the "To" side of the interconnection
+    is connected to. The length of the string is 64 characters maximum.
+    '''
+    
+    ConnectivityNode: Optional[ConnectivityNode] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['ShadowExtension', 'European', 'ByReference'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'ConnectivityNode.BoundaryPoint',
+        'namespace': 'http://iec.ch/TC57/CIM100-European#',
+        'serialize': True,
+        })
+    '''
+    The connectivity node that is designated as a boundary point.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://iec.ch/TC57/CIM100-European#'
+    @property
+    def __package__(self):
+        return 'Core'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@dataclass(repr=False, eq=False)
+class ConnectivityNodeContainer(PowerSystemResource):
+    '''
+    A base class for all objects that may contain connectivity nodes or topological
+    nodes.
+    '''
+
+    ConnectivityNodes: list[ConnectivityNode] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'ConnectivityNode.ConnectivityNodeContainer',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    Connectivity nodes which belong to this connectivity node container.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Core'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
 @stereotype(CIMStereotype.Concrete)
 @stereotype(CIMStereotype.dcat)
 @dataclass(repr=False, eq=False)
@@ -1745,712 +2486,6 @@ class ReferenceModel(GridModel):
     @property
     def __package__(self):
         return 'MetadataEXT'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@dataclass(repr=False, eq=False)
-class IdentifiedObject(Identity):
-    '''
-    This is a class that provides common identification for all classes needing
-    identification and naming attributes.
-    '''
-
-    mRID: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Master resource identifier issued by a model authority. The mRID is
-    unique within an exchange context. Global uniqueness is easily achieved
-    by using a UUID, as specified in IETF RFC 4122, for the mRID. The use
-    of UUID is strongly recommended.
-    For CIMXML data files in RDF syntax conforming to IEC 61970-552, the
-    mRID is mapped to rdf:ID or rdf:about attributes that identify CIM
-    object elements.
-    '''
-    
-    description: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The description is a free human readable text describing or naming
-    the object. It may be non unique and may not correlate to a naming
-    hierarchy.
-    '''
-    
-    name: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The name is any free human readable and possibly non unique text naming
-    the object.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Core'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Description)
-@stereotype(CIMStereotype.ByReference)
-@stereotype(CIMStereotype.ShadowExtension)
-@stereotype(CIMStereotype.Concrete)
-@stereotype(CIMStereotype.European)
-@dataclass(repr=False, eq=False)
-class ConnectivityNode(IdentifiedObject):
-    '''
-    Connectivity nodes are points where terminals of AC conducting equipment
-    are connected together with zero impedance.
-    '''
-
-    BoundaryPoint: Optional[BoundaryPoint] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['European'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'BoundaryPoint.ConnectivityNode',
-        'namespace': 'http://iec.ch/TC57/CIM100-European#',
-        'serialize': False,
-        })
-    '''
-    The boundary point associated with the connectivity node.
-    '''
-    
-    ConnectivityNodeContainer: Optional[ConnectivityNodeContainer] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '1',
-        'maxOccurs': '1',
-        'inverse': 'ConnectivityNodeContainer.ConnectivityNodes',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Container of this connectivity node.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Core'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Description)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class Location(IdentifiedObject):
-    '''
-    rdfs:isDefinedBy : http://www.w3.org/ns/prov-o#
-    <http://www.w3.org/ns/prov#n> : "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-attribute"^^xsd:anyURI
-    <http://www.w3.org/ns/prov#category> : "expanded"^^xsd:string
-    rdfs:seeAlso : http://www.w3.org/ns/prov#atLocation
-    rdfs:label : "Location"^^xsd:string
-    <http://www.w3.org/ns/prov#dm> : "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-attribute-location"^^xsd:anyURI
-    <http://www.w3.org/ns/prov#definition> : "A location can be an identifiable
-    geographic place (ISO 19112), but it can also be a non-geographic place
-    such as a directory, row, or column. As such, there are numerous ways in
-    which location can be expressed, such as by a coordinate, address, landmark,
-    and so forth."@en
-    '''
-
-    Frames: list[Frame] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'Frame.Location',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': False,
-        })
-    '''
-    The set of frames from different profile parts that are part of the
-    same location
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'prov'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.GridAPPSD)
-@dataclass(repr=False, eq=False)
-class MetaThing(IdentifiedObject):
-    '''
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://gridappsd.org/CIM/extension#'
-    @property
-    def __package__(self):
-        return 'MetadataEXT'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.GridAPPSD)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class Boundary(MetaThing):
-    '''
-    Framework agreements divide the grid into electrical territories called
-    Frames. A Boundary exists wherever Frames are adjacent and identifies a
-    location that requires a BoundaryModel to define precisely how the adjacent
-    frame models join.
-    '''
-
-    BoundaryModels: list[BoundaryModel] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'BoundaryModel.DefinedBoundary',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': False,
-        })
-    '''
-    '''
-    
-    Frames: list[Frame] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'Frame.PerimeterBoundaries',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': False,
-        })
-    '''
-    '''
-    
-    FrameworkEditions: list[FrameworkEdition] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'FrameworkEdition.IncludedBoundaries',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': False,
-        })
-    '''
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://gridappsd.org/CIM/extension#'
-    @property
-    def __package__(self):
-        return 'MetadataEXT'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.GridAPPSD)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class Frame(MetaThing):
-    '''
-    Defines a region of a framework for which grid models may be defined unilaterally
-    provided only that they join properly with a set of reference models and
-    perimeter boundary models defined by the framework.
-    When a framework agreement is undertaken by a group of authorities, the
-    first task is to agree on the set of frames that will best support the
-    use cases that the participants have in view. The general objective is
-    to partition the grid of interest into frame parts such that:
-    * The modeling for a frame will be supplied from one authority.
-    * The modeling for the use cases of interest can be directed simply by
-    identifying frames to be included or excluded.
-    Note that a new Frame object is required if any of its perimeter boundaries
-    are different. A new Frame may, however, retain the same name as a previous
-    Frame and therefore be located by a same query.
-    '''
-
-    EdgeModels: list[EdgeModel] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'EdgeModel.ReplacedFrame',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': False,
-        })
-    '''
-    '''
-    
-    FrameModels: list[FrameModel] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'FrameModel.RepresentedFrame',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': False,
-        })
-    '''
-    '''
-    
-    FrameworkEditions: list[FrameworkEdition] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'FrameworkEdition.IncludedFrames',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': False,
-        })
-    '''
-    '''
-    
-    Location: Optional[Location] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'Location.Frames',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': True,
-        })
-    '''
-    The location describing the overall footprint of a set of frames
-    '''
-    
-    ModelAuthority: Optional[ModelAuthority] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['GridAPPSD'],
-        'minOccurs': '1',
-        'maxOccurs': '1',
-        'inverse': 'ModelAuthority.ModeledFrames',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': True,
-        })
-    '''
-    The model authority responsible for modeling the portion of the electric
-    grid described by this frame
-    '''
-    
-    PerimeterBoundaries: list[Boundary] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['GridAPPSD'],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'Boundary.Frames',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': True,
-        })
-    '''
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://gridappsd.org/CIM/extension#'
-    @property
-    def __package__(self):
-        return 'MetadataEXT'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.GridAPPSD)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class Reference(MetaThing):
-    '''
-    Identifies that a framework has decided to make a kind of reference model
-    available. Framework policy will specify how the reference models are to
-    be used.
-    '''
-
-    FrameworkEditions: list[FrameworkEdition] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'FrameworkEdition.IncludedReferences',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': False,
-        })
-    '''
-    '''
-    
-    ReferenceModels: list[ReferenceModel] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'ReferenceModel.RepresentedReference',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': False,
-        })
-    '''
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://gridappsd.org/CIM/extension#'
-    @property
-    def __package__(self):
-        return 'MetadataEXT'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.GridAPPSD)
-@dataclass(repr=False, eq=False)
-class ModelAuthority(IdentifiedObject):
-    '''
-    '''
-
-    ModeledFrames: list[Frame] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'Frame.ModelAuthority',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': False,
-        })
-    '''
-    The set of frames maintained by this modeling authority
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://gridappsd.org/CIM/extension#'
-    @property
-    def __package__(self):
-        return 'MetadataEXT'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.ShadowExtension)
-@dataclass(repr=False, eq=False)
-class PowerSystemResource(IdentifiedObject):
-    '''
-    A power system resource (PSR) can be an item of equipment such as a switch,
-    an equipment container containing many individual items of equipment such
-    as a substation, or an organisational entity such as sub-control area.
-    Power system resources can have measurements associated.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'CoreEXT'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.European)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class BoundaryPoint(PowerSystemResource):
-    '''
-    Designates a connection point at which one or more model authority sets
-    shall connect to. The location of the connection point as well as other
-    properties are agreed between organisations responsible for the interconnection,
-    hence all attributes of the class represent this agreement. It is primarily
-    used in a boundary model authority set which can contain one or many BoundaryPoint-s
-    among other Equipment-s and their connections.
-    '''
-
-    fromEndIsoCode: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['European', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://iec.ch/TC57/CIM100-European#',
-        'serialize': True,
-        })
-    '''
-    The ISO code of the region which the "From" side of the Boundary point
-    belongs to or it is connected to.
-    The ISO code is a two-character country code as defined by ISO 3166
-    (http://www.iso.org/iso/country_codes). The length of the string is
-    2 characters maximum.
-    '''
-    
-    fromEndName: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['European', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://iec.ch/TC57/CIM100-European#',
-        'serialize': True,
-        })
-    '''
-    A human readable name with length of the string 64 characters maximum.
-    It covers the following two cases:
-    -if the Boundary point is placed on a tie-line, it is the name (IdentifiedObject.name)
-    of the substation at which the "From" side of the tie-line is connected
-    to.
-    -if the Boundary point is placed in a substation, it is the name (IdentifiedObject.name)
-    of the element (e.g. PowerTransformer, ACLineSegment, Switch, etc.)
-    at which the "From" side of the Boundary point is connected to.
-    '''
-    
-    fromEndNameTso: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['European', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://iec.ch/TC57/CIM100-European#',
-        'serialize': True,
-        })
-    '''
-    Identifies the name of the transmission system operator, distribution
-    system operator or other entity at which the "From" side of the interconnection
-    is connected to. The length of the string is 64 characters maximum.
-    '''
-    
-    isDirectCurrent: Optional[bool] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['European', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://iec.ch/TC57/CIM100-European#',
-        'serialize': True,
-        })
-    '''
-    If true, this boundary point is a point of common coupling (PCC) of
-    a direct current (DC) interconnection, otherwise the interconnection
-    is AC (default).
-    '''
-    
-    isExcludedFromAreaInterchange: Optional[bool] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['European', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://iec.ch/TC57/CIM100-European#',
-        'serialize': True,
-        })
-    '''
-    If true, this boundary point is on the interconnection that is excluded
-    from control area interchange calculation and consequently has no related
-    tie flows. Otherwise, the interconnection is included in control area
-    interchange and a TieFlow is required at all sides of the boundary
-    point (default).
-    '''
-    
-    toEndIsoCode: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['European', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://iec.ch/TC57/CIM100-European#',
-        'serialize': True,
-        })
-    '''
-    The ISO code of the region which the "To" side of the Boundary point
-    belongs to or is connected to.
-    The ISO code is a two-character country code as defined by ISO 3166
-    (http://www.iso.org/iso/country_codes). The length of the string is
-    2 characters maximum.
-    '''
-    
-    toEndName: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['European', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://iec.ch/TC57/CIM100-European#',
-        'serialize': True,
-        })
-    '''
-    A human readable name with length of the string 64 characters maximum.
-    It covers the following two cases:
-    -if the Boundary point is placed on a tie-line, it is the name (IdentifiedObject.name)
-    of the substation at which the "To" side of the tie-line is connected
-    to.
-    -if the Boundary point is placed in a substation, it is the name (IdentifiedObject.name)
-    of the element (e.g. PowerTransformer, ACLineSegment, Switch, etc.)
-    at which the "To" side of the Boundary point is connected to.
-    '''
-    
-    toEndNameTso: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['European', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://iec.ch/TC57/CIM100-European#',
-        'serialize': True,
-        })
-    '''
-    Identifies the name of the transmission system operator, distribution
-    system operator or other entity at which the "To" side of the interconnection
-    is connected to. The length of the string is 64 characters maximum.
-    '''
-    
-    ConnectivityNode: Optional[ConnectivityNode] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['ShadowExtension', 'European', 'ByReference'],
-        'minOccurs': '1',
-        'maxOccurs': '1',
-        'inverse': 'ConnectivityNode.BoundaryPoint',
-        'namespace': 'http://iec.ch/TC57/CIM100-European#',
-        'serialize': True,
-        })
-    '''
-    The connectivity node that is designated as a boundary point.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://iec.ch/TC57/CIM100-European#'
-    @property
-    def __package__(self):
-        return 'Core'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@dataclass(repr=False, eq=False)
-class ConnectivityNodeContainer(PowerSystemResource):
-    '''
-    A base class for all objects that may contain connectivity nodes or topological
-    nodes.
-    '''
-
-    ConnectivityNodes: list[ConnectivityNode] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'ConnectivityNode.ConnectivityNodeContainer',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': False,
-        })
-    '''
-    Connectivity nodes which belong to this connectivity node container.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Core'
     @property
     def __minOccurs__(self):
         return '0'

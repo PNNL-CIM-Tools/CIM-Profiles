@@ -1,7 +1,7 @@
 # JSON-LD units for cgmes_2_4_0; built by `python -m cimprofiles.jsonld.build`
 # Per property: `properties` override -> `quantity_kinds` default -> CIMUnit base unit.
 profile: cgmes_2_4_0
-default: si
+default: cgmes
 conventions:
   si: {}          # every unit in its CIMUnit class's base unit
   cgmes:          # the fixed multipliers of the CGMES 2.4.15 RDFS datatypes (27 Jan 2020)
