@@ -36,6 +36,15 @@
     "dcat:endDate": {
       "@type": "xsd:dateTimeStamp"
     },
+    "prov:atLocation": {
+      "@type": "@id"
+    },
+    "prov:generatedAtTime": {
+      "@type": "xsd:dateTime"
+    },
+    "prov:invalidatedAtTime": {
+      "@type": "xsd:dateTime"
+    },
     "gad:BoundaryModel.DefinedBoundary": {
       "@type": "@id"
     },
@@ -63,15 +72,6 @@
     "gad:EdgeModel.TerminatedBoundaryModel": {
       "@type": "@id"
     },
-    "prov:Entity.atLocation": {
-      "@type": "xsd:anyURI"
-    },
-    "prov:Entity.generatedAtTime": {
-      "@type": "xsd:dateTime"
-    },
-    "prov:Entity.invalidatedAtTime": {
-      "@type": "xsd:dateTime"
-    },
     "gad:EquivalentModel.JoinedBoundaryModels": {
       "@type": "@id"
     },
@@ -89,6 +89,9 @@
     },
     "gad:FrameModel.RepresentedFrame": {
       "@type": "@id"
+    },
+    "gad:FrameModel.fidelityTier": {
+      "@type": "xsd:integer"
     },
     "gad:FrameworkEdition.IncludedBoundaries": {
       "@type": "@id"
@@ -120,9 +123,6 @@
     "md:Model.preferredVersion": {
       "@type": "@id"
     },
-    "eumd:Model.processType": {
-      "@type": "@id"
-    },
     "md:Model.scenarioTime": {
       "@type": "xsd:dateTime"
     },
@@ -136,7 +136,7 @@
       "@type": "@id"
     },
     "dcat:byteSize": {
-      "@type": "xsd:decimal"
+      "@type": "xsd:integer"
     },
     "dcat:compressFormat": {
       "@type": "@id"

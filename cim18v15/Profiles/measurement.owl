@@ -27,6 +27,11 @@
     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
   xml:base="http://www.gridappsd.org/vfm" > 
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f2a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:minCardinality>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Identity.identifier"/>
+  </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7d0f">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:allValuesFrom rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7d10"/>
@@ -148,6 +153,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7d25">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>remoteUnitType</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#RemoteUnitType"/>
@@ -345,6 +351,7 @@
     <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#MeasurementAction.Measurement"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7d49">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#shadowextension"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>Measurement</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#Measurement"/>
@@ -399,6 +406,7 @@
     <owl:onProperty rdf:resource="http://gridappsd.org/CIM/extension#PhasorDataConcentrator.CentralPDC"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7d53">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>CentralPDC</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#PhasorDataConcentrator"/>
@@ -449,6 +457,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7d5c">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>unitSymbol</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#UnitSymbol"/>
@@ -476,6 +485,7 @@
     <owl:onProperty rdf:resource="http://gridappsd.org/CIM/extension#PMUStream.PMU"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7d61">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>PMU</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#PhasorMeasurementUnit"/>
@@ -492,6 +502,7 @@
     <owl:onProperty rdf:resource="http://gridappsd.org/CIM/extension#PhasorMeasurementUnit.PhasorDataConcentrator"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7d64">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#ofAggregate"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>PhasorDataConcentrator</rdfs:label>
@@ -653,6 +664,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7d81">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>timeSourceType</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#TimeSourceKind"/>
@@ -669,6 +681,7 @@
     <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Control.PowerSystemResource"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7d84">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#shadowextension"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>PowerSystemResource</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#PowerSystemResource"/>
@@ -854,6 +867,8 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7da6">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>communicationProtocolType</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#CommunicationProtocolKind"/>
@@ -904,6 +919,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7daf">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>unitMultiplier</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#UnitMultiplier"/>
@@ -920,6 +936,7 @@
     <owl:onProperty rdf:resource="http://gridappsd.org/CIM/extension#Measurement.MeasurementSystem"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7db2">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>MeasurementSystem</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#MeasurementSystem"/>
@@ -936,6 +953,7 @@
     <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Measurement.PowerSystemResource"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7db5">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#shadowextension"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>PowerSystemResource</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#PowerSystemResource"/>
@@ -1056,6 +1074,7 @@
     <owl:onProperty rdf:resource="http://gridappsd.org/CIM/extension#PMUConfiguration.PhasorMeasurementUnit"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7dcb">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>PhasorMeasurementUnit</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#PhasorMeasurementUnit"/>
@@ -1073,6 +1092,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7dce">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>unitMultiplier</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#UnitMultiplier"/>
@@ -1111,6 +1131,7 @@
     <owl:onProperty rdf:resource="http://gridappsd.org/CIM/extension#PhasorMeasurementUnit.PMUStream"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7dd5">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>PMUStream</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#PMUStream"/>
@@ -1149,6 +1170,7 @@
     <owl:onProperty rdf:resource="http://gridappsd.org/CIM/extension#PhasorMeasurementUnit.PMUConfiguration"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7ddc">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>PMUConfiguration</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#PMUConfiguration"/>
@@ -1204,6 +1226,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7de6">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>phases</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#PhaseCode"/>
@@ -1309,6 +1332,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7df9">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>type</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#PotentialTransformerKind"/>
@@ -1445,6 +1469,7 @@
     <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#RemoteUnit.CommunicationLinks"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7e12">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#shadowextension"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>CommunicationLinks</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#CommunicationLink"/>
@@ -1473,6 +1498,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7e17">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>unitSymbol</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#UnitSymbol"/>
@@ -1517,6 +1543,8 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7e1f">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>sourceType</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#MeasurementSourceKind"/>
@@ -1647,6 +1675,7 @@
     <owl:onProperty rdf:resource="http://gridappsd.org/CIM/extension#Sensor.MeasurementSystem"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7e37">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>MeasurementSystem</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#MeasurementSystem"/>
@@ -1788,6 +1817,7 @@
     <owl:onProperty rdf:resource="http://gridappsd.org/CIM/extension#MeasurementSystem.CommunicationLink"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7e51">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#shadowextension"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>CommunicationLink</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#CommunicationLink"/>
@@ -1815,6 +1845,7 @@
     <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#MeasurementValue.ErpPerson"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7e56">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#deprecated"/>
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#informative"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>ErpPerson</rdfs:label>
@@ -1893,6 +1924,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7e64">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>validity</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#Validity"/>
@@ -1932,6 +1964,8 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7e6b">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>communicationMediumKind</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#CommunicationMediumKind"/>
@@ -1949,6 +1983,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7e6e">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>source</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#Source"/>
@@ -1965,6 +2000,7 @@
     <owl:onProperty rdf:resource="http://gridappsd.org/CIM/extension#PMUConfiguration.PMUConfigurationFrame"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7e71">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#ofAggregate"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>PMUConfigurationFrame</rdfs:label>
@@ -2975,6 +3011,17 @@
     <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#Validity.GOOD"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7ffb">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7ffc"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Identity.identifier"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7ffc">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <rdfs:label>identifier</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://cim.ucaiug.io/cim101/draft#UUID"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#CyberImpactLevel.high">
     <rdfs:label>high</rdfs:label>
   </rdf:Description>
@@ -3701,6 +3748,9 @@
   <rdf:Description rdf:about="http://langdale.com.au/2007/Buildlet#cimantic-graphs.py">
     <rdf:type rdf:resource="http://langdale.com.au/2005/Message#Flag"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://langdale.com.au/2007/Buildlet#context.jsonld">
+    <rdf:type rdf:resource="http://langdale.com.au/2005/Message#Flag"/>
+  </rdf:Description>
   <rdf:Description rdf:about="">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
     <rdfs:label>measurement</rdfs:label>
@@ -4001,6 +4051,13 @@
     <rdfs:subClassOf rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7d85"/>
     <rdfs:subClassOf rdf:nodeID="X23X5cf7427Xa3X1a17959643eXa3X-7e3d"/>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#IdentifiedObject"/>
+    <rdfs:subClassOf rdf:resource="#Identity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#Identity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f2a"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7ffb"/>
+    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#Identity"/>
   </rdf:Description>
   <rdf:Description rdf:about="#Limit">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -4548,8 +4605,5 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://www.w3.org/2002/07/owl#Thing">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://langdale.com.au/2007/Buildlet#context.jsonld">
-    <rdf:type rdf:resource="http://langdale.com.au/2005/Message#Flag"/>
   </rdf:Description>
 </rdf:RDF>

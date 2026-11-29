@@ -3,6 +3,7 @@ import logging
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Optional
+from uuid import UUID
 from cimprofiles.identity import Identity, stereotype
 from cimprofiles.units import CIMUnit, UnitSymbol, UnitMultiplier
 _log = logging.getLogger(__name__)
@@ -30,87 +31,25 @@ BASE_URI = 'http://www.gridappsd.org/vfm#'
 ONTOLOGY_URI = 'http://cim.ucaiug.io/cim101/draft#'
 NAMESPACES = {'cim': 'http://cim.ucaiug.io/cim101/draft#', 'eu': 'http://iec.ch/TC57/CIM100-European#', 'gad': 'http://gridappsd.org/CIM/extension#', 'nc': 'http://entsoe.eu/ns/nc#'}
 
-@stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class CurveData(Identity):
+class Identity(Identity):
     '''
-    Multi-purpose data points for defining a curve. The use of this generic
-    class is discouraged if a more specific class can be used to specify the
-    X and Y axis values along with their specific data types.
+    This is a root class to provide common identification for all classes.
     '''
 
-    xvalue: Optional[float] = field(
+    identifier: Optional[UUID] = field(
         default=None,
         metadata={
         'type': 'Attribute',
         'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The data value of the X-axis variable, depending on the X-axis units.
-    '''
-    
-    y1value: Optional[float] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The data value of the first Y-axis variable, depending on the Y-axis
-    units.
-    '''
-    
-    y2value: Optional[float] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The data value of the second Y-axis variable (if present), depending
-    on the Y-axis units.
-    '''
-    
-    y3value: Optional[float] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The data value of the third Y-axis variable (if present), depending
-    on the Y-axis units.
-    '''
-    
-    Curve: Optional[Curve] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['OfAggregate'],
         'minOccurs': '1',
         'maxOccurs': '1',
-        'inverse': 'Curve.CurveDatas',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
         'serialize': True,
         })
     '''
-    The curve of this curve data point.
+    A universally unique object identifier. Used to uniquely identify persistent
+    objects between CIM messages.
     '''
     
     @property
@@ -1012,7 +951,7 @@ class FuelAllocationSchedule(Curve):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['enumeration', 'ShadowExtension', 'Attribute'],
+        'stereotypes': ['ShadowExtension', 'enumeration', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -1570,7 +1509,7 @@ class StartIgnFuelCurve(Curve):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['enumeration', 'ShadowExtension', 'Attribute'],
+        'stereotypes': ['ShadowExtension', 'enumeration', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -1621,7 +1560,7 @@ class StartMainFuelCurve(Curve):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['enumeration', 'ShadowExtension', 'Attribute'],
+        'stereotypes': ['ShadowExtension', 'enumeration', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -1842,7 +1781,7 @@ class FossilFuel(IdentifiedObject):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['enumeration', 'ShadowExtension', 'Attribute'],
+        'stereotypes': ['ShadowExtension', 'enumeration', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -3485,7 +3424,7 @@ class NuclearGeneratingUnit(GeneratingUnit):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['enumeration', 'NC', 'Attribute'],
+        'stereotypes': ['NC', 'enumeration', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -7061,6 +7000,102 @@ class StartupModel(IdentifiedObject):
     @property
     def __package__(self):
         return 'Production'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class CurveData(Identity):
+    '''
+    Multi-purpose data points for defining a curve. The use of this generic
+    class is discouraged if a more specific class can be used to specify the
+    X and Y axis values along with their specific data types.
+    '''
+
+    xvalue: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The data value of the X-axis variable, depending on the X-axis units.
+    '''
+    
+    y1value: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The data value of the first Y-axis variable, depending on the Y-axis
+    units.
+    '''
+    
+    y2value: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The data value of the second Y-axis variable (if present), depending
+    on the Y-axis units.
+    '''
+    
+    y3value: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The data value of the third Y-axis variable (if present), depending
+    on the Y-axis units.
+    '''
+    
+    Curve: Optional[Curve] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['OfAggregate'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'Curve.CurveDatas',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The curve of this curve data point.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Core'
     @property
     def __minOccurs__(self):
         return '0'

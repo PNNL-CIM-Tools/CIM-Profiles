@@ -118,7 +118,7 @@ def test_single_part_reproduces_cimtool_class_source(part):
     body = ast.parse(source).body
     starts = [_first_line(node) for node in body] + [len(lines) + 1]
     for index, node in enumerate(body):
-        if isinstance(node, ast.ClassDef) and node.name != 'Identity':
+        if isinstance(node, ast.ClassDef):
             block = '\n'.join(lines[starts[index] - 1:starts[index + 1] - 1])
             assert block in merged, node.name
 
@@ -157,12 +157,11 @@ def test_merged_source_fits_the_parts_line_width():
 
 
 def test_merge_sources_follows_the_merge_rules(monkeypatch):
-    own_identity = "\nclass Identity:\n    '''A profile's own Identity class.'''\n"
-    source, exported = merge_sources({'part_a': PART_A, 'part_b': PART_B + own_identity})
+    source, exported = merge_sources({'part_a': PART_A, 'part_b': PART_B})
     merged = _module(monkeypatch, 'merged_parts', source)
 
     assert merged.Terminal.__bases__ == (merged.IdentifiedObject,)       # the most specific base
-    assert merged.Identity is Identity                                     # the profile's own is dropped
+    assert merged.Identity is Identity                                     # no part has its own
     assert [f.name for f in dataclasses.fields(merged.Terminal)] \
         == ['identifier', 'name', 'phases', 'Equipment', 'sequenceNumber']  # union, first-seen order
     assert _field(merged.Terminal, 'Equipment').metadata['serialize'] is True  # the serialized end
@@ -178,6 +177,29 @@ def test_merge_sources_follows_the_merge_rules(monkeypatch):
 def test_merge_sources_rejects_disagreeing_enum_values():
     with pytest.raises(ValueError, match='PhaseKind: parts disagree on member A'):
         merge_sources({'part_a': PART_A, 'part_b': PART_B.replace("A = 'A'", "A = 'X'")})
+
+
+# A CIM18 part's own Identity, as cimantic-graphs.xsl writes it before the part's other classes
+OWN_IDENTITY = """
+@dataclass(repr=False, eq=False)
+class Identity(Identity):
+    identifier: Optional[UUID] = field(default=None, metadata={'namespace': 'http://cim#', 'serialize': True})
+"""
+
+
+def test_merges_keep_a_part_s_own_identity(monkeypatch):
+    """Both merges keep the part's Identity, which adds the identifier's namespace, and every
+    class inherits from it, also the classes of a part without one."""
+    part_b = PART_B.replace('\nclass CIMStereotype', OWN_IDENTITY + '\nclass CIMStereotype', 1)
+    source, exported = merge_sources({'part_a': PART_A, 'part_b': part_b})
+    from_source = _module(monkeypatch, 'merged_parts', source)
+    at_runtime = merge_profiles(_module(monkeypatch, 'part_a', PART_A), _module(monkeypatch, 'part_b', part_b))
+
+    assert exported.count('Identity') == 1
+    for merged in (from_source, at_runtime):
+        assert merged.Identity is not Identity and issubclass(merged.Identity, Identity)
+        assert issubclass(merged.IdentifiedObject, merged.Identity)        # from part A, which has none
+        assert _field(merged.Terminal, 'identifier').metadata['namespace'] == 'http://cim#'
 
 
 def test_runtime_merge_resolves_flattened_bases(monkeypatch):

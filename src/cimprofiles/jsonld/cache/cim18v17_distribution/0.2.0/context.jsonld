@@ -1,12 +1,13 @@
 {
   "@context": {
     "cim": "http://cim.ucaiug.io/cim101/draft#",
+    "gad": "http://gridappsd.org/CIM/extension#",
     "dcat": "http://www.w3.org/ns/dcat#",
     "dct": "http://purl.org/dc/terms/",
     "md": "http://iec.ch/TC57/61970-552/ModelDescription/1#",
     "owl": "http://www.w3.org/2002/07/owl#",
+    "prov": "http://www.w3.org/ns/prov#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
-    "gad": "http://gridappsd.org/CIM/extension#",
     "gb": "http://GB/placeholder/ext#",
     "eu": "http://iec.ch/TC57/CIM100-European#",
     "nc": "http://entsoe.eu/ns/nc#",
@@ -34,71 +35,20 @@
     "dcat:endDate": {
       "@type": "xsd:dateTimeStamp"
     },
-    "cim:ACDCTerminal.BusNameMarker": {
+    "prov:atLocation": {
       "@type": "@id"
+    },
+    "prov:generatedAtTime": {
+      "@type": "xsd:dateTime"
+    },
+    "prov:invalidatedAtTime": {
+      "@type": "xsd:dateTime"
     },
     "cim:ACDCTerminal.connected": {
       "@type": "xsd:boolean"
     },
     "cim:ACDCTerminal.sequenceNumber": {
       "@type": "xsd:integer"
-    },
-    "cim:Bay.Substation": {
-      "@type": "@id"
-    },
-    "cim:Bay.VoltageLevel": {
-      "@type": "@id"
-    },
-    "cim:Bay.breakerConfiguration": {
-      "@type": "@id"
-    },
-    "cim:Bay.busBarConfiguration": {
-      "@type": "@id"
-    },
-    "cim:BusNameMarker.priority": {
-      "@type": "xsd:integer"
-    },
-    "cim:BusbarSection.ipMax": {
-      "@type": "xsd:float"
-    },
-    "cim:Equipment.EquipmentContainer": {
-      "@type": "@id"
-    },
-    "cim:Equipment.aggregate": {
-      "@type": "xsd:boolean"
-    },
-    "cim:Line.Region": {
-      "@type": "@id"
-    },
-    "cim:SubGeographicalRegion.Region": {
-      "@type": "@id"
-    },
-    "cim:Substation.NamingFeeder": {
-      "@type": "@id"
-    },
-    "cim:Substation.NormalEnergizingFeeder": {
-      "@type": "@id"
-    },
-    "cim:Substation.Region": {
-      "@type": "@id"
-    },
-    "cim:Terminal.ConductingEquipment": {
-      "@type": "@id"
-    },
-    "cim:Terminal.ConnectivityNode": {
-      "@type": "@id"
-    },
-    "cim:VoltageLevel.BaseVoltage": {
-      "@type": "@id"
-    },
-    "cim:VoltageLevel.Substation": {
-      "@type": "@id"
-    },
-    "cim:VoltageLevel.highVoltageLimit": {
-      "@type": "xsd:float"
-    },
-    "cim:VoltageLevel.lowVoltageLimit": {
-      "@type": "xsd:float"
     },
     "cim:ACLineSegment.MultiCircuitGroup": {
       "@type": "@id"
@@ -135,6 +85,18 @@
     },
     "cim:BaseVoltage.nominalVoltage": {
       "@type": "xsd:float"
+    },
+    "cim:Bay.Substation": {
+      "@type": "@id"
+    },
+    "cim:Bay.VoltageLevel": {
+      "@type": "@id"
+    },
+    "cim:Bay.breakerConfiguration": {
+      "@type": "@id"
+    },
+    "cim:Bay.busBarConfiguration": {
+      "@type": "@id"
     },
     "cim:BusSegment.retained": {
       "@type": "xsd:boolean"
@@ -199,10 +161,19 @@
     "cim:Equipment.AdditionalEquipmentContainer": {
       "@type": "@id"
     },
+    "cim:Equipment.EquipmentContainer": {
+      "@type": "@id"
+    },
+    "cim:Equipment.aggregate": {
+      "@type": "xsd:boolean"
+    },
     "cim:Equipment.normallyInService": {
       "@type": "xsd:boolean"
     },
     "cim:Feeder.NormalEnergizingSubstation": {
+      "@type": "@id"
+    },
+    "cim:Line.Region": {
       "@type": "@id"
     },
     "cim:PhaseTapChanger.TransformerEnd": {
@@ -259,6 +230,15 @@
     "gad:ShuntCompensatorPhase.phases": {
       "@type": "@id"
     },
+    "cim:SubGeographicalRegion.Region": {
+      "@type": "@id"
+    },
+    "cim:Substation.NormalEnergizingFeeder": {
+      "@type": "@id"
+    },
+    "cim:Substation.Region": {
+      "@type": "@id"
+    },
     "cim:Switch.CompositeSwitch": {
       "@type": "@id"
     },
@@ -290,6 +270,12 @@
       "@type": "@id"
     },
     "cim:Terminal.BoundedConnectedArea": {
+      "@type": "@id"
+    },
+    "cim:Terminal.ConductingEquipment": {
+      "@type": "@id"
+    },
+    "cim:Terminal.ConnectivityNode": {
       "@type": "@id"
     },
     "cim:Terminal.NormalHeadFeeder": {
@@ -350,6 +336,12 @@
       "@type": "@id"
     },
     "cim:TransformerWinding.connection": {
+      "@type": "@id"
+    },
+    "cim:VoltageLevel.BaseVoltage": {
+      "@type": "@id"
+    },
+    "cim:VoltageLevel.Substation": {
       "@type": "@id"
     },
     "gad:VoltageRegulator.construction": {
@@ -1852,6 +1844,162 @@
     "cim:CathodicSystem.OverheadStructure": {
       "@type": "@id"
     },
+    "cim:CathodicSystem.numberOfAnodes": {
+      "@type": "xsd:integer"
+    },
+    "cim:DuctBank.circuitCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:Guy.OverheadStructure": {
+      "@type": "@id"
+    },
+    "cim:Guy.angle": {
+      "@type": "xsd:float"
+    },
+    "cim:Guy.attachmentHeight": {
+      "@type": "xsd:float"
+    },
+    "cim:Guy.strandCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:Guy.tension": {
+      "@type": "xsd:float"
+    },
+    "cim:Insulator.OverheadStructure": {
+      "@type": "@id"
+    },
+    "cim:Insulator.numberOfBells": {
+      "@type": "xsd:integer"
+    },
+    "cim:InterrupterUnit.OperatingMechanism": {
+      "@type": "@id"
+    },
+    "cim:Joint.configurationKind": {
+      "@type": "@id"
+    },
+    "cim:Joint.fillKind": {
+      "@type": "@id"
+    },
+    "cim:LineAssetContainer.circuitCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:MarineStructure.hasTemperatureMeasurement": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Ownership.share": {
+      "@type": "xsd:float"
+    },
+    "cim:Pole.baseKind": {
+      "@type": "@id"
+    },
+    "cim:Pole.breastBlock": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Pole.diameter": {
+      "@type": "xsd:float"
+    },
+    "cim:Pole.length": {
+      "@type": "xsd:float"
+    },
+    "cim:Pole.preservativeKind": {
+      "@type": "@id"
+    },
+    "cim:Pole.treatedDateTime": {
+      "@type": "xsd:dateTime"
+    },
+    "cim:Pole.treatmentKind": {
+      "@type": "@id"
+    },
+    "cim:Seal.AssetContainer": {
+      "@type": "@id"
+    },
+    "cim:Seal.appliedDateTime": {
+      "@type": "xsd:dateTime"
+    },
+    "cim:Seal.condition": {
+      "@type": "@id"
+    },
+    "cim:Seal.kind": {
+      "@type": "@id"
+    },
+    "cim:Span.FromStructure": {
+      "@type": "@id"
+    },
+    "cim:Span.LineAssetContainer": {
+      "@type": "@id"
+    },
+    "cim:Span.ToStructure": {
+      "@type": "@id"
+    },
+    "cim:Span.circuitCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:Span.length": {
+      "@type": "xsd:float"
+    },
+    "cim:Span.markerBallCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:Span.phaseWireCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:Span.requiredClearance": {
+      "@type": "xsd:float"
+    },
+    "cim:Span.shieldWireCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:Specimen.ambientTemperatureAtSampling": {
+      "@type": "xsd:float"
+    },
+    "cim:Specimen.humidityAtSampling": {
+      "@type": "xsd:float"
+    },
+    "cim:Specimen.specimenSampleDateTime": {
+      "@type": "xsd:dateTime"
+    },
+    "cim:Specimen.specimenToLabDateTime": {
+      "@type": "xsd:dateTime"
+    },
+    "cim:StatCom.maxNegativePower": {
+      "@type": "xsd:float"
+    },
+    "cim:StatCom.maxPositivePower": {
+      "@type": "xsd:float"
+    },
+    "cim:StatCom.p": {
+      "@type": "xsd:float"
+    },
+    "cim:Streetlight.Pole": {
+      "@type": "@id"
+    },
+    "cim:Streetlight.armLength": {
+      "@type": "xsd:float"
+    },
+    "cim:Streetlight.lampKind": {
+      "@type": "@id"
+    },
+    "cim:Streetlight.lightRating": {
+      "@type": "xsd:float"
+    },
+    "cim:Structure.fumigantAppliedDate": {
+      "@type": "xsd:date"
+    },
+    "cim:Structure.height": {
+      "@type": "xsd:float"
+    },
+    "cim:Structure.materialKind": {
+      "@type": "@id"
+    },
+    "cim:Structure.ratedVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:Structure.removeWeed": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Structure.weedRemovedDate": {
+      "@type": "xsd:date"
+    },
     "cim:AgentRole.Agent": {
       "@type": "@id"
     },
@@ -2452,6 +2600,9 @@
     "cim:PipeBusbarInfo.pipeType": {
       "@type": "@id"
     },
+    "cim:PowerSystemResource.AssetDatasheet": {
+      "@type": "@id"
+    },
     "cim:ProcedureDataSet.Asset": {
       "@type": "@id"
     },
@@ -2923,9 +3074,6 @@
     "cim:BreakerAssetDeployment.breakerApplication": {
       "@type": "@id"
     },
-    "cim:PowerSystemResource.AssetDatasheet": {
-      "@type": "@id"
-    },
     "gad:PowerTransformerAssetDeployment.TransformerBankAssembly": {
       "@type": "@id"
     },
@@ -3074,6 +3222,9 @@
       "@type": "xsd:float"
     },
     "cim:ACLineSegment.x0": {
+      "@type": "xsd:float"
+    },
+    "cim:BusbarSection.ipMax": {
       "@type": "xsd:float"
     },
     "cim:EnergySource.r0": {
@@ -3495,6 +3646,9 @@
     },
     "cim:BusNameMarker.TopologicalNode": {
       "@type": "@id"
+    },
+    "cim:BusNameMarker.priority": {
+      "@type": "xsd:integer"
     },
     "cim:ConnectedArea.AreaConfiguration": {
       "@type": "@id"

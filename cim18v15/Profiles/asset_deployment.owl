@@ -27,489 +27,926 @@
     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
   xml:base="http://www.gridappsd.org/vfm" > 
-  <rdf:Description rdf:nodeID="X33Xed92d80Xa3X1a1a82c5081Xa3X-7ffd">
-    <rdf:first rdf:resource="#WireInfo"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="X33Xed92d80Xa3X1a1a82c5081Xa3X-7ffe">
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f3f">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="X33Xed92d80Xa3X1a1a82c5081Xa3X-7fff"/>
-    <owl:onProperty rdf:resource="http://gridappsd.org/CIM/extension#WireSequenceConfiguration.WireInfo"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="X33Xed92d80Xa3X1a1a82c5081Xa3X-7fff">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#shadowextension"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label>WireInfo</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#WireInfo"/>
-    <owl:unionOf rdf:nodeID="X33Xed92d80Xa3X1a1a82c5081Xa3X-7ffd"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="X43X95aa996Xa3X1a1e0b1c380Xa3X-7ffd">
-    <rdf:first rdf:resource="#AssetContainer"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="X43X95aa996Xa3X1a1e0b1c380Xa3X-7ffe">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="X43X95aa996Xa3X1a1e0b1c380Xa3X-7fff"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.AssetContainer"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="X43X95aa996Xa3X1a1e0b1c380Xa3X-7fff">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label>AssetContainer</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetContainer"/>
-    <owl:unionOf rdf:nodeID="X43X95aa996Xa3X1a1e0b1c380Xa3X-7ffd"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fae">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7faf"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.utcNumber"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7faf">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
-    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <rdfs:label>utcNumber</rdfs:label>
-    <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fb0">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fb1"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.type"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fb1">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
-    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <rdfs:label>type</rdfs:label>
-    <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fb2">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fb3"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.serialNumber"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fb3">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
-    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <rdfs:label>serialNumber</rdfs:label>
-    <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fb4">
-    <rdf:first rdf:resource="#RetiredReasonKind"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fb5">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fb6"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.retiredReason"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fb6">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label>retiredReason</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#RetiredReasonKind"/>
-    <owl:unionOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fb4"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fb7">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fb8"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.purchasePrice"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fb8">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
-    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <rdfs:label>purchasePrice</rdfs:label>
-    <owl:equivalentClass rdf:resource="http://cim.ucaiug.io/cim101/draft#Money"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fb9">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fba"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.position"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fba">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
-    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <rdfs:label>position</rdfs:label>
-    <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fbb">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fbc"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.lotNumber"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fbc">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
-    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <rdfs:label>lotNumber</rdfs:label>
-    <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fbd">
-    <rdf:first rdf:resource="#AssetLifecycleStateKind"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fbe">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fbf"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:maxCardinality>
     <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.lifecycleState"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fbf">
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f41">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f42"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.lifecycleState"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f42">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>lifecycleState</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetLifecycleStateKind"/>
-    <owl:unionOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fbd"/>
+    <rdfs:subClassOf rdf:resource="#AssetLifecycleStateKind"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fc0">
-    <rdf:first rdf:resource="#LifecycleDate"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fc1">
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f43">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fc2"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.lifecycleDate"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fc2">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#compound"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label>lifecycleDate</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#LifecycleDate"/>
-    <owl:unionOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fc0"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fc3">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fc4"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.kindOther"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fc4">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
-    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <rdfs:label>kindOther</rdfs:label>
-    <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fc5">
-    <rdf:first rdf:resource="#AssetKind"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fc6">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fc7"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.kind"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fc7">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label>kind</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetKind"/>
-    <owl:unionOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fc5"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fc8">
-    <rdf:first rdf:resource="#InUseStateKind"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fc9">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fca"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.inUseState"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fca">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label>inUseState</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#InUseStateKind"/>
-    <owl:unionOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fc8"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fcb">
-    <rdf:first rdf:resource="#InUseDate"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fcc">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fcd"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.inUseDate"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fcd">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#compound"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label>inUseDate</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#InUseDate"/>
-    <owl:unionOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fcb"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fce">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fcf"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.critical"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fcf">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
-    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <rdfs:label>critical</rdfs:label>
-    <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fd0">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fd1"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.baselineLossOfLife"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fd1">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
-    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <rdfs:label>baselineLossOfLife</rdfs:label>
-    <owl:equivalentClass rdf:resource="http://cim.ucaiug.io/cim101/draft#PerCent"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fd2">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fd3"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.baselineCondition"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fd3">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
-    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <rdfs:label>baselineCondition</rdfs:label>
-    <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fd4">
-    <rdf:first rdf:resource="#AcceptanceTest"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fd5">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fd6"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.acceptanceTest"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fd6">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#compound"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label>acceptanceTest</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#AcceptanceTest"/>
-    <owl:unionOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fd4"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-620c">
-    <rdf:first rdf:resource="#TransformerBankConfiguration"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-620d">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-620e"/>
-    <owl:onProperty rdf:resource="http://gridappsd.org/CIM/extension#PowerTransformerAssetDeployment.TransformerBankAssembly"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-620e">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label>TransformerBankAssembly</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#TransformerBankConfiguration"/>
-    <owl:unionOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-620c"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-620f">
-    <rdf:first rdf:resource="#TransformerApplicationKind"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6210">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6211"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#PowerTransformerAssetDeployment.transformerApplication"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6211">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label>transformerApplication</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#TransformerApplicationKind"/>
-    <owl:unionOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-620f"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6212">
-    <rdf:first rdf:resource="#BreakerApplicationKind"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6213">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6214"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#BreakerAssetDeployment.breakerApplication"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6214">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label>breakerApplication</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind"/>
-    <owl:unionOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6212"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6215">
-    <rdf:first rdf:resource="#BaseVoltage"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6216">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6217"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetDeployment.BaseVoltage"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6217">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#shadowextension"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label>BaseVoltage</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#BaseVoltage"/>
-    <owl:unionOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6215"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6218">
-    <rdf:first rdf:resource="#Asset"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6219">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-621a"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetDeployment.Asset"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-621a">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label>Asset</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset"/>
-    <owl:unionOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6218"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-621b">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-621c"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetDeployment.likelihoodOfFailure"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-621c">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
-    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <rdfs:label>likelihoodOfFailure</rdfs:label>
-    <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-621d">
-    <rdf:first rdf:resource="#DeploymentStateKind"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-621e">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-621f"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetDeployment.deploymentState"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-621f">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label>deploymentState</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#DeploymentStateKind"/>
-    <owl:unionOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-621d"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6220">
-    <rdf:first rdf:resource="#DeploymentDate"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6221">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6222"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetDeployment.deploymentDate"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6222">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#compound"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label>deploymentDate</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#DeploymentDate"/>
-    <owl:unionOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6220"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6223">
-    <rdf:first rdf:resource="#AssetDeployment"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6224">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6225"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:maxCardinality>
     <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.AssetDeployment"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6225">
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f45">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f46"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.AssetDeployment"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f46">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>AssetDeployment</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetDeployment"/>
-    <owl:unionOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6223"/>
+    <rdfs:subClassOf rdf:resource="#AssetDeployment"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6229">
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f47">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:maxCardinality>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#ACLineSegmentPhase.WireInfo"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#PowerTransformerAssetDeployment.transformerApplication"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-622a">
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f49">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-622b"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#ACLineSegmentPhase.WireInfo"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f4a"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#PowerTransformerAssetDeployment.transformerApplication"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-622b">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#shadowextension"/>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f4a">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>transformerApplication</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#TransformerApplicationKind"/>
+    <rdfs:subClassOf rdf:resource="#TransformerApplicationKind"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f4b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:maxCardinality>
+    <owl:onProperty rdf:resource="http://gridappsd.org/CIM/extension#WireSequenceConfiguration.WireInfo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f4d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f4e"/>
+    <owl:onProperty rdf:resource="http://gridappsd.org/CIM/extension#WireSequenceConfiguration.WireInfo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f4e">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>WireInfo</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#WireInfo"/>
     <rdfs:subClassOf rdf:resource="#WireInfo"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-622c">
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f4f">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-622d"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f50"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.baselineCondition"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f50">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <rdfs:label>baselineCondition</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f51">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:maxCardinality>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetDeployment.BaseVoltage"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f53">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:minCardinality>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetDeployment.BaseVoltage"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f54">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f55"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetDeployment.BaseVoltage"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f55">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>BaseVoltage</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#BaseVoltage"/>
+    <rdfs:subClassOf rdf:resource="#BaseVoltage"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f56">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:maxCardinality>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.inUseState"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f58">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f59"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.inUseState"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f59">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>inUseState</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#InUseStateKind"/>
+    <rdfs:subClassOf rdf:resource="#InUseStateKind"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f5a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:maxCardinality>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.kind"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f5c">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f5d"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.kind"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f5d">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>kind</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetKind"/>
+    <rdfs:subClassOf rdf:resource="#AssetKind"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f5e">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f5f"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.critical"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f5f">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <rdfs:label>critical</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f60">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:maxCardinality>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.inUseDate"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f62">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f63"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.inUseDate"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f63">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>inUseDate</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#InUseDate"/>
+    <rdfs:subClassOf rdf:resource="#InUseDate"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f64">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f65"/>
     <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#IdentifiedObject.mRID"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-622d">
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f65">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
     <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
     <rdfs:label>mRID</rdfs:label>
     <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-622e">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-622f"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#IdentifiedObject.name"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-622f">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
-    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <rdfs:label>name</rdfs:label>
-    <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6230">
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f66">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:maxCardinality>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#PowerSystemResource.AssetDatasheet"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.lifecycleDate"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6231">
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f68">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6232"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#PowerSystemResource.AssetDatasheet"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f69"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.lifecycleDate"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6232">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#shadowextension"/>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f69">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label>AssetDatasheet</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetInfo"/>
-    <rdfs:subClassOf rdf:resource="#AssetInfo"/>
+    <rdfs:label>lifecycleDate</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#LifecycleDate"/>
+    <rdfs:subClassOf rdf:resource="#LifecycleDate"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6233">
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f6a">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6234"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:maxCardinality>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#BreakerAssetDeployment.breakerApplication"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f6c">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f6d"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#BreakerAssetDeployment.breakerApplication"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f6d">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>breakerApplication</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind"/>
+    <rdfs:subClassOf rdf:resource="#BreakerApplicationKind"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f6e">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:minCardinality>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Identity.identifier"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f6f">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f70"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Identity.identifier"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f70">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <rdfs:label>identifier</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://cim.ucaiug.io/cim101/draft#UUID"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f71">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f72"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.lotNumber"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f72">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <rdfs:label>lotNumber</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f73">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f74"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.type"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f74">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <rdfs:label>type</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f75">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:maxCardinality>
+    <owl:onProperty rdf:resource="http://gridappsd.org/CIM/extension#PowerTransformerAssetDeployment.TransformerBankAssembly"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f77">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f78"/>
+    <owl:onProperty rdf:resource="http://gridappsd.org/CIM/extension#PowerTransformerAssetDeployment.TransformerBankAssembly"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f78">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>TransformerBankAssembly</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#TransformerBankConfiguration"/>
+    <rdfs:subClassOf rdf:resource="#TransformerBankConfiguration"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f79">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f7a"/>
     <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#IdentifiedObject.description"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6234">
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f7a">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
     <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
     <rdfs:label>description</rdfs:label>
     <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fa8">
-    <rdf:first rdf:resource="#WireConfiguration"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fa9">
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f7b">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7faa"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f7c"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.serialNumber"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f7c">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <rdfs:label>serialNumber</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f7d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f7e"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.purchasePrice"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f7e">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <rdfs:label>purchasePrice</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://cim.ucaiug.io/cim101/draft#Money"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f7f">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:maxCardinality>
     <owl:onProperty rdf:resource="http://gridappsd.org/CIM/extension#WireSequenceConfiguration.WireConfiguration"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7faa">
-    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f81">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f82"/>
+    <owl:onProperty rdf:resource="http://gridappsd.org/CIM/extension#WireSequenceConfiguration.WireConfiguration"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f82">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>WireConfiguration</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#WireConfiguration"/>
-    <owl:unionOf rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fa8"/>
+    <rdfs:subClassOf rdf:resource="#WireConfiguration"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f83">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f84"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.kindOther"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f84">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <rdfs:label>kindOther</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f85">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:maxCardinality>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetDeployment.deploymentDate"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f87">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f88"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetDeployment.deploymentDate"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f88">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>deploymentDate</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#DeploymentDate"/>
+    <rdfs:subClassOf rdf:resource="#DeploymentDate"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f89">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f8a"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetDeployment.likelihoodOfFailure"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f8a">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <rdfs:label>likelihoodOfFailure</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f8b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:maxCardinality>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetDeployment.Asset"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f8d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f8e"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetDeployment.Asset"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f8e">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Asset</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset"/>
+    <rdfs:subClassOf rdf:resource="#Asset"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f8f">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:maxCardinality>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#ACLineSegmentPhase.WireInfo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f91">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f92"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#ACLineSegmentPhase.WireInfo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f92">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>WireInfo</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#WireInfo"/>
+    <rdfs:subClassOf rdf:resource="#WireInfo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f93">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:maxCardinality>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.AssetContainer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f95">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f96"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.AssetContainer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f96">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>AssetContainer</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetContainer"/>
+    <rdfs:subClassOf rdf:resource="#AssetContainer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f97">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f98"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#IdentifiedObject.name"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f98">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <rdfs:label>name</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f99">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:maxCardinality>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.retiredReason"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f9b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f9c"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.retiredReason"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f9c">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>retiredReason</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#RetiredReasonKind"/>
+    <rdfs:subClassOf rdf:resource="#RetiredReasonKind"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f9d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:maxCardinality>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.acceptanceTest"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f9f">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fa0"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.acceptanceTest"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fa0">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>acceptanceTest</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#AcceptanceTest"/>
+    <rdfs:subClassOf rdf:resource="#AcceptanceTest"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fa1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fa2"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.position"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fa2">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <rdfs:label>position</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fa3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fa4"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#IdentifiedObject.aliasName"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fa4">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <rdfs:label>aliasName</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fa5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:maxCardinality>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetDeployment.deploymentState"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fa7">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fa8"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetDeployment.deploymentState"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fa8">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>deploymentState</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#DeploymentStateKind"/>
+    <rdfs:subClassOf rdf:resource="#DeploymentStateKind"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fa9">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7faa"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.baselineLossOfLife"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7faa">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <rdfs:label>baselineLossOfLife</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://cim.ucaiug.io/cim101/draft#PerCent"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fab">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fac"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset.utcNumber"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fac">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <rdfs:label>utcNumber</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fad">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#InUseStateKind.inUse"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fae"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fae">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#InUseStateKind.readyForUse"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7faf"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7faf">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#InUseStateKind.notReadyForUse"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fb0">
+    <rdf:first rdf:resource="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionPoletop"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fb1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fb1">
+    <rdf:first rdf:resource="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionPadmountDeadFront"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fb2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fb2">
+    <rdf:first rdf:resource="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionPadmountLoopThrough"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fb3"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fb3">
+    <rdf:first rdf:resource="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionSubway"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fb4"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fb4">
+    <rdf:first rdf:resource="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionPadmountLiveFront"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fb5"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fb5">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#TransformerApplicationKind.transmissionBusToDistribution"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fb6"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fb6">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#TransformerApplicationKind.distribution"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fb7"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fb7">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#TransformerApplicationKind.transmissionBusToBus"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fb8"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fb8">
+    <rdf:first rdf:resource="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionSecondarySubstation"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fb9"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fb9">
+    <rdf:first rdf:resource="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionPoletopBank"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fba"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fba">
+    <rdf:first rdf:resource="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionSubstation"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fbb"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fbb">
+    <rdf:first rdf:resource="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionPadmountFeedThrough"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fbc"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fbc">
+    <rdf:first rdf:resource="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionIndoor"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fbd"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fbd">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#TransformerApplicationKind.generatorStepUp"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fbe"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fbe">
+    <rdf:first rdf:resource="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionVault"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fbf"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fbf">
+    <rdf:first rdf:resource="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionPadmount"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fc0">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetLifecycleStateKind.manufactured"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fc1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fc1">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetLifecycleStateKind.received"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fc2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fc2">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetLifecycleStateKind.disposedOf"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fc3"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fc3">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetLifecycleStateKind.retired"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fc4"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fc4">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetLifecycleStateKind.purchased"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fc5">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#RetiredReasonKind.excessiveMaintenance"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fc6"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fc6">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#RetiredReasonKind.facilitiesUpgrade"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fc7"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fc7">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#RetiredReasonKind.failed"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fc8"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fc8">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#RetiredReasonKind.environmental"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fc9"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fc9">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#RetiredReasonKind.other"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fca"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fca">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#RetiredReasonKind.obsolescence"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fcb"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fcb">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#RetiredReasonKind.sold"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fcc">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#DeploymentStateKind.notYetInstalled"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fcd"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fcd">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#DeploymentStateKind.installed"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fce"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fce">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#DeploymentStateKind.removed"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fcf"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fcf">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#DeploymentStateKind.inService"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fd0"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fd0">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#DeploymentStateKind.outOfService"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fd1">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetKind.transformerTank"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fd2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fd2">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetKind.other"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fd3"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fd3">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetKind.breakerAirBlastBreaker"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fd4"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fd4">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetKind.breakerSF6LiveTankBreaker"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fd5"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fd5">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetKind.breakerTankAssembly"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fd6"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fd6">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetKind.breakerBulkOilBreaker"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fd7"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fd7">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetKind.transformer"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fd8"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fd8">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetKind.breakerMinimumOilBreaker"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fd9"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fd9">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetKind.breakerSF6DeadTankBreaker"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fda"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fda">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetKind.breakerInsulatingStackAssembly"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fdb">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.feederBreaker"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fdc"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fdc">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.transmissionFlowGateLineBreaker"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fdd"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fdd">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.transmissionLineBreaker"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fde"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fde">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.transmissionTieLineBreaker"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fdf"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fdf">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.stepUpTransformerBreakerNuclear"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fe0"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fe0">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.busTieBreaker"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fe1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fe1">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.substationTransformerBreaker"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fe2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fe2">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.stepUpTransformerBreakerPumpedStorage"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fe3"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fe3">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.capacitorOrReactorBankBreaker"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fe4"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fe4">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.busBreaker"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fe5"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fe5">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.stepUpTransformerBreakerFossil"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fe6"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fe6">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.stepUpTransformerBreakerHydro"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fe7"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fe7">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.spare"/>
+    <rdf:rest rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fe8"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fe8">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.other"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#AssetKind.breakerAirBlastBreaker">
+    <rdfs:label>breakerAirBlastBreaker</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#AssetKind.breakerBulkOilBreaker">
+    <rdfs:label>breakerBulkOilBreaker</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#AssetKind.breakerInsulatingStackAssembly">
+    <rdfs:label>breakerInsulatingStackAssembly</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#AssetKind.breakerMinimumOilBreaker">
+    <rdfs:label>breakerMinimumOilBreaker</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#AssetKind.breakerSF6DeadTankBreaker">
+    <rdfs:label>breakerSF6DeadTankBreaker</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#AssetKind.breakerSF6LiveTankBreaker">
+    <rdfs:label>breakerSF6LiveTankBreaker</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#AssetKind.breakerTankAssembly">
+    <rdfs:label>breakerTankAssembly</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#AssetKind.other">
+    <rdfs:label>other</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#AssetKind.transformer">
+    <rdfs:label>transformer</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#AssetKind.transformerTank">
+    <rdfs:label>transformerTank</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#AssetLifecycleStateKind.disposedOf">
+    <rdfs:label>disposedOf</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#AssetLifecycleStateKind.manufactured">
+    <rdfs:label>manufactured</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#AssetLifecycleStateKind.purchased">
+    <rdfs:label>purchased</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#AssetLifecycleStateKind.received">
+    <rdfs:label>received</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#AssetLifecycleStateKind.retired">
+    <rdfs:label>retired</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.busBreaker">
+    <rdfs:label>busBreaker</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.busTieBreaker">
+    <rdfs:label>busTieBreaker</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.capacitorOrReactorBankBreaker">
+    <rdfs:label>capacitorOrReactorBankBreaker</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.feederBreaker">
+    <rdfs:label>feederBreaker</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.other">
+    <rdfs:label>other</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.spare">
+    <rdfs:label>spare</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.stepUpTransformerBreakerFossil">
+    <rdfs:label>stepUpTransformerBreakerFossil</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.stepUpTransformerBreakerHydro">
+    <rdfs:label>stepUpTransformerBreakerHydro</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.stepUpTransformerBreakerNuclear">
+    <rdfs:label>stepUpTransformerBreakerNuclear</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.stepUpTransformerBreakerPumpedStorage">
+    <rdfs:label>stepUpTransformerBreakerPumpedStorage</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.substationTransformerBreaker">
+    <rdfs:label>substationTransformerBreaker</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.transmissionFlowGateLineBreaker">
+    <rdfs:label>transmissionFlowGateLineBreaker</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.transmissionLineBreaker">
+    <rdfs:label>transmissionLineBreaker</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind.transmissionTieLineBreaker">
+    <rdfs:label>transmissionTieLineBreaker</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#DeploymentStateKind.inService">
+    <rdfs:label>inService</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#DeploymentStateKind.installed">
+    <rdfs:label>installed</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#DeploymentStateKind.notYetInstalled">
+    <rdfs:label>notYetInstalled</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#DeploymentStateKind.outOfService">
+    <rdfs:label>outOfService</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#DeploymentStateKind.removed">
+    <rdfs:label>removed</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#InUseStateKind.inUse">
+    <rdfs:label>inUse</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#InUseStateKind.notReadyForUse">
+    <rdfs:label>notReadyForUse</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#InUseStateKind.readyForUse">
+    <rdfs:label>readyForUse</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#RetiredReasonKind.environmental">
+    <rdfs:label>environmental</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#RetiredReasonKind.excessiveMaintenance">
+    <rdfs:label>excessiveMaintenance</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#RetiredReasonKind.facilitiesUpgrade">
+    <rdfs:label>facilitiesUpgrade</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#RetiredReasonKind.failed">
+    <rdfs:label>failed</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#RetiredReasonKind.obsolescence">
+    <rdfs:label>obsolescence</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#RetiredReasonKind.other">
+    <rdfs:label>other</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#RetiredReasonKind.sold">
+    <rdfs:label>sold</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#TransformerApplicationKind.distribution">
+    <rdfs:label>distribution</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#TransformerApplicationKind.generatorStepUp">
+    <rdfs:label>generatorStepUp</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#TransformerApplicationKind.transmissionBusToBus">
+    <rdfs:label>transmissionBusToBus</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#TransformerApplicationKind.transmissionBusToDistribution">
+    <rdfs:label>transmissionBusToDistribution</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionIndoor">
+    <rdfs:label>distributionIndoor</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionPadmount">
+    <rdfs:label>distributionPadmount</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionPadmountDeadFront">
+    <rdfs:label>distributionPadmountDeadFront</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionPadmountFeedThrough">
+    <rdfs:label>distributionPadmountFeedThrough</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionPadmountLiveFront">
+    <rdfs:label>distributionPadmountLiveFront</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionPadmountLoopThrough">
+    <rdfs:label>distributionPadmountLoopThrough</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionPoletop">
+    <rdfs:label>distributionPoletop</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionPoletopBank">
+    <rdfs:label>distributionPoletopBank</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionSecondarySubstation">
+    <rdfs:label>distributionSecondarySubstation</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionSubstation">
+    <rdfs:label>distributionSubstation</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionSubway">
+    <rdfs:label>distributionSubway</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://gridappsd.org/CIM/extension#TransformerApplicationKind.distributionVault">
+    <rdfs:label>distributionVault</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="http://langdale.com.au/2007/Buildlet#__init__.py">
     <rdf:type rdf:resource="http://langdale.com.au/2005/Message#Flag"/>
@@ -531,52 +968,71 @@
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#shadowextension"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>ACLineSegmentPhase</rdfs:label>
-    <rdfs:subClassOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6229"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-622a"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f8f"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f91"/>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#ACLineSegmentPhase"/>
     <rdfs:subClassOf rdf:resource="#PowerSystemResource"/>
   </rdf:Description>
   <rdf:Description rdf:about="#AcceptanceTest">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#compound"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>AcceptanceTest</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#AcceptanceTest"/>
   </rdf:Description>
   <rdf:Description rdf:about="#Asset">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:nodeID="X43X95aa996Xa3X1a1e0b1c380Xa3X-7ffe"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fae"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fb0"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fb2"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fb5"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fb7"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fb9"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fbb"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fbe"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fc1"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fc3"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fc6"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fc9"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fcc"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fce"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fd0"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fd2"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X34836823Xa3X1a1c87b3a41Xa3X-7fd5"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6224"/>
+    <rdfs:label>Asset</rdfs:label>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f3f"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f41"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f43"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f45"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f4f"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f56"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f58"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f5a"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f5c"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f5e"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f60"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f62"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f66"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f68"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f71"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f73"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f7b"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f7d"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f83"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f93"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f95"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f99"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f9b"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f9d"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f9f"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fa1"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fa9"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fab"/>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#Asset"/>
     <rdfs:subClassOf rdf:resource="#IdentifiedObject"/>
   </rdf:Description>
   <rdf:Description rdf:about="#AssetContainer">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>AssetContainer</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetContainer"/>
     <rdfs:subClassOf rdf:resource="#Asset"/>
   </rdf:Description>
   <rdf:Description rdf:about="#AssetDeployment">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6216"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6219"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-621b"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-621e"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6221"/>
+    <rdfs:label>AssetDeployment</rdfs:label>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f51"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f53"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f54"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f85"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f87"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f89"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f8b"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f8d"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fa5"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fa7"/>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetDeployment"/>
     <rdfs:subClassOf rdf:resource="#IdentifiedObject"/>
   </rdf:Description>
@@ -588,39 +1044,51 @@
     <rdfs:subClassOf rdf:resource="#IdentifiedObject"/>
   </rdf:Description>
   <rdf:Description rdf:about="#AssetKind">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>AssetKind</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetKind"/>
+    <owl:oneOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fd1"/>
   </rdf:Description>
   <rdf:Description rdf:about="#AssetLifecycleStateKind">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>AssetLifecycleStateKind</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#AssetLifecycleStateKind"/>
+    <owl:oneOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fc0"/>
   </rdf:Description>
   <rdf:Description rdf:about="#BaseVoltage">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#concrete"/>
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#description"/>
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#shadowextension"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>BaseVoltage</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#BaseVoltage"/>
-    <rdfs:subClassOf rdf:resource="#BaseVoltage"/>
     <rdfs:subClassOf rdf:resource="#IdentifiedObject"/>
   </rdf:Description>
   <rdf:Description rdf:about="#BreakerApplicationKind">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>BreakerApplicationKind</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#BreakerApplicationKind"/>
+    <owl:oneOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fdb"/>
   </rdf:Description>
   <rdf:Description rdf:about="#BreakerAssetDeployment">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#concrete"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6213"/>
+    <rdfs:label>BreakerAssetDeployment</rdfs:label>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f6a"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f6c"/>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#BreakerAssetDeployment"/>
     <rdfs:subClassOf rdf:resource="#AssetDeployment"/>
   </rdf:Description>
   <rdf:Description rdf:about="#Cabinet">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#concrete"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Cabinet</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#Cabinet"/>
     <rdfs:subClassOf rdf:resource="#AssetContainer"/>
   </rdf:Description>
@@ -638,14 +1106,19 @@
     <rdfs:subClassOf rdf:resource="#Equipment"/>
   </rdf:Description>
   <rdf:Description rdf:about="#DeploymentDate">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#compound"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>DeploymentDate</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#DeploymentDate"/>
   </rdf:Description>
   <rdf:Description rdf:about="#DeploymentStateKind">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>DeploymentStateKind</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#DeploymentStateKind"/>
+    <owl:oneOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fcc"/>
   </rdf:Description>
   <rdf:Description rdf:about="#EnergyConnection">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -662,34 +1135,60 @@
   <rdf:Description rdf:about="#EquipmentConfiguration">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>EquipmentConfiguration</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#EquipmentConfiguration"/>
     <rdfs:subClassOf rdf:resource="#IdentifiedObject"/>
   </rdf:Description>
   <rdf:Description rdf:about="#IdentifiedObject">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>IdentifiedObject</rdfs:label>
-    <rdfs:subClassOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-622c"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-622e"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6233"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f64"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f79"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f97"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fa3"/>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#IdentifiedObject"/>
+    <rdfs:subClassOf rdf:resource="#Identity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#Identity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Identity</rdfs:label>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f6e"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f6f"/>
+    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#Identity"/>
   </rdf:Description>
   <rdf:Description rdf:about="#InUseDate">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#compound"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>InUseDate</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#InUseDate"/>
   </rdf:Description>
   <rdf:Description rdf:about="#InUseStateKind">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>InUseStateKind</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#InUseStateKind"/>
+    <owl:oneOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fad"/>
   </rdf:Description>
   <rdf:Description rdf:about="#LifecycleDate">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#compound"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>LifecycleDate</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#LifecycleDate"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#Money">
+    <rdfs:label>Money</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="#Package_AssetInfo">
     <rdfs:label>AssetInfo</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="#Package_AssetInfoEXT">
+    <rdfs:label>AssetInfoEXT</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="#Package_Assets">
+    <rdfs:label>Assets</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="#Package_Base">
     <rdfs:label>Base</rdfs:label>
@@ -706,6 +1205,9 @@
   <rdf:Description rdf:about="#Package_Enterprise">
     <rdfs:label>Enterprise</rdfs:label>
   </rdf:Description>
+  <rdf:Description rdf:about="#Package_EnterpriseEXT">
+    <rdfs:label>EnterpriseEXT</rdfs:label>
+  </rdf:Description>
   <rdf:Description rdf:about="#Package_Grid">
     <rdfs:label>Grid</rdfs:label>
   </rdf:Description>
@@ -717,6 +1219,12 @@
   </rdf:Description>
   <rdf:Description rdf:about="#Package_Wires">
     <rdfs:label>Wires</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="#Package_WiresEXT">
+    <rdfs:label>WiresEXT</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="#PerCent">
+    <rdfs:label>PerCent</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="#PowerElectronicsConnection">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#concrete"/>
@@ -731,16 +1239,17 @@
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#shadowextension"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>PowerSystemResource</rdfs:label>
-    <rdfs:subClassOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6230"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6231"/>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#PowerSystemResource"/>
     <rdfs:subClassOf rdf:resource="#IdentifiedObject"/>
   </rdf:Description>
   <rdf:Description rdf:about="#PowerTransformerAssetDeployment">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#concrete"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-620d"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X627869dfXa3X1a16b14a6cbXa3X-6210"/>
+    <rdfs:label>PowerTransformerAssetDeployment</rdfs:label>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f47"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f49"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f75"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f77"/>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#PowerTransformerAssetDeployment"/>
     <rdfs:subClassOf rdf:resource="#AssetDeployment"/>
   </rdf:Description>
@@ -751,26 +1260,37 @@
     <rdfs:subClassOf rdf:resource="#EnergyConnection"/>
   </rdf:Description>
   <rdf:Description rdf:about="#RetiredReasonKind">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>RetiredReasonKind</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#RetiredReasonKind"/>
+    <owl:oneOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fc5"/>
   </rdf:Description>
   <rdf:Description rdf:about="#TransformerApplicationKind">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>TransformerApplicationKind</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#TransformerApplicationKind"/>
+    <owl:oneOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7fb0"/>
   </rdf:Description>
   <rdf:Description rdf:about="#TransformerBankConfiguration">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#concrete"/>
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#description"/>
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>TransformerBankConfiguration</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#TransformerBankConfiguration"/>
     <rdfs:subClassOf rdf:resource="#EquipmentConfiguration"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#UUID">
+    <rdfs:label>UUID</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="#WireConfiguration">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>WireConfiguration</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#WireConfiguration"/>
     <rdfs:subClassOf rdf:resource="#EquipmentConfiguration"/>
   </rdf:Description>
@@ -788,8 +1308,11 @@
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#description"/>
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:nodeID="X33Xed92d80Xa3X1a1a82c5081Xa3X-7ffe"/>
-    <rdfs:subClassOf rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fa9"/>
+    <rdfs:label>WireSequenceConfiguration</rdfs:label>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f4b"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f4d"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f7f"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f81"/>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#WireSequenceConfiguration"/>
     <rdfs:subClassOf rdf:resource="#EquipmentConfiguration"/>
   </rdf:Description>

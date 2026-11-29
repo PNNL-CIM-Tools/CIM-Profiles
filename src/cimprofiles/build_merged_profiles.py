@@ -28,8 +28,9 @@ Classes are merged by name across parts:
   than once keeps the serialized association end, else the earliest part's;
 - docstrings, CIMUnit classes and properties: the first definition. A property
   or enum value that differs between parts raises;
-- a profile's own ``Identity`` class is dropped in favour of
-  ``cimprofiles.identity.Identity``.
+- a profile's own ``Identity`` class (CIM18), ``class Identity(Identity)`` over
+  ``cimprofiles.identity.Identity``, is merged like any other class, and every
+  class of the release then inherits from it.
 
 Add this to the PyPI release process for any profile listed in the config.
 """
@@ -253,10 +254,6 @@ def merge_sources(parts: dict[str, str]) -> tuple[str, list[str]]:
                 imports.setdefault((getattr(node, 'module', None), names), ast.unparse(node))
             elif isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name):
                 assignments[node.targets[0].id].append((part, ast.unparse(node)))
-            elif isinstance(node, ast.ClassDef) and node.name == 'Identity':
-                # Profiles that select the CIM Identity class redefine it; the
-                # real cimprofiles.identity.Identity (uri(), uuid(), ...) is used.
-                continue
             elif isinstance(node, ast.ClassDef):
                 classes[node.name].append(_class_definition(node, lines, segment.last_line))
             elif not _is_docstring(node):
@@ -284,7 +281,7 @@ def merge_sources(parts: dict[str, str]) -> tuple[str, list[str]]:
                   for name, candidates in assignments.items()) + '\n',
     ]
     sections += [_merge_class(name, classes[name], parents) for name in order]
-    exported = ['Identity'] + sorted((set(classes) - _UNEXPORTED) | _LIBRARY_EXPORTS)
+    exported = ['Identity'] + sorted((set(classes) - _UNEXPORTED - {'Identity'}) | _LIBRARY_EXPORTS)
     return '\n'.join(sections), exported
 
 

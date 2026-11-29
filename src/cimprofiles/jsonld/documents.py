@@ -16,7 +16,7 @@ import urllib.request
 from functools import cache
 from importlib import resources
 
-from cimprofiles import PROFILE_PACKAGES
+from cimprofiles import profile_name
 from cimprofiles.jsonld.context import context_prefixes, remote_contexts, vocabulary_units
 
 _log = logging.getLogger(__name__)
@@ -81,12 +81,12 @@ def _profiles_manifest() -> dict[str, dict]:
 def profile_jsonld(profile: str) -> dict:
     """
     The published JSON-LD documents of a profile, by short name ('cimhub_2023') or
-    package ('cimprofiles.cim17.cimhub_2023'):
+    package ('cimprofiles.cim17.cimhub_2023'), and of a merged release's part by either
+    ('cim18v17.connectivity_unbalanced', 'cimprofiles.cim18.cim18v17.connectivity_unbalanced'):
     {'context': url, 'default': convention name, 'conventions': {name: [vocabulary IRIs]}}.
     """
-    short_names = {package: name for name, package in PROFILE_PACKAGES.items()}
-    name = short_names.get(profile, profile)
     manifest = _profiles_manifest()
+    name = profile if profile in manifest else profile_name(profile)
     if name not in manifest:
         raise KeyError(f'Profile {profile!r} has no published JSON-LD documents; '
                        f'known: {", ".join(manifest)}')

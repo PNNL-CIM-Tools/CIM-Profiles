@@ -3,6 +3,7 @@ import logging
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Optional
+from uuid import UUID
 from cimprofiles.identity import Identity, stereotype
 from cimprofiles.units import CIMUnit, UnitSymbol, UnitMultiplier
 _log = logging.getLogger(__name__)
@@ -25,24 +26,24 @@ ONTOLOGY_URI = 'http://cim.ucaiug.io/cim101/draft#'
 NAMESPACES = {'cim': 'http://cim.ucaiug.io/cim101/draft#', 'gad': 'http://gridappsd.org/CIM/extension#'}
 
 @dataclass(repr=False, eq=False)
-class GeometricElement(Identity):
+class Identity(Identity):
     '''
-    Exists solely as the parent of the separate geometry types (Point, Line,
-    Circle, Polygon) in order to create an xsd Choice between the types.
+    This is a root class to provide common identification for all classes.
     '''
 
-    Geometry: Optional[Geometry] = field(
+    identifier: Optional[UUID] = field(
         default=None,
         metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '1',
         'maxOccurs': '1',
-        'inverse': 'Geometry.GeometricElement',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
         'serialize': True,
         })
     '''
+    A universally unique object identifier. Used to uniquely identify persistent
+    objects between CIM messages.
     '''
     
     @property
@@ -50,373 +51,7 @@ class GeometricElement(Identity):
         return 'http://cim.ucaiug.io/cim101/draft#'
     @property
     def __package__(self):
-        return 'Common'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class Circle(GeometricElement):
-    '''
-    A circular area in space, described by a center point and radius. Any circle
-    object must have a center and an outer radius and may have an inner radius.
-    If an inner radius is specified, the area within the inner radius is to
-    be excluded from the area within the outer radius, forming a ring shape.
-    '''
-
-    innerRadius: Optional[ Length ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    A circle may have an inner radius. If specified the area described
-    by the inner radius is to be excluded from the area within the outer
-    radius, forming a ring shape.
-    '''
-    
-    outerRadius: Optional[ Length ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Every circle must have an outer radius which describes the outer limit
-    of the circular area.
-    '''
-    
-    CircleCenterPositionPoint: Optional[PositionPoint] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'PositionPoint.Circle',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    A point representing the center of a circular area. Any circle object
-    must have one CircleCenter.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Common'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class LineElement(GeometricElement):
-    '''
-    A geometric line segment, described by 2 or more coordinate tuples with
-    linear interpolation between them. A line must contain at least 2 linear
-    coordinates.
-    '''
-
-    LinearCoordinate: Optional[LinearCoordinate] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'LinearCoordinate.Line',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The linear coordinates which define a line with one or more segments.
-    '''
-    
-    Polygon: Optional[Polygon] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'Polygon.InnerBoundaryLineElement',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    A polygon for which an inner boundary is defined.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Common'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class Polygon(GeometricElement):
-    '''
-    One or more self-closing line segments representing a polygonal area. In
-    order to be self-closing, the first and last linear coordinates of each
-    line segment must be identical. A polygon must have one outer boundary
-    and may have one or more inner boundaries. If an inner boundary is specified,
-    the area within the inner boundary is to be excluded from the area within
-    the outer boundary. Each line description within a polygon (both outer
-    and inner boundaries) must contain at least 4 linear coordinates.
-    '''
-
-    InnerBoundaryLineElement: list[LineElement] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'LineElement.Polygon',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': False,
-        })
-    '''
-    Optional for all polygons. If specified, an inner boundary must contain
-    at least 4 linear coordinates. The first and last coordinates in the
-    sequence must be identical. The area described by an inner boundary
-    is to be excluded from the area described by the outer boundary in
-    order to complete the description of a complex polygon. The entire
-    area described by an inner boundary should fall within the area described
-    by the outer boundary.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Common'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class PositionPoint(GeometricElement):
-    '''
-    Set of spatial coordinates that determine a point, defined in the coordinate
-    system specified in 'Location.CoordinateSystem'. Use a single position
-    point instance to describe a point-oriented location. Use a sequence of
-    position points to describe a line-oriented object (physical location of
-    non-point oriented objects like cables or lines), or area of an object
-    (like a substation or a geographical zone - in this case, have first and
-    last position point with the same values).
-    '''
-
-    sequenceNumber: Optional[int] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': True,
-        })
-    '''
-    '''
-    
-    xPosition: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    X axis position.
-    '''
-    
-    yPosition: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Y axis position.
-    '''
-    
-    zPosition: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    (if applicable) Z axis position.
-    '''
-    
-    Circle: list[Circle] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'Circle.CircleCenterPositionPoint',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': False,
-        })
-    '''
-    The circle for which a point defining the center has been specified.
-    '''
-    
-    Location: Optional[Location] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'Location.PositionPoints',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': True,
-        })
-    '''
-    '''
-    
-    RelativeHeight: Optional[RelativeHeight] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'RelativeHeight.PositionPoint',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Common'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class LinearCoordinate(PositionPoint):
-    '''
-    Specifies a point on a line segment, including a sequence number and bulge.
-    To visualize the line segment, each linear coordinate is to be connected
-    in the order specified by the sequence attribute. Each linear coordinate
-    must have a sequence value.
-    '''
-
-    bulge: Optional[str] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Bulge is a factor that describes a curved line segment between two
-    points. bulge=0 is a straight line: bulge=1 is a curve along the edge
-    of a circle. A bulge can be associated only with the second point of
-    a line segment. A negative bulge factor causes the line to bulge to
-    the left as viewed from the first point to the second; a positive bulge
-    causes the line to be curved to the right as viewed from the first
-    point to the second.
-    '''
-    
-    sequenceNumber: Optional[int] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The order in which linear coordinates are to be connected to form the
-    line described. Sequence is required for all linear coordinates.
-    '''
-    
-    Line: list[LineElement] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'LineElement.LinearCoordinate',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    A line defined by linear coordinates.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Common'
+        return 'Core'
     @property
     def __minOccurs__(self):
         return '0'
@@ -827,17 +462,32 @@ class PowerSystemResource(IdentifiedObject):
         return 'unbounded'
     
 @dataclass(repr=False, eq=False)
-class Equipment(PowerSystemResource):
+class GeometricElement(Identity):
     '''
-    The parts of a power system that are physical devices, electronic or mechanical.
+    Exists solely as the parent of the separate geometry types (Point, Line,
+    Circle, Polygon) in order to create an xsd Choice between the types.
     '''
 
+    Geometry: Optional[Geometry] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'Geometry.GeometricElement',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
     @property
     def __package__(self):
-        return 'Core'
+        return 'Common'
     @property
     def __minOccurs__(self):
         return '0'
@@ -845,21 +495,365 @@ class Equipment(PowerSystemResource):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.ShadowExtension)
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class ConductingEquipment(Equipment):
+class Circle(GeometricElement):
     '''
-    The parts of the AC power system that are designed to carry current or
-    that are conductively connected through terminals.
+    A circular area in space, described by a center point and radius. Any circle
+    object must have a center and an outer radius and may have an inner radius.
+    If an inner radius is specified, the area within the inner radius is to
+    be excluded from the area within the outer radius, forming a ring shape.
     '''
 
+    innerRadius: Optional[ Length ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    A circle may have an inner radius. If specified the area described
+    by the inner radius is to be excluded from the area within the outer
+    radius, forming a ring shape.
+    '''
+    
+    outerRadius: Optional[ Length ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Every circle must have an outer radius which describes the outer limit
+    of the circular area.
+    '''
+    
+    CircleCenterPositionPoint: Optional[PositionPoint] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'PositionPoint.Circle',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    A point representing the center of a circular area. Any circle object
+    must have one CircleCenter.
+    '''
+    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
     @property
     def __package__(self):
-        return 'Core'
+        return 'Common'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class LineElement(GeometricElement):
+    '''
+    A geometric line segment, described by 2 or more coordinate tuples with
+    linear interpolation between them. A line must contain at least 2 linear
+    coordinates.
+    '''
+
+    LinearCoordinate: Optional[LinearCoordinate] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'LinearCoordinate.Line',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The linear coordinates which define a line with one or more segments.
+    '''
+    
+    Polygon: Optional[Polygon] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'Polygon.InnerBoundaryLineElement',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    A polygon for which an inner boundary is defined.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Common'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class Polygon(GeometricElement):
+    '''
+    One or more self-closing line segments representing a polygonal area. In
+    order to be self-closing, the first and last linear coordinates of each
+    line segment must be identical. A polygon must have one outer boundary
+    and may have one or more inner boundaries. If an inner boundary is specified,
+    the area within the inner boundary is to be excluded from the area within
+    the outer boundary. Each line description within a polygon (both outer
+    and inner boundaries) must contain at least 4 linear coordinates.
+    '''
+
+    InnerBoundaryLineElement: list[LineElement] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'LineElement.Polygon',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    Optional for all polygons. If specified, an inner boundary must contain
+    at least 4 linear coordinates. The first and last coordinates in the
+    sequence must be identical. The area described by an inner boundary
+    is to be excluded from the area described by the outer boundary in
+    order to complete the description of a complex polygon. The entire
+    area described by an inner boundary should fall within the area described
+    by the outer boundary.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Common'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class PositionPoint(GeometricElement):
+    '''
+    Set of spatial coordinates that determine a point, defined in the coordinate
+    system specified in 'Location.CoordinateSystem'. Use a single position
+    point instance to describe a point-oriented location. Use a sequence of
+    position points to describe a line-oriented object (physical location of
+    non-point oriented objects like cables or lines), or area of an object
+    (like a substation or a geographical zone - in this case, have first and
+    last position point with the same values).
+    '''
+
+    sequenceNumber: Optional[int] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
+    xPosition: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    X axis position.
+    '''
+    
+    yPosition: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Y axis position.
+    '''
+    
+    zPosition: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    (if applicable) Z axis position.
+    '''
+    
+    Circle: list[Circle] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'Circle.CircleCenterPositionPoint',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    The circle for which a point defining the center has been specified.
+    '''
+    
+    Location: Optional[Location] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'Location.PositionPoints',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
+    RelativeHeight: Optional[RelativeHeight] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'RelativeHeight.PositionPoint',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Common'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class LinearCoordinate(PositionPoint):
+    '''
+    Specifies a point on a line segment, including a sequence number and bulge.
+    To visualize the line segment, each linear coordinate is to be connected
+    in the order specified by the sequence attribute. Each linear coordinate
+    must have a sequence value.
+    '''
+
+    bulge: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Bulge is a factor that describes a curved line segment between two
+    points. bulge=0 is a straight line: bulge=1 is a curve along the edge
+    of a circle. A bulge can be associated only with the second point of
+    a line segment. A negative bulge factor causes the line to bulge to
+    the left as viewed from the first point to the second; a positive bulge
+    causes the line to be curved to the right as viewed from the first
+    point to the second.
+    '''
+    
+    sequenceNumber: Optional[int] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The order in which linear coordinates are to be connected to form the
+    line described. Sequence is required for all linear coordinates.
+    '''
+    
+    Line: list[LineElement] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'LineElement.LinearCoordinate',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    A line defined by linear coordinates.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Common'
     @property
     def __minOccurs__(self):
         return '0'

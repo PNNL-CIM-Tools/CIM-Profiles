@@ -995,6 +995,21 @@
       "qudt:hasQuantityKind": "cim:Voltage"
     },
     {
+      "@id": "cim:Guy.angle",
+      "qudt:hasUnit": "unit:DEG",
+      "qudt:hasQuantityKind": "cim:AngleDegrees"
+    },
+    {
+      "@id": "cim:Guy.attachmentHeight",
+      "qudt:hasUnit": "unit:M",
+      "qudt:hasQuantityKind": "cim:Length"
+    },
+    {
+      "@id": "cim:Guy.tension",
+      "qudt:hasUnit": "unit:N",
+      "qudt:hasQuantityKind": "cim:Force"
+    },
+    {
       "@id": "cim:ImpedanceTapChangerTablePoint.angle",
       "qudt:hasUnit": "unit:DEG",
       "qudt:hasQuantityKind": "cim:AngleDegrees"
@@ -1260,6 +1275,11 @@
       "qudt:hasQuantityKind": "cim:Seconds"
     },
     {
+      "@id": "cim:Ownership.share",
+      "qudt:hasUnit": "unit:PERCENT",
+      "qudt:hasQuantityKind": "cim:PerCent"
+    },
+    {
       "@id": "cim:ParameterEvent.eventTime",
       "qudt:hasUnit": "unit:SEC",
       "qudt:hasQuantityKind": "cim:Seconds"
@@ -1383,6 +1403,16 @@
       "@id": "gad:PhotoVoltaicUnit.irradiance",
       "qudt:hasUnit": "unit:W-PER-M2",
       "qudt:hasQuantityKind": "cim:ActivePowerPerArea"
+    },
+    {
+      "@id": "cim:Pole.diameter",
+      "qudt:hasUnit": "unit:M",
+      "qudt:hasQuantityKind": "cim:Length"
+    },
+    {
+      "@id": "cim:Pole.length",
+      "qudt:hasUnit": "unit:M",
+      "qudt:hasQuantityKind": "cim:Length"
     },
     {
       "@id": "cim:PowerElectronicsConnection.maxQ",
@@ -1820,6 +1850,41 @@
       "qudt:hasQuantityKind": "cim:Displacement"
     },
     {
+      "@id": "cim:Span.length",
+      "qudt:hasUnit": "unit:M",
+      "qudt:hasQuantityKind": "cim:Length"
+    },
+    {
+      "@id": "cim:Span.requiredClearance",
+      "qudt:hasUnit": "unit:M",
+      "qudt:hasQuantityKind": "cim:Length"
+    },
+    {
+      "@id": "cim:Specimen.ambientTemperatureAtSampling",
+      "qudt:hasUnit": "unit:DEG_C",
+      "qudt:hasQuantityKind": "cim:Temperature"
+    },
+    {
+      "@id": "cim:Specimen.humidityAtSampling",
+      "qudt:hasUnit": "unit:PERCENT",
+      "qudt:hasQuantityKind": "cim:PerCent"
+    },
+    {
+      "@id": "cim:StatCom.maxNegativePower",
+      "qudt:hasUnit": "unit:KiloW",
+      "qudt:hasQuantityKind": "cim:ActivePower"
+    },
+    {
+      "@id": "cim:StatCom.maxPositivePower",
+      "qudt:hasUnit": "unit:KiloW",
+      "qudt:hasQuantityKind": "cim:ActivePower"
+    },
+    {
+      "@id": "cim:StatCom.p",
+      "qudt:hasUnit": "unit:KiloW",
+      "qudt:hasQuantityKind": "cim:ActivePower"
+    },
+    {
       "@id": "cim:StatComInfo.maxNegativeMW",
       "qudt:hasUnit": "unit:KiloW",
       "qudt:hasQuantityKind": "cim:ActivePower"
@@ -1843,6 +1908,26 @@
       "@id": "cim:StorageInverterInfo.storageCapacity",
       "qudt:hasUnit": "unit:KiloW-HR",
       "qudt:hasQuantityKind": "cim:RealEnergy"
+    },
+    {
+      "@id": "cim:Streetlight.armLength",
+      "qudt:hasUnit": "unit:M",
+      "qudt:hasQuantityKind": "cim:Length"
+    },
+    {
+      "@id": "cim:Streetlight.lightRating",
+      "qudt:hasUnit": "unit:KiloW",
+      "qudt:hasQuantityKind": "cim:ActivePower"
+    },
+    {
+      "@id": "cim:Structure.height",
+      "qudt:hasUnit": "unit:M",
+      "qudt:hasQuantityKind": "cim:Length"
+    },
+    {
+      "@id": "cim:Structure.ratedVoltage",
+      "qudt:hasUnit": "unit:V",
+      "qudt:hasQuantityKind": "cim:Voltage"
     },
     {
       "@id": "cim:StructureInfo.ratedVoltage",
@@ -2373,16 +2458,6 @@
       "@id": "cim:VoltageAngleLimit.value",
       "qudt:hasUnit": "unit:DEG",
       "qudt:hasQuantityKind": "cim:AngleDegrees"
-    },
-    {
-      "@id": "cim:VoltageLevel.highVoltageLimit",
-      "qudt:hasUnit": "unit:V",
-      "qudt:hasQuantityKind": "cim:Voltage"
-    },
-    {
-      "@id": "cim:VoltageLevel.lowVoltageLimit",
-      "qudt:hasUnit": "unit:V",
-      "qudt:hasQuantityKind": "cim:Voltage"
     },
     {
       "@id": "cim:VoltageLimit.normalValue",
