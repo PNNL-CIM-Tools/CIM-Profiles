@@ -5969,15 +5969,6 @@
     "gad:BoundaryModel.DefinedBoundary": {
       "@type": "@id"
     },
-    "eu:BoundaryPoint.ConnectivityNode": {
-      "@type": "@id"
-    },
-    "eu:BoundaryPoint.isDirectCurrent": {
-      "@type": "xsd:boolean"
-    },
-    "eu:BoundaryPoint.isExcludedFromAreaInterchange": {
-      "@type": "xsd:boolean"
-    },
     "dcat:Catalog": {
       "@type": "@id"
     },
@@ -5991,9 +5982,6 @@
       "@type": "@id"
     },
     "gad:EquivalentModel.JoinedBoundaryModels": {
-      "@type": "@id"
-    },
-    "gad:Frame.Location": {
       "@type": "@id"
     },
     "gad:Frame.ModelAuthority": {
@@ -6112,6 +6100,15 @@
     },
     "dct:type": {
       "@type": "@id"
+    },
+    "eu:BoundaryPoint.ConnectivityNode": {
+      "@type": "@id"
+    },
+    "eu:BoundaryPoint.isDirectCurrent": {
+      "@type": "xsd:boolean"
+    },
+    "eu:BoundaryPoint.isExcludedFromAreaInterchange": {
+      "@type": "xsd:boolean"
     },
     "cim:ConnectedArea.BoundaryTerminal": {
       "@type": "@id"

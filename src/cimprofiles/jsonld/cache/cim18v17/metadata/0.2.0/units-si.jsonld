@@ -4,7 +4,6 @@
     "adms": "http://www.w3.org/ns/adms#",
     "dcat": "http://www.w3.org/ns/dcat#",
     "dcterms": "http://purl.org/dc/terms/",
-    "eu": "http://iec.ch/TC57/CIM100-European#",
     "eumd": "https://cim4.eu/ns/Metadata-European#",
     "gad": "http://gridappsd.org/CIM/extension#",
     "md": "http://iec.ch/TC57/61970-552/ModelDescription/1#",

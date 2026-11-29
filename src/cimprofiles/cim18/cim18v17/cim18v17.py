@@ -14245,7 +14245,6 @@ class ConductorInfo(ConductingAssetInfo):
 @stereotype(CIMStereotype.ShadowExtension)
 @stereotype(CIMStereotype.Concrete)
 @stereotype(CIMStereotype.Description)
-@stereotype(CIMStereotype.ByReference)
 @stereotype(CIMStereotype.European)
 @dataclass(repr=False, eq=False)
 class ConnectivityNode(IdentifiedObject):
@@ -23617,7 +23616,6 @@ class LoadResponseCharacteristic(IdentifiedObject):
         return 'unbounded'
     
 @stereotype(CIMStereotype.Concrete)
-@stereotype(CIMStereotype.Description)
 @dataclass(repr=False, eq=False)
 class Location(IdentifiedObject):
     '''
@@ -23755,22 +23753,6 @@ class Location(IdentifiedObject):
     @property
     def __maxOccurs__(self):
         return 'unbounded'
-    
-    Frames: list[Frame] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'Frame.Location',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': False,
-        })
-    '''
-    The set of frames from different profile parts that are part of the
-    same location
-    '''
     
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
@@ -25448,21 +25430,6 @@ class Frame(MetaThing):
         'serialize': False,
         })
     '''
-    '''
-    
-    Location: Optional[Location] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'Location.Frames',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': True,
-        })
-    '''
-    The location describing the overall footprint of a set of frames
     '''
     
     ModelAuthority: Optional[ModelAuthority] = field(
@@ -34478,7 +34445,7 @@ class BoundaryPoint(PowerSystemResource):
         default=None,
         metadata={
         'type': 'Association',
-        'stereotypes': ['ShadowExtension', 'European', 'ByReference'],
+        'stereotypes': ['ShadowExtension', 'European'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'ConnectivityNode.BoundaryPoint',
@@ -50869,7 +50836,7 @@ class Dataset(Model, Resource):
         default=None,
         metadata={
         'type': 'Association',
-        'stereotypes': ['dct', 'Compound', 'Attribute'],
+        'stereotypes': ['Compound', 'dct', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'inverse': '',
