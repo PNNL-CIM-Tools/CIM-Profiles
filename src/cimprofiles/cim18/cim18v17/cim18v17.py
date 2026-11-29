@@ -66,6 +66,7 @@ class CIMStereotype(Enum):
     OfAggregate = "OfAggregate"
     Primitive = "Primitive"
     ShadowExtension = "ShadowExtension"
+    deprecated = "deprecated"
     enumeration = "enumeration"
     gmdm = "gmdm"
     new = "new"
@@ -74,7 +75,6 @@ class CIMStereotype(Enum):
     Description = "Description"
     NC = "NC"
     ToBeDeleted = "ToBeDeleted"
-    deprecated = "deprecated"
     harmonization = "harmonization"
     informative = "informative"
     archive = "archive"
@@ -16545,7 +16545,7 @@ class EarthResistivity(IdentifiedObject):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['enumeration', 'GridAPPSD', 'Attribute'],
+        'stereotypes': ['GridAPPSD', 'enumeration', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://gridappsd.org/CIM/extension#',
@@ -47787,7 +47787,7 @@ class EVSE(PowerElectronicsConnection):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['enumeration', 'GridAPPSD', 'Attribute'],
+        'stereotypes': ['GridAPPSD', 'enumeration', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://gridappsd.org/CIM/extension#',
@@ -61217,6 +61217,28 @@ class Fuse(Switch):
     Curves that define the time-current operation of this fuse (Total Clearing
     Time Curves)
     '''
+    
+@stereotype(CIMStereotype.deprecated)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class GroundDisconnector(Switch):
+    '''
+    A manually operated or motor operated mechanical switching device used
+    for isolating a circuit or equipment from ground.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Wires'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
     
 @stereotype(CIMStereotype.GridAPPSD)
 @stereotype(CIMStereotype.Concrete)
