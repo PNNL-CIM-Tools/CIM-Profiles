@@ -3,6 +3,7 @@ import logging
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Optional
+from uuid import UUID
 from cimprofiles.identity import Identity, stereotype
 from cimprofiles.units import CIMUnit, UnitSymbol, UnitMultiplier
 _log = logging.getLogger(__name__)
@@ -28,6 +29,40 @@ ONTOLOGY_URI = 'http://cim.ucaiug.io/cim101/draft#'
 NAMESPACES = {'cim': 'http://cim.ucaiug.io/cim101/draft#', 'gad': 'http://gridappsd.org/CIM/extension#'}
 
 @dataclass(repr=False, eq=False)
+class Identity(Identity):
+    '''
+    This is a root class to provide common identification for all classes.
+    '''
+
+    identifier: Optional[UUID] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    A universally unique object identifier. Used to uniquely identify persistent
+    objects between CIM messages.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Core'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@dataclass(repr=False, eq=False)
 class IdentifiedObject(Identity):
     '''
     This is a class that provides common identification for all classes needing
@@ -52,6 +87,26 @@ class IdentifiedObject(Identity):
     For CIMXML data files in RDF syntax conforming to IEC 61970-552, the
     mRID is mapped to rdf:ID or rdf:about attributes that identify CIM
     object elements.
+    '''
+    
+    aliasName: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The aliasName is free text human readable name of the object alternative
+    to IdentifiedObject.name. It may be non unique and may not correlate
+    to a naming hierarchy.
+    The attribute aliasName is retained because of backwards compatibility
+    between CIM releases. It is however recommended to replace aliasName
+    with the Name class as aliasName is planned for retirement at a future
+    time.
     '''
     
     description: Optional[str] = field(
@@ -531,7 +586,7 @@ class AssetDeployment(IdentifiedObject):
         metadata={
         'type': 'Association',
         'stereotypes': ['ShadowExtension'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'BaseVoltage.NetworkAssetDeployment',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -652,21 +707,6 @@ class AssetInfo(IdentifiedObject):
     planning).
     '''
 
-    PowerSystemResources: list[PowerSystemResource] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'PowerSystemResource.AssetDatasheet',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': False,
-        })
-    '''
-    All power system resources with this datasheet information.
-    '''
-    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -879,9 +919,9 @@ class WireConfiguration(EquipmentConfiguration):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.GridAPPSD)
-@stereotype(CIMStereotype.Description)
 @stereotype(CIMStereotype.Concrete)
+@stereotype(CIMStereotype.Description)
+@stereotype(CIMStereotype.GridAPPSD)
 @dataclass(repr=False, eq=False)
 class WireSequenceConfiguration(EquipmentConfiguration):
     '''
@@ -942,21 +982,6 @@ class PowerSystemResource(IdentifiedObject):
     Power system resources can have measurements associated.
     '''
 
-    AssetDatasheet: Optional[AssetInfo] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['ShadowExtension'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'AssetInfo.PowerSystemResources',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Datasheet information for this power system resource.
-    '''
-    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -1114,6 +1139,7 @@ class PowerElectronicsConnection(RegulatingCondEq):
         return 'unbounded'
     
 @stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
 class AssetKind(Enum):
     '''
     Kinds of assets or asset components.
@@ -1184,6 +1210,7 @@ class AssetKind(Enum):
         return 'unbounded'
     
 @stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
 class AssetLifecycleStateKind(Enum):
     '''
     Lifecycle states an asset can be in.
@@ -1231,6 +1258,7 @@ class AssetLifecycleStateKind(Enum):
         return 'unbounded'
     
 @stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
 class BreakerApplicationKind(Enum):
     '''
     Classifications of network roles in which breakers can be deployed. The
@@ -1325,6 +1353,7 @@ class BreakerApplicationKind(Enum):
         return 'unbounded'
     
 @stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
 class DeploymentStateKind(Enum):
     '''
     Possible states of asset deployment.
@@ -1369,6 +1398,7 @@ class DeploymentStateKind(Enum):
         return 'unbounded'
     
 @stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
 class InUseStateKind(Enum):
     '''
     Possible 'in use' states that an asset can be in.
@@ -1403,6 +1433,7 @@ class InUseStateKind(Enum):
         return 'unbounded'
     
 @stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
 class RetiredReasonKind(Enum):
     '''
     Reason asset retired.
@@ -1457,6 +1488,7 @@ class RetiredReasonKind(Enum):
         return 'unbounded'
     
 @stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
 class TransformerApplicationKind(Enum):
     '''
     Classifications of network roles in which transformers can be deployed.
@@ -1637,6 +1669,7 @@ class PerCent(CIMUnit):
     
 
 @stereotype(CIMStereotype.Compound)
+@stereotype(CIMStereotype.Attribute)
 @dataclass(repr=False, eq=False)
 class AcceptanceTest(Identity):
     '''
@@ -1657,6 +1690,7 @@ class AcceptanceTest(Identity):
         return 'unbounded'
     
 @stereotype(CIMStereotype.Compound)
+@stereotype(CIMStereotype.Attribute)
 @dataclass(repr=False, eq=False)
 class DeploymentDate(Identity):
     '''
@@ -1679,6 +1713,7 @@ class DeploymentDate(Identity):
         return 'unbounded'
     
 @stereotype(CIMStereotype.Compound)
+@stereotype(CIMStereotype.Attribute)
 @dataclass(repr=False, eq=False)
 class InUseDate(Identity):
     '''
@@ -1700,6 +1735,7 @@ class InUseDate(Identity):
         return 'unbounded'
     
 @stereotype(CIMStereotype.Compound)
+@stereotype(CIMStereotype.Attribute)
 @dataclass(repr=False, eq=False)
 class LifecycleDate(Identity):
     '''

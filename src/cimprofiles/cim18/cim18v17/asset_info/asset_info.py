@@ -3,6 +3,7 @@ import logging
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Optional
+from uuid import UUID
 from cimprofiles.identity import Identity, stereotype
 from cimprofiles.units import CIMUnit, UnitSymbol, UnitMultiplier
 _log = logging.getLogger(__name__)
@@ -25,7 +26,6 @@ class CIMStereotype(Enum):
     Primitive = "Primitive"
     ShadowExtension = "ShadowExtension"
     ToBeDeleted = "ToBeDeleted"
-    ToBeDiscussed = "ToBeDiscussed"
     add = "add"
     archive = "archive"
     enumeration = "enumeration"
@@ -40,193 +40,25 @@ BASE_URI = 'http://www.gridappsd.org/vfm#'
 ONTOLOGY_URI = 'http://cim.ucaiug.io/cim101/draft#'
 NAMESPACES = {'cim': 'http://cim.ucaiug.io/cim101/draft#', 'gad': 'http://gridappsd.org/CIM/extension#'}
 
-@stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class AgentRoleQualification(Identity):
+class Identity(Identity):
     '''
-    A qualification required for an agent to play an agent role. For example,
-    certain skills are required and must be certified in order for a person
-    (typically a member of a crew) to be qualified to perform a task.
+    This is a root class to provide common identification for all classes.
     '''
 
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Common'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@stereotype(CIMStereotype.GridAPPSD)
-@stereotype(CIMStereotype.MCT)
-@dataclass(repr=False, eq=False)
-class CableArmorInfo(Identity):
-    '''
-    '''
-
-    diameterOverArmor: Optional[ Length ] = field(
+    identifier: Optional[UUID] = field(
         default=None,
         metadata={
         'type': 'Attribute',
         'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': True,
-        })
-    '''
-    '''
-    
-    layLength: Optional[ Length ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': True,
-        })
-    '''
-    '''
-    
-    strandRadius: Optional[ Length ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': True,
-        })
-    '''
-    '''
-    
-    tapeLap: Optional[ PerCent ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': True,
-        })
-    '''
-    '''
-    
-    tapeThickness: Optional[ Length ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': True,
-        })
-    '''
-    '''
-    
-    TapeWidth: Optional[ Length ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': True,
-        })
-    '''
-    '''
-    
-    Thickness: Optional[ Length ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': True,
-        })
-    '''
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://gridappsd.org/CIM/extension#'
-    @property
-    def __package__(self):
-        return 'AssetInfoEXT'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.GridAPPSD)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class CapacitorBankPhaseInfo(Identity):
-    '''
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://gridappsd.org/CIM/extension#'
-    @property
-    def __package__(self):
-        return 'AssetInfoEXT'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class ComModuleInfo(Identity):
-    '''
-    Communication module asset informtion
-    '''
-
-    direction: Optional[ ComDirectionKind ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['enumeration', 'Attribute'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
         'serialize': True,
         })
     '''
-    Communication direction.
-    '''
-    
-    technology: Optional[ ComTechnologyKind ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['enumeration', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Communication technology.
+    A universally unique object identifier. Used to uniquely identify persistent
+    objects between CIM messages.
     '''
     
     @property
@@ -234,7 +66,7 @@ class ComModuleInfo(Identity):
         return 'http://cim.ucaiug.io/cim101/draft#'
     @property
     def __package__(self):
-        return 'AssetInfo'
+        return 'Core'
     @property
     def __minOccurs__(self):
         return '0'
@@ -267,6 +99,26 @@ class IdentifiedObject(Identity):
     For CIMXML data files in RDF syntax conforming to IEC 61970-552, the
     mRID is mapped to rdf:ID or rdf:about attributes that identify CIM
     object elements.
+    '''
+    
+    aliasName: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The aliasName is free text human readable name of the object alternative
+    to IdentifiedObject.name. It may be non unique and may not correlate
+    to a naming hierarchy.
+    The attribute aliasName is retained because of backwards compatibility
+    between CIM releases. It is however recommended to replace aliasName
+    with the Name class as aliasName is planned for retirement at a future
+    time.
     '''
     
     description: Optional[str] = field(
@@ -805,6 +657,21 @@ class AssetInfo(IdentifiedObject):
         })
     '''
     All assets described by this data.
+    '''
+    
+    PowerSystemResources: list[PowerSystemResource] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'PowerSystemResource.AssetDatasheet',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    All power system resources with this datasheet information.
     '''
     
     CatalogAssetType: Optional[CatalogAssetType] = field(
@@ -4501,27 +4368,6 @@ class TapChangerInfo(ConductingAssetInfo):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.ToBeDiscussed)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class TransformerEndInfo(ConductingAssetInfo):
-    '''
-    Transformer end data.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'AssetInfo'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
 class CoolingInfo(AssetInfo):
@@ -4646,7 +4492,7 @@ class BatteryInfo(DCConductingAssetInfo):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['GridAPPSD', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'GridAPPSD', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://gridappsd.org/CIM/extension#',
@@ -5424,7 +5270,7 @@ class StructureInfo(AssetInfo):
         default=None,
         metadata={
         'type': 'Association',
-        'stereotypes': ['gk'],
+        'stereotypes': [],
         'minOccurs': '0',
         'maxOccurs': '1',
         'inverse': 'DimensionsInfo.ConstructedStructureInfo',
@@ -5656,7 +5502,7 @@ class TransformerCoreInfo(AssetInfo):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['GridAPPSD', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'GridAPPSD', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://gridappsd.org/CIM/extension#',
@@ -5682,7 +5528,7 @@ class TransformerCoreInfo(AssetInfo):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['GridAPPSD', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'GridAPPSD', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://gridappsd.org/CIM/extension#',
@@ -5695,7 +5541,7 @@ class TransformerCoreInfo(AssetInfo):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['GridAPPSD', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'GridAPPSD', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://gridappsd.org/CIM/extension#',
@@ -5708,7 +5554,7 @@ class TransformerCoreInfo(AssetInfo):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['GridAPPSD', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'GridAPPSD', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://gridappsd.org/CIM/extension#',
@@ -5906,7 +5752,7 @@ class TransformerWindingInfo(AssetInfo):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['GridAPPSD', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'GridAPPSD', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://gridappsd.org/CIM/extension#',
@@ -7703,6 +7549,208 @@ class TypeAssetCatalogue(IdentifiedObject):
     
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
+class AgentRoleQualification(Identity):
+    '''
+    A qualification required for an agent to play an agent role. For example,
+    certain skills are required and must be certified in order for a person
+    (typically a member of a crew) to be qualified to perform a task.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Common'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@stereotype(CIMStereotype.GridAPPSD)
+@stereotype(CIMStereotype.MCT)
+@dataclass(repr=False, eq=False)
+class CableArmorInfo(Identity):
+    '''
+    '''
+
+    diameterOverArmor: Optional[ Length ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
+    layLength: Optional[ Length ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
+    strandRadius: Optional[ Length ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
+    tapeLap: Optional[ PerCent ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
+    tapeThickness: Optional[ Length ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
+    TapeWidth: Optional[ Length ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
+    Thickness: Optional[ Length ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://gridappsd.org/CIM/extension#'
+    @property
+    def __package__(self):
+        return 'AssetInfoEXT'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.GridAPPSD)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class CapacitorBankPhaseInfo(Identity):
+    '''
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://gridappsd.org/CIM/extension#'
+    @property
+    def __package__(self):
+        return 'AssetInfoEXT'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class ComModuleInfo(Identity):
+    '''
+    Communication module asset informtion
+    '''
+
+    direction: Optional[ ComDirectionKind ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['enumeration', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Communication direction.
+    '''
+    
+    technology: Optional[ ComTechnologyKind ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['enumeration', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Communication technology.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'AssetInfo'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
 class InverterCapabilities(Identity):
     '''
     Based on IEEE 1547-2018 Table 28:
@@ -8145,6 +8193,44 @@ class MeterInfo(Identity):
     @property
     def __package__(self):
         return 'AssetInfo'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.ShadowExtension)
+@dataclass(repr=False, eq=False)
+class PowerSystemResource(Identity):
+    '''
+    A power system resource (PSR) can be an item of equipment such as a switch,
+    an equipment container containing many individual items of equipment such
+    as a substation, or an organisational entity such as sub-control area.
+    Power system resources can have measurements associated.
+    '''
+
+    AssetDatasheet: Optional[AssetInfo] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['ShadowExtension'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'AssetInfo.PowerSystemResources',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Datasheet information for this power system resource.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'CoreEXT'
     @property
     def __minOccurs__(self):
         return '0'

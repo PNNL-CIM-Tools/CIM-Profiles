@@ -62,7 +62,7 @@ from pathlib import Path
 
 from pint.errors import DimensionalityError
 
-from cimprofiles import PROFILE_PACKAGES, profile_module
+from cimprofiles import profile_module, profile_name
 from cimprofiles.identity import Identity
 from cimprofiles.jsonld.qudt import QUDT_UNIT_NAMESPACE, qudt_name
 from cimprofiles.merge import merge_namespaces
@@ -296,11 +296,7 @@ def build_vocabulary(profile, convention: dict, vocabulary_iri: str, title: str)
 def part_profile(module: str) -> str:
     """The profile name of a merged release part: 'cimprofiles.cim18.cim18v17.connectivity_unbalanced.
     connectivity_unbalanced' -> 'cim18v17.connectivity_unbalanced'."""
-    package = module.rpartition('.')[0]
-    for name, profile_package in PROFILE_PACKAGES.items():
-        if package.startswith(profile_package + '.'):
-            return name + package.removeprefix(profile_package)
-    raise ValueError(f'{module} is not in a known profile package')
+    return profile_name(module.rpartition('.')[0])
 
 
 def expand_parts(specs: list[dict], releases: list[dict]) -> list[dict]:

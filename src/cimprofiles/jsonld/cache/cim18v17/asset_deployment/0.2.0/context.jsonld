@@ -98,9 +98,6 @@
     "cim:BreakerAssetDeployment.breakerApplication": {
       "@type": "@id"
     },
-    "cim:PowerSystemResource.AssetDatasheet": {
-      "@type": "@id"
-    },
     "gad:PowerTransformerAssetDeployment.TransformerBankAssembly": {
       "@type": "@id"
     },

@@ -41,3 +41,15 @@ def profile_module(name: str) -> str:
         raise ValueError(f'Unknown CIM profile {name!r}; known profiles: '
                          f'{", ".join(PROFILE_PACKAGES)}')
     return PROFILE_PACKAGES[short_name] + dot + sub_profile
+
+
+def profile_name(package: str) -> str:
+    """
+    The short name of a profile package or of a part package inside one, the inverse of
+    profile_module: 'cimprofiles.cim17.cimhub_2023' -> 'cimhub_2023',
+    'cimprofiles.cim18.cim18v17.connectivity_unbalanced' -> 'cim18v17.connectivity_unbalanced'.
+    """
+    for short_name, profile_package in PROFILE_PACKAGES.items():
+        if package == profile_package or package.startswith(profile_package + '.'):
+            return short_name + package.removeprefix(profile_package)
+    raise KeyError(f'{package!r} is not in a known profile package')

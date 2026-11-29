@@ -641,6 +641,9 @@
     "cim:PipeBusbarInfo.pipeType": {
       "@type": "@id"
     },
+    "cim:PowerSystemResource.AssetDatasheet": {
+      "@type": "@id"
+    },
     "cim:ProcedureDataSet.Asset": {
       "@type": "@id"
     },

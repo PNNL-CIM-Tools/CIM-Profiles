@@ -3,6 +3,7 @@ import logging
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Optional
+from uuid import UUID
 from cimprofiles.identity import Identity, stereotype
 from cimprofiles.units import CIMUnit, UnitSymbol, UnitMultiplier
 _log = logging.getLogger(__name__)
@@ -26,250 +27,25 @@ BASE_URI = 'http://www.gridappsd.org/vfm#'
 ONTOLOGY_URI = 'http://cim.ucaiug.io/cim101/draft#'
 NAMESPACES = {'cim': 'http://cim.ucaiug.io/cim101/draft#'}
 
-@stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class CurrentDroopOverride(Identity):
+class Identity(Identity):
     '''
-    Current droop override uses the following logic:
-    - When the current exceeds a threshold the device executes the following
-    transitions: 1) When injecting an inductive voltage or in monitoring mode
-    the device tends to inject a voltage proportional to the difference between
-    the line current and the aforementioned threshold. 2) When injecting a
-    capacitive voltage the device transitions to monitoring mode.
-    - If the aforementioned proportional voltage is lower than the initial
-    one, the voltage injection remains unchanged.
-    Current droop override is not applied when the device operates in currentDroop
-    mode.
+    This is a root class to provide common identification for all classes.
     '''
 
-    mRID: Optional[str] = field(
+    identifier: Optional[UUID] = field(
         default=None,
         metadata={
         'type': 'Attribute',
         'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Master resource identifier issued by a model authority. The mRID is
-    unique within an exchange context. Global uniqueness is easily achieved
-    by using a UUID, as specified in RFC 4122, for the mRID. The use of
-    UUID is strongly recommended.
-    For CIMXML data files in RDF syntax conforming to IEC 61970-552, the
-    mRID is mapped to rdf:ID or rdf:about attributes that identify CIM
-    object elements.
-    '''
-    
-    droopCapacitive: Optional[float] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Droop in capacitive region. The unit is V/A.
-    '''
-    
-    droopInductive: Optional[float] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Droop in inductive region. The unit is V/A.
-    '''
-    
-    enabled: Optional[bool] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    True, if the current droop override is enabled (active). Otherwise
-    false.
-    '''
-    
-    offsetCapacitiveI: Optional[ CurrentFlow ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Offset in capacitive region.
-    '''
-    
-    offsetInductiveI: Optional[ CurrentFlow ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Offset in capacitive region.
-    '''
-    
-    targetValueCapacitiveI: Optional[ CurrentFlow ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Setpoint when control is active in capacitive region.
-    '''
-    
-    targetValueInductiveI: Optional[ CurrentFlow ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Setpoint when control is active in inductive region.
-    '''
-    
-    SSSCController: Optional[SSSCController] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
         'minOccurs': '1',
         'maxOccurs': '1',
-        'inverse': 'SSSCController.CurrentDroopOverride',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
         'serialize': True,
         })
     '''
-    The SSSC controller to which this CurrentDroopOverride applies to.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'FACTS'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class CurveData(Identity):
-    '''
-    Multi-purpose data points for defining a curve. The use of this generic
-    class is discouraged if a more specific class can be used to specify the
-    X and Y axis values along with their specific data types.
-    '''
-
-    xvalue: Optional[float] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The data value of the X-axis variable, depending on the X-axis units.
-    '''
-    
-    y1value: Optional[float] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The data value of the first Y-axis variable, depending on the Y-axis
-    units.
-    '''
-    
-    y2value: Optional[float] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The data value of the second Y-axis variable (if present), depending
-    on the Y-axis units.
-    '''
-    
-    y3value: Optional[float] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The data value of the third Y-axis variable (if present), depending
-    on the Y-axis units.
-    '''
-    
-    Curve: Optional[Curve] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['OfAggregate'],
-        'minOccurs': '1',
-        'maxOccurs': '1',
-        'inverse': 'Curve.CurveDatas',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The curve of this curve data point.
+    A universally unique object identifier. Used to uniquely identify persistent
+    objects between CIM messages.
     '''
     
     @property
@@ -1598,6 +1374,265 @@ class VoltageInjectionControlFunction(IdentifiedObject):
     @property
     def __package__(self):
         return 'FACTS'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class CurrentDroopOverride(Identity):
+    '''
+    Current droop override uses the following logic:
+    - When the current exceeds a threshold the device executes the following
+    transitions: 1) When injecting an inductive voltage or in monitoring mode
+    the device tends to inject a voltage proportional to the difference between
+    the line current and the aforementioned threshold. 2) When injecting a
+    capacitive voltage the device transitions to monitoring mode.
+    - If the aforementioned proportional voltage is lower than the initial
+    one, the voltage injection remains unchanged.
+    Current droop override is not applied when the device operates in currentDroop
+    mode.
+    '''
+
+    mRID: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Master resource identifier issued by a model authority. The mRID is
+    unique within an exchange context. Global uniqueness is easily achieved
+    by using a UUID, as specified in RFC 4122, for the mRID. The use of
+    UUID is strongly recommended.
+    For CIMXML data files in RDF syntax conforming to IEC 61970-552, the
+    mRID is mapped to rdf:ID or rdf:about attributes that identify CIM
+    object elements.
+    '''
+    
+    droopCapacitive: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Droop in capacitive region. The unit is V/A.
+    '''
+    
+    droopInductive: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Droop in inductive region. The unit is V/A.
+    '''
+    
+    enabled: Optional[bool] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    True, if the current droop override is enabled (active). Otherwise
+    false.
+    '''
+    
+    offsetCapacitiveI: Optional[ CurrentFlow ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Offset in capacitive region.
+    '''
+    
+    offsetInductiveI: Optional[ CurrentFlow ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Offset in capacitive region.
+    '''
+    
+    targetValueCapacitiveI: Optional[ CurrentFlow ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Setpoint when control is active in capacitive region.
+    '''
+    
+    targetValueInductiveI: Optional[ CurrentFlow ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Setpoint when control is active in inductive region.
+    '''
+    
+    SSSCController: Optional[SSSCController] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'SSSCController.CurrentDroopOverride',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The SSSC controller to which this CurrentDroopOverride applies to.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'FACTS'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class CurveData(Identity):
+    '''
+    Multi-purpose data points for defining a curve. The use of this generic
+    class is discouraged if a more specific class can be used to specify the
+    X and Y axis values along with their specific data types.
+    '''
+
+    xvalue: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The data value of the X-axis variable, depending on the X-axis units.
+    '''
+    
+    y1value: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The data value of the first Y-axis variable, depending on the Y-axis
+    units.
+    '''
+    
+    y2value: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The data value of the second Y-axis variable (if present), depending
+    on the Y-axis units.
+    '''
+    
+    y3value: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The data value of the third Y-axis variable (if present), depending
+    on the Y-axis units.
+    '''
+    
+    Curve: Optional[Curve] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['OfAggregate'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'Curve.CurveDatas',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The curve of this curve data point.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Core'
     @property
     def __minOccurs__(self):
         return '0'

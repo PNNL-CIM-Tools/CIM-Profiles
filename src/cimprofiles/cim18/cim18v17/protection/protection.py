@@ -3,6 +3,7 @@ import logging
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Optional
+from uuid import UUID
 from cimprofiles.identity import Identity, stereotype
 from cimprofiles.units import CIMUnit, UnitSymbol, UnitMultiplier
 _log = logging.getLogger(__name__)
@@ -27,42 +28,25 @@ BASE_URI = 'http://www.gridappsd.org/vfm#'
 ONTOLOGY_URI = 'http://cim.ucaiug.io/cim101/draft#'
 NAMESPACES = {'cim': 'http://cim.ucaiug.io/cim101/draft#'}
 
-@stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class AutomationBlockGroup(Identity):
+class Identity(Identity):
     '''
-    Grouping of function block that are operated with the same priority as
-    settings.
+    This is a root class to provide common identification for all classes.
     '''
 
-    priority: Optional[int] = field(
+    identifier: Optional[UUID] = field(
         default=None,
         metadata={
         'type': 'Attribute',
         'stereotypes': ['Attribute'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
         'serialize': True,
         })
     '''
-    Value 0 means ignore priority. 1 means the highest priority, 2 is the
-    second highest priority.
-    '''
-    
-    AutomationFunction: Optional[AutomationFunction] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['OfAggregate'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'AutomationFunction.AutomationBlockGroup',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Automation function which has automation block group.
+    A universally unique object identifier. Used to uniquely identify persistent
+    objects between CIM messages.
     '''
     
     @property
@@ -70,117 +54,7 @@ class AutomationBlockGroup(Identity):
         return 'http://cim.ucaiug.io/cim101/draft#'
     @property
     def __package__(self):
-        return 'Protection'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class FunctionFunctionLink(Identity):
-    '''
-    Class to represent links between the inputs and outputs of generic FunctionBlock
-    instances as defined in their associated FunctionBlockType instances. The
-    destinationParameterName and sourceParameterName attributes must be dfined
-    in the instances of the FunctionTypeInput and FunctionTypesOutput classes
-    that are associated to the FunctionBlockType.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return '62361Draft'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class FunctionLogicDescription(Identity):
-    '''
-    Class providing a logic description for a FunctionBlockType instance.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return '62361Draft'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class FunctionTypeInput(Identity):
-    '''
-    Class to define the inputs to a FunctionBlockType instance. Its parameterType
-    and initialValue attributes are defined as strings but must be consistent
-    with the programLanguage attribute of the FunctionLogicDescription class
-    instance associated to the FunctionBlockType.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return '62361Draft'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class FunctionTypeOutput(Identity):
-    '''
-    Class to define the outputs from a FunctionBlockType instance. Its parameterType
-    attribute is defined as a string but must be consistent with the programLanguage
-    attribute of the FunctionLogicDescription class instance associated to
-    the FunctionBlockType.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return '62361Draft'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class FuseInfo(Identity):
-    '''
-    Fuse datasheet information.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Protection'
+        return 'Core'
     @property
     def __minOccurs__(self):
         return '0'
@@ -1891,6 +1765,167 @@ class UpDownCounter(IdentifiedObject):
     @property
     def __package__(self):
         return '62361Draft'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class AutomationBlockGroup(Identity):
+    '''
+    Grouping of function block that are operated with the same priority as
+    settings.
+    '''
+
+    priority: Optional[int] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Value 0 means ignore priority. 1 means the highest priority, 2 is the
+    second highest priority.
+    '''
+    
+    AutomationFunction: Optional[AutomationFunction] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['OfAggregate'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'AutomationFunction.AutomationBlockGroup',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Automation function which has automation block group.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Protection'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class FunctionFunctionLink(Identity):
+    '''
+    Class to represent links between the inputs and outputs of generic FunctionBlock
+    instances as defined in their associated FunctionBlockType instances. The
+    destinationParameterName and sourceParameterName attributes must be dfined
+    in the instances of the FunctionTypeInput and FunctionTypesOutput classes
+    that are associated to the FunctionBlockType.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return '62361Draft'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class FunctionLogicDescription(Identity):
+    '''
+    Class providing a logic description for a FunctionBlockType instance.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return '62361Draft'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class FunctionTypeInput(Identity):
+    '''
+    Class to define the inputs to a FunctionBlockType instance. Its parameterType
+    and initialValue attributes are defined as strings but must be consistent
+    with the programLanguage attribute of the FunctionLogicDescription class
+    instance associated to the FunctionBlockType.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return '62361Draft'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class FunctionTypeOutput(Identity):
+    '''
+    Class to define the outputs from a FunctionBlockType instance. Its parameterType
+    attribute is defined as a string but must be consistent with the programLanguage
+    attribute of the FunctionLogicDescription class instance associated to
+    the FunctionBlockType.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return '62361Draft'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class FuseInfo(Identity):
+    '''
+    Fuse datasheet information.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Protection'
     @property
     def __minOccurs__(self):
         return '0'

@@ -27,93 +27,10 @@
     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
   xml:base="http://www.gridappsd.org/vfm" > 
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fea">
-    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.SQL"/>
-    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7feb"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7feb">
-    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.R"/>
-    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fec"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fec">
-    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Rust"/>
-    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fed"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fed">
-    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Delphi"/>
-    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fee"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fee">
-    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.JavaScript"/>
-    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fef"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fef">
-    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Matlab"/>
-    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff0"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff0">
-    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Pascal"/>
-    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff1"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff1">
-    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Java"/>
-    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff2"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff2">
-    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Perl"/>
-    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff3"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff3">
-    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Lua"/>
-    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff4"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff4">
-    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.PLCopen"/>
-    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff5"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff5">
-    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.PHP"/>
-    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff6"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff6">
-    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.StructuredText"/>
-    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff7"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff7">
-    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Julia"/>
-    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff8"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff8">
-    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.C"/>
-    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff9"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff9">
-    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Fortran"/>
-    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ffa"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ffa">
-    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Python"/>
-    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ffb"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ffb">
-    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Swift"/>
-    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ffc"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ffc">
-    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.VBA"/>
-    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ffd"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ffd">
-    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.other"/>
-    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ffe"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ffe">
-    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Go"/>
-    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fff"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fff">
-    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Modelica"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f33">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</owl:minCardinality>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Identity.identifier"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X33Xc9da1d0Xa3X1a1694502a0Xa3X-71b3">
     <rdf:first rdf:resource="#FuseCharacteristicCurve"/>
@@ -564,6 +481,105 @@
     <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProtectionOperationCharacteristicKind.ieeeModerateInverse"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fea">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.SQL"/>
+    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7feb"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7feb">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.R"/>
+    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fec"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fec">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Rust"/>
+    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fed"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fed">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Delphi"/>
+    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fee"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fee">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.JavaScript"/>
+    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fef"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fef">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Matlab"/>
+    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff0"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff0">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Pascal"/>
+    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff1">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Java"/>
+    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff2">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Perl"/>
+    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff3"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff3">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Lua"/>
+    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff4"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff4">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.PLCopen"/>
+    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff5"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff5">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.PHP"/>
+    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff6"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff6">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.StructuredText"/>
+    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff7"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff7">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Julia"/>
+    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff8"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff8">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.C"/>
+    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff9"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ff9">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Fortran"/>
+    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ffa"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ffa">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Python"/>
+    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ffb"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ffb">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Swift"/>
+    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ffc"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ffc">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.VBA"/>
+    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ffd"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ffd">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.other"/>
+    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ffe"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7ffe">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Go"/>
+    <rdf:rest rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fff"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2X751f39acXa3X1a1b8f8a36cXa3X-7fff">
+    <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#ProgrammingLanguageKind.Modelica"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f34">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f35"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#Identity.identifier"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f35">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <rdfs:label>identifier</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://cim.ucaiug.io/cim101/draft#UUID"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://cim.ucaiug.io/cim101/draft#DirectionKind.forward">
     <rdfs:label>forward</rdfs:label>
   </rdf:Description>
@@ -784,6 +800,9 @@
     <rdf:type rdf:resource="http://langdale.com.au/2005/Message#Flag"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://langdale.com.au/2007/Buildlet#cimantic-graphs.py">
+    <rdf:type rdf:resource="http://langdale.com.au/2005/Message#Flag"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://langdale.com.au/2007/Buildlet#context.jsonld">
     <rdf:type rdf:resource="http://langdale.com.au/2005/Message#Flag"/>
   </rdf:Description>
   <rdf:Description rdf:about="">
@@ -1023,6 +1042,13 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>IdentifiedObject</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#IdentifiedObject"/>
+    <rdfs:subClassOf rdf:resource="#Identity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#Identity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f33"/>
+    <rdfs:subClassOf rdf:nodeID="Xd2Xe6750acXa3X1a2252cc93aXa3X-7f34"/>
+    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#Identity"/>
   </rdf:Description>
   <rdf:Description rdf:about="#ImpedanceLocusTypeFunctionBlock">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#concrete"/>
@@ -1401,8 +1427,5 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://www.w3.org/2002/07/owl#Thing">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://langdale.com.au/2007/Buildlet#context.jsonld">
-    <rdf:type rdf:resource="http://langdale.com.au/2005/Message#Flag"/>
   </rdf:Description>
 </rdf:RDF>

@@ -2435,16 +2435,6 @@
       "qudt:hasQuantityKind": "cim:Voltage"
     },
     {
-      "@id": "cim:VoltageLevel.highVoltageLimit",
-      "qudt:hasUnit": "unit:KiloV",
-      "qudt:hasQuantityKind": "cim:Voltage"
-    },
-    {
-      "@id": "cim:VoltageLevel.lowVoltageLimit",
-      "qudt:hasUnit": "unit:KiloV",
-      "qudt:hasQuantityKind": "cim:Voltage"
-    },
-    {
       "@id": "cim:VoltageLimit.normalValue",
       "qudt:hasUnit": "unit:KiloV",
       "qudt:hasQuantityKind": "cim:Voltage"

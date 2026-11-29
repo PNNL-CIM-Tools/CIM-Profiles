@@ -3,6 +3,7 @@ import logging
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Optional
+from uuid import UUID
 from cimprofiles.identity import Identity, stereotype
 from cimprofiles.units import CIMUnit, UnitSymbol, UnitMultiplier
 _log = logging.getLogger(__name__)
@@ -28,60 +29,25 @@ BASE_URI = 'http://www.gridappsd.org/vfm#'
 ONTOLOGY_URI = 'http://cim.ucaiug.io/cim101/draft#'
 NAMESPACES = {'cim': 'http://cim.ucaiug.io/cim101/draft#'}
 
-@stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class AreaConfiguration(Identity):
+class Identity(Identity):
     '''
-    Configuration by which switch open/close positions group quasi-static connected
-    areas into topological area(s).
+    This is a root class to provide common identification for all classes.
     '''
 
-    priority: Optional[int] = field(
+    identifier: Optional[UUID] = field(
         default=None,
         metadata={
         'type': 'Attribute',
         'stereotypes': ['Attribute'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
         'serialize': True,
         })
     '''
-    Indexing of a given switching configuration. A priority of 1 means
-    the configuration indicates all switches are in their normal-open /
-    normal-closed configuration.
-    '''
-    
-    ConnectedArea: list[ConnectedArea] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'ConnectedArea.AreaConfiguration',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': False,
-        })
-    '''
-    Set of persistent connectivity-based areas grouped into larger topological
-    area based on current switching configuration.
-    '''
-    
-    TopologicalArea: list[TopologicalArea] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'TopologicalArea.AreaConfiguration',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': False,
-        })
-    '''
-    Larger topological area(s) containing given connected areas for the
-    current area configuration
+    A universally unique object identifier. Used to uniquely identify persistent
+    objects between CIM messages.
     '''
     
     @property
@@ -89,7 +55,7 @@ class AreaConfiguration(Identity):
         return 'http://cim.ucaiug.io/cim101/draft#'
     @property
     def __package__(self):
-        return 'TopologyEXT'
+        return 'Core'
     @property
     def __minOccurs__(self):
         return '0'
@@ -879,6 +845,75 @@ class TopologicalNode(IdentifiedObject):
         })
     '''
     A topological node belongs to a topological island.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'TopologyEXT'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class AreaConfiguration(Identity):
+    '''
+    Configuration by which switch open/close positions group quasi-static connected
+    areas into topological area(s).
+    '''
+
+    priority: Optional[int] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Indexing of a given switching configuration. A priority of 1 means
+    the configuration indicates all switches are in their normal-open /
+    normal-closed configuration.
+    '''
+    
+    ConnectedArea: list[ConnectedArea] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'ConnectedArea.AreaConfiguration',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    Set of persistent connectivity-based areas grouped into larger topological
+    area based on current switching configuration.
+    '''
+    
+    TopologicalArea: list[TopologicalArea] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'TopologicalArea.AreaConfiguration',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    Larger topological area(s) containing given connected areas for the
+    current area configuration
     '''
     
     @property

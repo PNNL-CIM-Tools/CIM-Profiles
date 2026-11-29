@@ -83,8 +83,10 @@ def test_vocabulary_round_trips_through_the_reader():
 def test_profile_lookup_by_package_name(monkeypatch):
     monkeypatch.setitem(PROFILE_PACKAGES, 'test_a', 'fixture_profiles.cim17.test_a')
     published = {'context': 'https://example.org/test_a/context.jsonld'}
-    monkeypatch.setattr(documents, '_profiles_manifest', lambda: {'test_a': published})
+    part = {'context': 'https://example.org/test_a/part/context.jsonld'}
+    monkeypatch.setattr(documents, '_profiles_manifest', lambda: {'test_a': published, 'test_a.part': part})
     assert profile_jsonld('fixture_profiles.cim17.test_a') == profile_jsonld('test_a') == published
+    assert profile_jsonld('fixture_profiles.cim17.test_a.part') == profile_jsonld('test_a.part') == part
     with pytest.raises(KeyError, match='test_z'):
         profile_jsonld('test_z')
 
@@ -141,7 +143,7 @@ def test_header_vocabulary_properties_are_terms_by_bare_name(monkeypatch):
 def test_part_profile_names(monkeypatch):
     monkeypatch.setitem(PROFILE_PACKAGES, 'release', 'example.release')
     assert part_profile('example.release.part_a.part_a') == 'release.part_a'
-    with pytest.raises(ValueError, match='not in a known profile package'):
+    with pytest.raises(KeyError, match='not in a known profile package'):
         part_profile('elsewhere.part.part')
 
 

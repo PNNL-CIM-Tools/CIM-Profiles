@@ -78,6 +78,162 @@
     },
     "cim:CathodicSystem.OverheadStructure": {
       "@type": "@id"
+    },
+    "cim:CathodicSystem.numberOfAnodes": {
+      "@type": "xsd:integer"
+    },
+    "cim:DuctBank.circuitCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:Guy.OverheadStructure": {
+      "@type": "@id"
+    },
+    "cim:Guy.angle": {
+      "@type": "xsd:float"
+    },
+    "cim:Guy.attachmentHeight": {
+      "@type": "xsd:float"
+    },
+    "cim:Guy.strandCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:Guy.tension": {
+      "@type": "xsd:float"
+    },
+    "cim:Insulator.OverheadStructure": {
+      "@type": "@id"
+    },
+    "cim:Insulator.numberOfBells": {
+      "@type": "xsd:integer"
+    },
+    "cim:InterrupterUnit.OperatingMechanism": {
+      "@type": "@id"
+    },
+    "cim:Joint.configurationKind": {
+      "@type": "@id"
+    },
+    "cim:Joint.fillKind": {
+      "@type": "@id"
+    },
+    "cim:LineAssetContainer.circuitCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:MarineStructure.hasTemperatureMeasurement": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Ownership.share": {
+      "@type": "xsd:float"
+    },
+    "cim:Pole.baseKind": {
+      "@type": "@id"
+    },
+    "cim:Pole.breastBlock": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Pole.diameter": {
+      "@type": "xsd:float"
+    },
+    "cim:Pole.length": {
+      "@type": "xsd:float"
+    },
+    "cim:Pole.preservativeKind": {
+      "@type": "@id"
+    },
+    "cim:Pole.treatedDateTime": {
+      "@type": "xsd:dateTime"
+    },
+    "cim:Pole.treatmentKind": {
+      "@type": "@id"
+    },
+    "cim:Seal.AssetContainer": {
+      "@type": "@id"
+    },
+    "cim:Seal.appliedDateTime": {
+      "@type": "xsd:dateTime"
+    },
+    "cim:Seal.condition": {
+      "@type": "@id"
+    },
+    "cim:Seal.kind": {
+      "@type": "@id"
+    },
+    "cim:Span.FromStructure": {
+      "@type": "@id"
+    },
+    "cim:Span.LineAssetContainer": {
+      "@type": "@id"
+    },
+    "cim:Span.ToStructure": {
+      "@type": "@id"
+    },
+    "cim:Span.circuitCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:Span.length": {
+      "@type": "xsd:float"
+    },
+    "cim:Span.markerBallCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:Span.phaseWireCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:Span.requiredClearance": {
+      "@type": "xsd:float"
+    },
+    "cim:Span.shieldWireCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:Specimen.ambientTemperatureAtSampling": {
+      "@type": "xsd:float"
+    },
+    "cim:Specimen.humidityAtSampling": {
+      "@type": "xsd:float"
+    },
+    "cim:Specimen.specimenSampleDateTime": {
+      "@type": "xsd:dateTime"
+    },
+    "cim:Specimen.specimenToLabDateTime": {
+      "@type": "xsd:dateTime"
+    },
+    "cim:StatCom.maxNegativePower": {
+      "@type": "xsd:float"
+    },
+    "cim:StatCom.maxPositivePower": {
+      "@type": "xsd:float"
+    },
+    "cim:StatCom.p": {
+      "@type": "xsd:float"
+    },
+    "cim:Streetlight.Pole": {
+      "@type": "@id"
+    },
+    "cim:Streetlight.armLength": {
+      "@type": "xsd:float"
+    },
+    "cim:Streetlight.lampKind": {
+      "@type": "@id"
+    },
+    "cim:Streetlight.lightRating": {
+      "@type": "xsd:float"
+    },
+    "cim:Structure.fumigantAppliedDate": {
+      "@type": "xsd:date"
+    },
+    "cim:Structure.height": {
+      "@type": "xsd:float"
+    },
+    "cim:Structure.materialKind": {
+      "@type": "@id"
+    },
+    "cim:Structure.ratedVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:Structure.removeWeed": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Structure.weedRemovedDate": {
+      "@type": "xsd:date"
     }
   },
   "@id": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/asset/0.2.0/context.jsonld",
