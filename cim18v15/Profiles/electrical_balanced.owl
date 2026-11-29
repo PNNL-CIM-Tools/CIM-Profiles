@@ -44,6 +44,7 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7e49">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>asynchronousMachineType</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#AsynchronousMachineKind"/>
@@ -1256,6 +1257,8 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7f39">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>chargingModeType</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#ChargingModeKind"/>
@@ -1531,6 +1534,8 @@
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7f6d">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#enumeration"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>earthModelType</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#EarthModelKind"/>
@@ -2002,6 +2007,7 @@
     <owl:onProperty rdf:resource="http://gridappsd.org/CIM/extension#PerLengthImpedance.WireConfiguration"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7fc8">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#gridappsd"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>WireConfiguration</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://gridappsd.org/CIM/extension#WireConfiguration"/>
@@ -2475,6 +2481,12 @@
   <rdf:Description rdf:about="#CurrentFlow">
     <rdfs:label>CurrentFlow</rdfs:label>
   </rdf:Description>
+  <rdf:Description rdf:about="#DisconnectingCircuitBreaker">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#concrete"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#DisconnectingCircuitBreaker"/>
+    <rdfs:subClassOf rdf:resource="#Breaker"/>
+  </rdf:Description>
   <rdf:Description rdf:about="#Disconnector">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>Disconnector</rdfs:label>
@@ -2658,6 +2670,19 @@
     <rdfs:subClassOf rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7f90"/>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#GeneratingUnit"/>
     <rdfs:subClassOf rdf:resource="#Equipment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#Ground">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#concrete"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#Ground"/>
+    <rdfs:subClassOf rdf:resource="#ConductingEquipment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#GroundDisconnector">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#concrete"/>
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#deprecated"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#GroundDisconnector"/>
+    <rdfs:subClassOf rdf:resource="#Switch"/>
   </rdf:Description>
   <rdf:Description rdf:about="#HookstickSwitch">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#concrete"/>
