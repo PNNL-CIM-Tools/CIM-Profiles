@@ -23,6 +23,7 @@ class CIMStereotype(Enum):
     OfAggregate = "OfAggregate"
     Primitive = "Primitive"
     ShadowExtension = "ShadowExtension"
+    deprecated = "deprecated"
     enumeration = "enumeration"
     gmdm = "gmdm"
     new = "new"
@@ -149,7 +150,7 @@ class EarthResistivity(IdentifiedObject):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['enumeration', 'GridAPPSD', 'Attribute'],
+        'stereotypes': ['GridAPPSD', 'enumeration', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://gridappsd.org/CIM/extension#',
@@ -1731,7 +1732,7 @@ class EVSE(PowerElectronicsConnection):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['enumeration', 'GridAPPSD', 'Attribute'],
+        'stereotypes': ['GridAPPSD', 'enumeration', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://gridappsd.org/CIM/extension#',
@@ -2561,6 +2562,27 @@ class EquivalentShunt(EquivalentEquipment):
     def __maxOccurs__(self):
         return 'unbounded'
     
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class Ground(ConductingEquipment):
+    '''
+    A point where the system is grounded used for connecting conducting equipment
+    to ground. The power system model can have any number of grounds.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Wires'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
 @stereotype(CIMStereotype.ShadowExtension)
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
@@ -2923,6 +2945,28 @@ class Fuse(Switch):
     def __maxOccurs__(self):
         return 'unbounded'
     
+@stereotype(CIMStereotype.deprecated)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class GroundDisconnector(Switch):
+    '''
+    A manually operated or motor operated mechanical switching device used
+    for isolating a circuit or equipment from ground.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Wires'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
 @stereotype(CIMStereotype.GB)
 @dataclass(repr=False, eq=False)
 class ProtectedSwitch(Switch):
@@ -2999,6 +3043,27 @@ class Breaker(ProtectedSwitch):
     The transition time from open to close.
     '''
     
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Wires'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class DisconnectingCircuitBreaker(Breaker):
+    '''
+    A circuit breaking device including disconnecting function, eliminating
+    the need for separate disconnectors.
+    '''
+
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'

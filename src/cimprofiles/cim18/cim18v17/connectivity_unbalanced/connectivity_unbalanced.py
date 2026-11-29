@@ -22,6 +22,7 @@ class CIMStereotype(Enum):
     OfAggregate = "OfAggregate"
     Primitive = "Primitive"
     ShadowExtension = "ShadowExtension"
+    deprecated = "deprecated"
     enumeration = "enumeration"
     gmdm = "gmdm"
     new = "new"
@@ -3139,6 +3140,28 @@ class Fuse(Switch):
     An overcurrent protective device with a circuit opening fusible part that
     is heated and severed by the passage of overcurrent through it. A fuse
     is considered a switching device because it breaks current.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Wires'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.deprecated)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class GroundDisconnector(Switch):
+    '''
+    A manually operated or motor operated mechanical switching device used
+    for isolating a circuit or equipment from ground.
     '''
 
     @property
