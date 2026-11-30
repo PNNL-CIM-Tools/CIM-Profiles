@@ -5072,9 +5072,140 @@ class NonlinearShuntCompensatorPoint(Identity):
     def __maxOccurs__(self):
         return 'unbounded'
     
+@dataclass(repr=False, eq=False)
+class TapChangerTablePoint(Identity):
+    '''
+    Describes each tap step in the tabular curve. Note that the upper boundary
+    is not constrained to 100 percent.
+    '''
+
+    ratio: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The voltage at the tap step divided by rated voltage of the transformer
+    end having the tap changer. Hence this is a value close to one.
+    For example, if the ratio at step 1 is 1.01, and the rated voltage
+    of the transformer end is 110kV, then the voltage obtained by setting
+    the tap changer to step 1 to is 111.1kV.
+    '''
+    
+    step: Optional[int] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The tap step.
+    '''
+    
+    b: Optional[ PerCent ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The magnetizing branch susceptance deviation as a percentage of nominal
+    value. The actual susceptance is calculated as follows:
+    calculated magnetizing susceptance = b(nominal) * (1 + b(from this
+    class)/100). The b(nominal) is defined as the static magnetizing susceptance
+    on the associated power transformer end or ends. This model assumes
+    the star impedance (pi model) form.
+    '''
+    
+    g: Optional[ PerCent ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The magnetizing branch conductance deviation as a percentage of nominal
+    value. The actual conductance is calculated as follows:
+    calculated magnetizing conductance = g(nominal) * (1 + g(from this
+    class)/100). The g(nominal) is defined as the static magnetizing conductance
+    on the associated power transformer end or ends. This model assumes
+    the star impedance (pi model) form. Note that the upper boundary is
+    not constrained to 100 percent.
+    '''
+    
+    r: Optional[ PerCent ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The resistance deviation as a percentage of nominal value. The actual
+    reactance is calculated as follows:
+    calculated resistance = r(nominal) * (1 + r(from this class)/100).
+    The r(nominal) is defined as the static resistance on the associated
+    power transformer end or ends. This model assumes the star impedance
+    (pi model) form. Note that the upper boundary is not constrained to
+    100 percent.
+    '''
+    
+    x: Optional[ PerCent ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The series reactance deviation as a percentage of nominal value. The
+    actual reactance is calculated as follows:
+    calculated reactance = x(nominal) * (1 + x(from this class)/100). The
+    x(nominal) is defined as the static series reactance on the associated
+    power transformer end or ends. This model assumes the star impedance
+    (pi model) form. Note that the upper boundary is not constrained to
+    100 percent.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Wires'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class PhaseTapChangerTablePoint(Identity):
+class PhaseTapChangerTablePoint(TapChangerTablePoint):
     '''
     Describes each tap step in the phase tap changer tabular curve.
     '''
