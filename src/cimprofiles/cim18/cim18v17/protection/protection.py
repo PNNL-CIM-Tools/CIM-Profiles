@@ -214,14 +214,47 @@ class ProtectionFunction(AutomationFunction):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class BooleanLogic(IdentifiedObject):
+class Curve(IdentifiedObject):
     '''
-    Specialization of FunctionBlock class intended to define a boolean logic
-    gate. Its inputs should be specified by FunctionFunctionLink instances.
-    If the comparisonValue attribute is defined, operate against the comparisonValue
-    (same number of inputs as outputs).
+    A multi-purpose curve or functional relationship between an independent
+    variable (X-axis) and dependent (Y-axis) variables.
+    '''
+
+    CurveDatas: list[CurveData] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['AggregateOf'],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'CurveData.Curve',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    The point data values that define this curve.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Core'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@dataclass(repr=False, eq=False)
+class TimeCurrentCurve(Curve):
+    '''
+    Specialization of Curve class to restrict the usage to Time in the y-axis
+    and CurrentFlow in the x-axis. Serves as base to many special use-cases,
+    particularly in the protection coordination context.
     '''
 
     @property
@@ -229,7 +262,7 @@ class BooleanLogic(IdentifiedObject):
         return 'http://cim.ucaiug.io/cim101/draft#'
     @property
     def __package__(self):
-        return '62361Draft'
+        return 'Protection'
     @property
     def __minOccurs__(self):
         return '0'
@@ -239,12 +272,9 @@ class BooleanLogic(IdentifiedObject):
     
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class ConstantFunctionBlock(IdentifiedObject):
+class ConductorCharacteristicCurve(TimeCurrentCurve):
     '''
-    Class to define a function block containing a constant value. A FunctionBlockType
-    should be associated along with a FunctionLogicDescription with an specified
-    language attribute. The typeConstant attribute should be aligned with available
-    data types in the chosen programing language.
+    Class to associate damage curves to conductors or to their datasheets.
     '''
 
     @property
@@ -252,7 +282,7 @@ class ConstantFunctionBlock(IdentifiedObject):
         return 'http://cim.ucaiug.io/cim101/draft#'
     @property
     def __package__(self):
-        return '62361Draft'
+        return 'Protection'
     @property
     def __minOccurs__(self):
         return '0'
@@ -262,18 +292,47 @@ class ConstantFunctionBlock(IdentifiedObject):
     
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class DelayTimer(IdentifiedObject):
+class FuseCharacteristicCurve(TimeCurrentCurve):
     '''
-    Class to define a DelayTimer. Behavior matches that of the On Delay Timer
-    and Off Delay Timer standard function blocks from IEC 61131-3.
+    This class represents the characteristic curve of fuse.
     '''
 
+    FuseMinimumMelt: Optional[Fuse] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'Fuse.MiinimumMeltCurve',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    Fuse this curve is associated to.
+    '''
+    
+    FuseTotalClearing: Optional[Fuse] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'Fuse.TotalClearingTimeCurve',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    Fuse this curve is associated to.
+    '''
+    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
     @property
     def __package__(self):
-        return '62361Draft'
+        return 'Protection'
     @property
     def __minOccurs__(self):
         return '0'
@@ -283,10 +342,10 @@ class DelayTimer(IdentifiedObject):
     
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class EdgeDetector(IdentifiedObject):
+class ProtectionOperationCharacteristicCurve(TimeCurrentCurve):
     '''
-    Class to define an Edge detector. Similar to the R_TRIG and F_TRIG standard
-    function blocks from IEC 61131-3.
+    This class expthe base class of characteristic curve of protection relay
+    functions.
     '''
 
     @property
@@ -294,7 +353,28 @@ class EdgeDetector(IdentifiedObject):
         return 'http://cim.ucaiug.io/cim101/draft#'
     @property
     def __package__(self):
-        return '62361Draft'
+        return 'Protection'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class TransformerCharacteristicCurve(TimeCurrentCurve):
+    '''
+    Class to associate damage or inrush curves (or points) to transformers
+    or to their datasheets.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Protection'
     @property
     def __minOccurs__(self):
         return '0'
@@ -645,9 +725,117 @@ class SynchrocheckRelay(ProtectionEquipment):
     def __maxOccurs__(self):
         return 'unbounded'
     
+@dataclass(repr=False, eq=False)
+class FunctionBlock(IdentifiedObject):
+    '''
+    Function block is a function described as a set of elementary blocks. The
+    blocks describe the function between input variables and output variables.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Control'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class FlipFlop(IdentifiedObject):
+class BooleanLogic(FunctionBlock):
+    '''
+    Specialization of FunctionBlock class intended to define a boolean logic
+    gate. Its inputs should be specified by FunctionFunctionLink instances.
+    If the comparisonValue attribute is defined, operate against the comparisonValue
+    (same number of inputs as outputs).
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return '62361Draft'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class ConstantFunctionBlock(FunctionBlock):
+    '''
+    Class to define a function block containing a constant value. A FunctionBlockType
+    should be associated along with a FunctionLogicDescription with an specified
+    language attribute. The typeConstant attribute should be aligned with available
+    data types in the chosen programing language.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return '62361Draft'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class DelayTimer(FunctionBlock):
+    '''
+    Class to define a DelayTimer. Behavior matches that of the On Delay Timer
+    and Off Delay Timer standard function blocks from IEC 61131-3.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return '62361Draft'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class EdgeDetector(FunctionBlock):
+    '''
+    Class to define an Edge detector. Similar to the R_TRIG and F_TRIG standard
+    function blocks from IEC 61131-3.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return '62361Draft'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class FlipFlop(FunctionBlock):
     '''
     Class to define a Flipflop. Behavior matches that of the SR or RS Bistable
     standard function blocks from IEC 61131-3.
@@ -668,28 +856,7 @@ class FlipFlop(IdentifiedObject):
     
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class FunctionBlockType(IdentifiedObject):
-    '''
-    Class used to specify the behavior of one or many instances of the FunctionBlock
-    class.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return '62361Draft'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class LogicalOperation(IdentifiedObject):
+class LogicalOperation(FunctionBlock):
     '''
     Specialization of FunctionBlock class intended to define a logical operation.
     Its inputs should be specified by FunctionFunctionLink instances. If the
@@ -712,7 +879,7 @@ class LogicalOperation(IdentifiedObject):
     
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class NumericOperation(IdentifiedObject):
+class NumericOperation(FunctionBlock):
     '''
     Class to represent a numerical operation.
     '''
@@ -731,86 +898,7 @@ class NumericOperation(IdentifiedObject):
         return 'unbounded'
     
 @dataclass(repr=False, eq=False)
-class ProprietarySettingValue(IdentifiedObject):
-    '''
-    This class is the base class to represet a setting value of various applications.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Protection'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class ProprietaryThresholdvalue(ProprietarySettingValue):
-    '''
-    This class represents a setting value about threshold.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Protection'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class ProprietaryTimerValue(ProprietarySettingValue):
-    '''
-    This class represents a setting value about time.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Protection'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@stereotype(CIMStereotype.avista)
-@dataclass(repr=False, eq=False)
-class ProtectedSwitchSettings(IdentifiedObject):
-    '''
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'AvistaExtensions'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@dataclass(repr=False, eq=False)
-class ProtectionFunctionBlock(IdentifiedObject):
+class ProtectionFunctionBlock(FunctionBlock):
     '''
     Protection function block is a function block that contains an algorithm
     for protecting the equipment.
@@ -1359,7 +1447,7 @@ class TemperatureCalculationTypeFunctionBlock(OverLoadProtectionFunctionBlock):
         return 'unbounded'
     
 @dataclass(repr=False, eq=False)
-class ProtectionRelatedFunctionBlock(IdentifiedObject):
+class ProtectionRelatedFunctionBlock(FunctionBlock):
     '''
     Protection related functions that do not have an operate output but can
     be part of a protection scheme or logic.
@@ -1385,7 +1473,7 @@ class ProtectionRelatedFunctionBlock(IdentifiedObject):
         metadata={
         'type': 'Association',
         'stereotypes': ['OfAggregate'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'ProtectionEquipment.ProtectionRelatedFunctionBlock',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -1502,6 +1590,127 @@ class SynchrocheckFunctionBlock(ProtectionRelatedFunctionBlock):
     
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
+class UpDownCounter(FunctionBlock):
+    '''
+    Class to define a rising or falling edge counter. Similar to the CTU and
+    CTD standard function blocks from IEC 61131-3.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return '62361Draft'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class FunctionBlockType(IdentifiedObject):
+    '''
+    Class used to specify the behavior of one or many instances of the FunctionBlock
+    class.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return '62361Draft'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@dataclass(repr=False, eq=False)
+class ProprietarySettingValue(IdentifiedObject):
+    '''
+    This class is the base class to represet a setting value of various applications.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Protection'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class ProprietaryThresholdvalue(ProprietarySettingValue):
+    '''
+    This class represents a setting value about threshold.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Protection'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class ProprietaryTimerValue(ProprietarySettingValue):
+    '''
+    This class represents a setting value about time.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Protection'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@stereotype(CIMStereotype.avista)
+@dataclass(repr=False, eq=False)
+class ProtectedSwitchSettings(IdentifiedObject):
+    '''
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'AvistaExtensions'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
 class ProtectionSettingsGroup(IdentifiedObject):
     '''
     This class represents a group of standardized setting values which are
@@ -1595,7 +1804,7 @@ class RecloseSequence(IdentifiedObject):
         metadata={
         'type': 'Association',
         'stereotypes': ['OfAggregate'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'ProtectedSwitch.RecloseSequences',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -1611,160 +1820,6 @@ class RecloseSequence(IdentifiedObject):
     @property
     def __package__(self):
         return 'Protection'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@dataclass(repr=False, eq=False)
-class TimeCurrentCurve(IdentifiedObject):
-    '''
-    Specialization of Curve class to restrict the usage to Time in the y-axis
-    and CurrentFlow in the x-axis. Serves as base to many special use-cases,
-    particularly in the protection coordination context.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Protection'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class ConductorCharacteristicCurve(TimeCurrentCurve):
-    '''
-    Class to associate damage curves to conductors or to their datasheets.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Protection'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class FuseCharacteristicCurve(TimeCurrentCurve):
-    '''
-    This class represents the characteristic curve of fuse.
-    '''
-
-    FuseMinimumMelt: Optional[Fuse] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'Fuse.MiinimumMeltCurve',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': False,
-        })
-    '''
-    Fuse this curve is associated to.
-    '''
-    
-    FuseTotalClearing: Optional[Fuse] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'Fuse.TotalClearingTimeCurve',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': False,
-        })
-    '''
-    Fuse this curve is associated to.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Protection'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class ProtectionOperationCharacteristicCurve(TimeCurrentCurve):
-    '''
-    This class expthe base class of characteristic curve of protection relay
-    functions.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Protection'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class TransformerCharacteristicCurve(TimeCurrentCurve):
-    '''
-    Class to associate damage or inrush curves (or points) to transformers
-    or to their datasheets.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Protection'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class UpDownCounter(IdentifiedObject):
-    '''
-    Class to define a rising or falling edge counter. Similar to the CTU and
-    CTD standard function blocks from IEC 61131-3.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return '62361Draft'
     @property
     def __minOccurs__(self):
         return '0'
@@ -1800,7 +1855,7 @@ class AutomationBlockGroup(Identity):
         metadata={
         'type': 'Association',
         'stereotypes': ['OfAggregate'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'AutomationFunction.AutomationBlockGroup',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -1816,6 +1871,102 @@ class AutomationBlockGroup(Identity):
     @property
     def __package__(self):
         return 'Protection'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class CurveData(Identity):
+    '''
+    Multi-purpose data points for defining a curve. The use of this generic
+    class is discouraged if a more specific class can be used to specify the
+    X and Y axis values along with their specific data types.
+    '''
+
+    xvalue: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The data value of the X-axis variable, depending on the X-axis units.
+    '''
+    
+    y1value: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The data value of the first Y-axis variable, depending on the Y-axis
+    units.
+    '''
+    
+    y2value: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The data value of the second Y-axis variable (if present), depending
+    on the Y-axis units.
+    '''
+    
+    y3value: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The data value of the third Y-axis variable (if present), depending
+    on the Y-axis units.
+    '''
+    
+    Curve: Optional[Curve] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['OfAggregate'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'Curve.CurveDatas',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The curve of this curve data point.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Core'
     @property
     def __minOccurs__(self):
         return '0'

@@ -1881,7 +1881,7 @@ class ACDCConverterController(DirectCurrentEquipmentController):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'ACDCConverter.ACDCConverterController',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -2117,7 +2117,7 @@ class DirectCurrentSubstationBipoleController(DirectCurrentSubstationController)
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'DCSubstationBipole.DirectCurrentSubstationBipoleController',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -2152,7 +2152,7 @@ class DirectCurrentSubstationPoleController(DirectCurrentSubstationController):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'DCSubstationPole.DirectCurrentSubstationPoleController',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -4337,21 +4337,6 @@ class TapChanger(PowerSystemResource):
     and later step changes).
     '''
     
-    TapSchedules: list[TapSchedule] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'TapSchedule.TapChanger',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': False,
-        })
-    '''
-    A TapChanger can have TapSchedules.
-    '''
-    
     TapChangerControl: Optional[TapChangerControl] = field(
         default=None,
         metadata={
@@ -4431,7 +4416,7 @@ class PhaseTapChanger(TapChanger):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'TransformerEnd.PhaseTapChanger',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -4855,41 +4840,6 @@ class RatioTapChangerTable(IdentifiedObject):
     
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class TapSchedule(IdentifiedObject):
-    '''
-    A pre-established pattern over time for a tap step.
-    '''
-
-    TapChanger: Optional[TapChanger] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['ShadowExtension', 'gmdm'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'TapChanger.TapSchedules',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    A TapSchedule is associated with a TapChanger.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Wires'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
 class AutomationBlockGroup(Identity):
     '''
     Grouping of function block that are operated with the same priority as
@@ -4931,7 +4881,7 @@ class AutomationBlockGroup(Identity):
         metadata={
         'type': 'Association',
         'stereotypes': ['OfAggregate'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'AutomationFunction.AutomationBlockGroup',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -5094,7 +5044,7 @@ class CurrentDroopOverride(Identity):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'SSSCController.CurrentDroopOverride',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -5190,7 +5140,7 @@ class CurveData(Identity):
         metadata={
         'type': 'Association',
         'stereotypes': ['OfAggregate'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'Curve.CurveDatas',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -5473,7 +5423,7 @@ class ImpedanceTapChangerTablePoint(Identity):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'ImpedanceTapChangerTable.ImpedanceTapChangerTablePoint',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -5763,7 +5713,7 @@ class TCSCCompensationPoint(Identity):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'ThyristorControlledSeriesCompensator.TCSCCompensationPoint',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -5945,7 +5895,7 @@ class PhaseTapChangerTablePoint(TapChangerTablePoint):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'PhaseTapChangerTable.PhaseTapChangerTablePoint',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -5980,7 +5930,7 @@ class RatioTapChangerTablePoint(TapChangerTablePoint):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'RatioTapChangerTable.RatioTapChangerTablePoint',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',

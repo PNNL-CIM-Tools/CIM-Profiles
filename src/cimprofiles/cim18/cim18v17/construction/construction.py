@@ -1910,29 +1910,6 @@ class ConductorPosition(SpacingPosition):
     
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class MulticoreCablePosition(ConductorPosition):
-    '''
-    Position of a multicore cable: one cable with several cores in a common
-    sheath, which may include phase, neutral and ground conductors. The inherited
-    coordinates locate the reference point, typically the cable center. Each
-    core shall be described by a SubConductorPosition with coordinates.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'New Classes'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
 class SubConductorPosition(ConductorPosition):
     '''
     Position of one conductor within a ConductorGroupPosition: a member of
@@ -2179,6 +2156,29 @@ class RegularBundlePosition(BundlePosition):
     it equals their outer diameter.
     '''
     
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'New Classes'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class MulticoreCablePosition(ConductorGroupPosition):
+    '''
+    Position of a multicore cable: one cable with several cores in a common
+    sheath, which may include phase, neutral and ground conductors. The inherited
+    coordinates locate the reference point, typically the cable center. Each
+    core shall be described by a SubConductorPosition with coordinates.
+    '''
+
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'

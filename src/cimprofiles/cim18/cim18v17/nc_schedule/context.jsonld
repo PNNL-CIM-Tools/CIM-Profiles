@@ -653,16 +653,10 @@
     "nc:GenericEnablingSchedule.ContingencyWithRemedialAction": {
       "@type": "@id"
     },
-    "nc:GenericEnablingSchedule.CrossBorderRelevance": {
-      "@type": "@id"
-    },
     "nc:GenericEnablingSchedule.FunctionBlock": {
       "@type": "@id"
     },
     "nc:GenericEnablingSchedule.PowerTransferCorridor": {
-      "@type": "@id"
-    },
-    "nc:GenericEnablingSchedule.RemedialActionDependency": {
       "@type": "@id"
     },
     "nc:GenericSequenceSchedule.EnergyBlockOrder": {
@@ -1207,6 +1201,9 @@
     },
     "nc:TapRegularSchedule.step": {
       "@type": "xsd:float"
+    },
+    "nc:TapScheduleTimePoint.TapSchedule": {
+      "@type": "@id"
     },
     "nc:TapScheduleTimePoint.atTime": {
       "@type": "xsd:dateTime"

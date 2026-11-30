@@ -638,6 +638,30 @@
     "cim:PerLengthSequenceImpedance.x": {
       "@type": "xsd:float"
     },
+    "cim:PhaseTapChangerAsymmetrical.windingConnectionAngle": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseTapChangerLinear.stepPhaseShiftIncrement": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseTapChangerLinear.xMax": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseTapChangerNonLinear.voltageStepIncrement": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseTapChangerNonLinear.xMax": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseTapChangerTablePoint.PhaseTapChangerTable": {
+      "@type": "@id"
+    },
+    "cim:PhaseTapChangerTablePoint.angle": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseTapChangerTabular.PhaseTapChangerTable": {
+      "@type": "@id"
+    },
     "cim:PowerElectronicsConnection.maxIFault": {
       "@type": "xsd:float"
     },
@@ -770,11 +794,14 @@
     "cim:TapChanger.lowStep": {
       "@type": "xsd:integer"
     },
-    "cim:TapChanger.normalStep": {
+    "cim:TapChanger.neutralStep": {
       "@type": "xsd:integer"
     },
-    "cim:TapChanger.step": {
+    "cim:TapChanger.neutralU": {
       "@type": "xsd:float"
+    },
+    "cim:TapChanger.normalStep": {
+      "@type": "xsd:integer"
     },
     "cim:TransformerCore.b": {
       "@type": "xsd:float"
@@ -966,6 +993,9 @@
       "@type": "xsd:integer"
     },
     "cim:SwitchPhase.ratedCurrent": {
+      "@type": "xsd:float"
+    },
+    "cim:TapChanger.step": {
       "@type": "xsd:float"
     },
     "gad:TransformerCore.TankConfiguration": {
@@ -1169,30 +1199,6 @@
     "cim:CurveData.y3value": {
       "@type": "xsd:float"
     },
-    "cim:PhaseTapChangerAsymmetrical.windingConnectionAngle": {
-      "@type": "xsd:float"
-    },
-    "cim:PhaseTapChangerLinear.stepPhaseShiftIncrement": {
-      "@type": "xsd:float"
-    },
-    "cim:PhaseTapChangerLinear.xMax": {
-      "@type": "xsd:float"
-    },
-    "cim:PhaseTapChangerNonLinear.voltageStepIncrement": {
-      "@type": "xsd:float"
-    },
-    "cim:PhaseTapChangerNonLinear.xMax": {
-      "@type": "xsd:float"
-    },
-    "cim:PhaseTapChangerTablePoint.PhaseTapChangerTable": {
-      "@type": "@id"
-    },
-    "cim:PhaseTapChangerTablePoint.angle": {
-      "@type": "xsd:float"
-    },
-    "cim:PhaseTapChangerTabular.PhaseTapChangerTable": {
-      "@type": "@id"
-    },
     "cim:RatioTapChangerTablePoint.RatioTapChangerTable": {
       "@type": "@id"
     },
@@ -1300,12 +1306,6 @@
     },
     "cim:TapChanger.ltcFlag": {
       "@type": "xsd:boolean"
-    },
-    "cim:TapChanger.neutralStep": {
-      "@type": "xsd:integer"
-    },
-    "cim:TapChanger.neutralU": {
-      "@type": "xsd:float"
     },
     "cim:TapChanger.ptPhase": {
       "@type": "@id"
@@ -1679,9 +1679,6 @@
     "cim:TapChangerTablePoint.x": {
       "@type": "xsd:float"
     },
-    "cim:TapSchedule.TapChanger": {
-      "@type": "@id"
-    },
     "cim:VoltageControlFunction.targetValue": {
       "@type": "xsd:float"
     },
@@ -1747,6 +1744,9 @@
     },
     "cim:AnalogValue.value": {
       "@type": "xsd:float"
+    },
+    "cim:AuxiliaryEquipment.Terminal": {
+      "@type": "@id"
     },
     "cim:Command.DiscreteValue": {
       "@type": "@id"
@@ -1831,6 +1831,21 @@
     },
     "cim:IOPoint.IOPointSource": {
       "@type": "@id"
+    },
+    "cim:IrregularTimePoint.IntervalSchedule": {
+      "@type": "@id"
+    },
+    "cim:IrregularTimePoint.time": {
+      "@type": "xsd:float"
+    },
+    "cim:IrregularTimePoint.value1": {
+      "@type": "xsd:float"
+    },
+    "cim:IrregularTimePoint.value2": {
+      "@type": "xsd:float"
+    },
+    "cim:IrregularTimePoint.value3": {
+      "@type": "xsd:float"
     },
     "cim:LimitSet.isPercentageLimits": {
       "@type": "xsd:boolean"
@@ -3722,6 +3737,12 @@
     "cim:ACDCTerminal.BusNameMarker": {
       "@type": "@id"
     },
+    "cim:ACPointOfCommonCoupling.ConnectivityNode": {
+      "@type": "@id"
+    },
+    "cim:ACPointOfCommonCoupling.DCConverterUnit": {
+      "@type": "@id"
+    },
     "cim:BipolarDCSystem.DCBiPole": {
       "@type": "@id"
     },
@@ -3733,6 +3754,12 @@
     },
     "cim:BusNameMarker.priority": {
       "@type": "xsd:integer"
+    },
+    "cim:CSCDynamics.CSConverter": {
+      "@type": "@id"
+    },
+    "cim:CsConverter.CSCDynamics": {
+      "@type": "@id"
     },
     "cim:CsConverter.alpha": {
       "@type": "xsd:float"
@@ -5261,16 +5288,10 @@
     "nc:GenericEnablingSchedule.ContingencyWithRemedialAction": {
       "@type": "@id"
     },
-    "nc:GenericEnablingSchedule.CrossBorderRelevance": {
-      "@type": "@id"
-    },
     "nc:GenericEnablingSchedule.FunctionBlock": {
       "@type": "@id"
     },
     "nc:GenericEnablingSchedule.PowerTransferCorridor": {
-      "@type": "@id"
-    },
-    "nc:GenericEnablingSchedule.RemedialActionDependency": {
       "@type": "@id"
     },
     "nc:GenericSequenceSchedule.EnergyBlockOrder": {
@@ -5382,21 +5403,6 @@
       "@type": "xsd:float"
     },
     "nc:InfeedLimitTimePoint.valueW": {
-      "@type": "xsd:float"
-    },
-    "cim:IrregularTimePoint.IntervalSchedule": {
-      "@type": "@id"
-    },
-    "cim:IrregularTimePoint.time": {
-      "@type": "xsd:float"
-    },
-    "cim:IrregularTimePoint.value1": {
-      "@type": "xsd:float"
-    },
-    "cim:IrregularTimePoint.value2": {
-      "@type": "xsd:float"
-    },
-    "cim:IrregularTimePoint.value3": {
       "@type": "xsd:float"
     },
     "nc:MustRunSchedule.GeneratingUnit": {
@@ -5785,6 +5791,9 @@
     },
     "nc:TapRegularSchedule.step": {
       "@type": "xsd:float"
+    },
+    "nc:TapScheduleTimePoint.TapSchedule": {
+      "@type": "@id"
     },
     "nc:TapScheduleTimePoint.atTime": {
       "@type": "xsd:dateTime"

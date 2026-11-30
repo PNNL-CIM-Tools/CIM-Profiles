@@ -3617,6 +3617,91 @@ class NonlinearShuntCompensatorPhase(ShuntCompensatorPhase):
     def __maxOccurs__(self):
         return 'unbounded'
     
+@stereotype(CIMStereotype.Concrete)
+@stereotype(CIMStereotype.ShadowExtension)
+@stereotype(CIMStereotype.GridAPPSD)
+@dataclass(repr=False, eq=False)
+class SwitchPhase(PowerSystemResource):
+    '''
+    Single phase of a multi-phase switch when its attributes might be different
+    per phase.
+    '''
+
+    normalOpen: Optional[bool] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Used in cases when no Measurement for the status value is present.
+    If the SwitchPhase has a status measurement the Discrete.normalValue
+    is expected to match with this value.
+    '''
+    
+    phaseSide1: Optional[ SinglePhaseKind ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['ShadowExtension', 'enumeration', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Phase of this SwitchPhase on the side with terminal sequence number
+    equal to 1. Should be a phase contained in that terminal's phases attribute.
+    '''
+    
+    phaseSide2: Optional[ SinglePhaseKind ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['ShadowExtension', 'enumeration', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Phase of this SwitchPhase on the side with terminal sequence number
+    equal to 2. Should be a phase contained in that terminal's Terminal.phases
+    attribute.
+    '''
+    
+    Switch: Optional[Switch] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['ShadowExtension', 'GridAPPSD'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'Switch.SwitchPhase',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The switch of the switch phase.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Wires'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
 @stereotype(CIMStereotype.ShadowExtension)
 @stereotype(CIMStereotype.gmdm)
 @dataclass(repr=False, eq=False)
@@ -3638,7 +3723,6 @@ class TapChanger(PowerSystemResource):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
 class PhaseTapChanger(TapChanger):
     '''
@@ -3663,6 +3747,124 @@ class PhaseTapChanger(TapChanger):
     Transformer end to which this phase tap changer belongs.
     '''
     
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Wires'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class PhaseTapChangerLinear(PhaseTapChanger):
+    '''
+    Describes a tap changer with a linear relation between the tap step and
+    the phase angle difference across the transformer. This is a mathematical
+    model that is an approximation of a real phase tap changer.
+    The phase angle is computed as stepPhaseShiftIncrement times the tap position.
+    The voltage magnitude of both sides is the same.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Wires'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class PhaseTapChangerNonLinear(PhaseTapChanger):
+    '''
+    The non-linear phase tap changer describes the non-linear behaviour of
+    a phase tap changer. This is a base class for the symmetrical and asymmetrical
+    phase tap changer models. The details of these models can be found in IEC
+    61970-301.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Wires'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class PhaseTapChangerAsymmetrical(PhaseTapChangerNonLinear):
+    '''
+    Describes the tap model for an asymmetrical phase shifting transformer
+    in which the difference voltage vector adds to the in-phase winding. The
+    out-of-phase winding is the transformer end where the tap changer is located.
+    The angle between the in-phase and out-of-phase windings is named the winding
+    connection angle. The phase shift depends on both the difference voltage
+    magnitude and the winding connection angle.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Wires'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class PhaseTapChangerSymmetrical(PhaseTapChangerNonLinear):
+    '''
+    Describes a symmetrical phase shifting transformer tap model in which the
+    voltage magnitude of both sides is the same. The difference voltage magnitude
+    is the base in an equal-sided triangle where the sides corresponds to the
+    primary and secondary voltages. The phase angle difference corresponds
+    to the top angle and can be expressed as twice the arctangent of half the
+    total difference voltage.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Wires'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class PhaseTapChangerTabular(PhaseTapChanger):
+    '''
+    Describes a tap changer with a table defining the relation between the
+    tap step and the phase angle difference across the transformer.
+    '''
+
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -4409,91 +4611,6 @@ class TransformerWinding(IdentifiedObject):
     @property
     def __package__(self):
         return 'WiresEXT'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@stereotype(CIMStereotype.ShadowExtension)
-@stereotype(CIMStereotype.GridAPPSD)
-@dataclass(repr=False, eq=False)
-class SwitchPhase(Identity):
-    '''
-    Single phase of a multi-phase switch when its attributes might be different
-    per phase.
-    '''
-
-    normalOpen: Optional[bool] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Used in cases when no Measurement for the status value is present.
-    If the SwitchPhase has a status measurement the Discrete.normalValue
-    is expected to match with this value.
-    '''
-    
-    phaseSide1: Optional[ SinglePhaseKind ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['ShadowExtension', 'enumeration', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Phase of this SwitchPhase on the side with terminal sequence number
-    equal to 1. Should be a phase contained in that terminal's phases attribute.
-    '''
-    
-    phaseSide2: Optional[ SinglePhaseKind ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['ShadowExtension', 'enumeration', 'Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Phase of this SwitchPhase on the side with terminal sequence number
-    equal to 2. Should be a phase contained in that terminal's Terminal.phases
-    attribute.
-    '''
-    
-    Switch: Optional[Switch] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['ShadowExtension', 'GridAPPSD'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'Switch.SwitchPhase',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The switch of the switch phase.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Wires'
     @property
     def __minOccurs__(self):
         return '0'

@@ -1986,42 +1986,6 @@ class PhaseTapChangerLinear(PhaseTapChanger):
     The voltage magnitude of both sides is the same.
     '''
 
-    stepPhaseShiftIncrement: Optional[ AngleDegrees ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Phase shift per step position. A positive value indicates a positive
-    angle variation from the Terminal at the PowerTransformerEnd, where
-    the TapChanger is located, into the transformer.
-    The actual phase shift increment might be more accurately computed
-    from the symmetrical or asymmetrical models or a tap step table lookup
-    if those are available.
-    '''
-    
-    xMax: Optional[ Reactance ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The reactance depends on the tap position according to a "u" shaped
-    curve. The maximum reactance (xMax) appears at the low and high tap
-    positions. Depending on the "u" curve the attribute can be either higher
-    or lower than PowerTransformerEnd.x.
-    '''
-    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -2044,43 +2008,6 @@ class PhaseTapChangerNonLinear(PhaseTapChanger):
     61970-301.
     '''
 
-    voltageStepIncrement: Optional[ PerCent ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The voltage step increment on the out of phase winding (the PowerTransformerEnd
-    where the TapChanger is located) specified in percent of rated voltage
-    of the PowerTransformerEnd. A positive value means a positive voltage
-    variation from the Terminal at the PowerTransformerEnd, where the TapChanger
-    is located, into the transformer.
-    When the increment is negative, the voltage decreases when the tap
-    step increases.
-    '''
-    
-    xMax: Optional[ Reactance ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The reactance depends on the tap position according to a "u" shaped
-    curve. The maximum reactance (xMax) appears at the low and high tap
-    positions. Depending on the "u" curve the attribute can be either higher
-    or lower than PowerTransformerEnd.x.
-    '''
-    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -2278,25 +2205,6 @@ class PhaseTapChangerAsymmetrical(PhaseTapChangerNonLinear):
     magnitude and the winding connection angle.
     '''
 
-    windingConnectionAngle: Optional[ AngleDegrees ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The phase angle between the in-phase winding and the out-of -phase
-    winding used for creating phase shift. The out-of-phase winding produces
-    what is known as the difference voltage. Setting this angle to 90 degrees
-    is not the same as a symmetrical transformer. The attribute can only
-    be multiples of 30 degrees. The allowed range is -150 degrees to 150
-    degrees excluding 0.
-    '''
-    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'

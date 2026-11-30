@@ -187,6 +187,21 @@ class Terminal(ACDCTerminal):
     are connected at physical connection points called connectivity nodes.
     '''
 
+    AuxiliaryEquipment: list[AuxiliaryEquipment] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'AuxiliaryEquipment.Terminal',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    The auxiliary equipment connected to the terminal.
+    '''
+    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -581,7 +596,7 @@ class AccumulatorReset(Control):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'AccumulatorValue.AccumulatorReset',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -645,7 +660,7 @@ class AnalogControl(Control):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'AnalogValue.AnalogControl',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -792,7 +807,7 @@ class Command(Control):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'DiscreteValue.Command',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -886,7 +901,7 @@ class MeasurementValue(IOPoint):
         default=None,
         metadata={
         'type': 'Association',
-        'stereotypes': ['informative', 'deprecated'],
+        'stereotypes': ['deprecated', 'informative'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'inverse': 'OldPerson.MeasurementValues',
@@ -916,7 +931,7 @@ class MeasurementValue(IOPoint):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'MeasurementValueSource.MeasurementValues',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -982,7 +997,7 @@ class AccumulatorValue(MeasurementValue):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'Accumulator.AccumulatorValues',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -1046,7 +1061,7 @@ class AnalogValue(MeasurementValue):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'Analog.AnalogValues',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -1125,7 +1140,7 @@ class DiscreteValue(MeasurementValue):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'Discrete.DiscreteValues',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -1194,7 +1209,7 @@ class StringMeasurementValue(MeasurementValue):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'StringMeasurement.StringMeasurementValues',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -1210,6 +1225,76 @@ class StringMeasurementValue(MeasurementValue):
     @property
     def __package__(self):
         return 'Meas'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.OfAggregate)
+@dataclass(repr=False, eq=False)
+class IrregularIntervalSchedule(IdentifiedObject):
+    '''
+    The schedule has time points where the time between them varies.
+    '''
+
+    TimePoints: list[IrregularTimePoint] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['AggregateOf'],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'IrregularTimePoint.IntervalSchedule',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    The point data values that define a curve.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Core'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.GridAPPSD)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class PointOnWaveValue(IrregularIntervalSchedule):
+    '''
+    '''
+
+    Analog: Optional[Analog] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'Analog.PointOnWaveValues',
+        'namespace': 'http://gridappsd.org/CIM/extension#',
+        'serialize': True,
+        })
+    '''
+    Analog class representing the data source
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://gridappsd.org/CIM/extension#'
+    @property
+    def __package__(self):
+        return 'MeasEXT'
     @property
     def __minOccurs__(self):
         return '0'
@@ -1266,7 +1351,7 @@ class AccumulatorLimit(Limit):
         metadata={
         'type': 'Association',
         'stereotypes': ['OfAggregate'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'AccumulatorLimitSet.Limits',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -1315,7 +1400,7 @@ class AnalogLimit(Limit):
         metadata={
         'type': 'Association',
         'stereotypes': ['OfAggregate'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'AnalogLimitSet.Limits',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -1535,7 +1620,7 @@ class Measurement(IdentifiedObject):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['GridAPPSD', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'GridAPPSD', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -2385,7 +2470,7 @@ class PMUConfiguration(IdentifiedObject):
         default=None,
         metadata={
         'type': 'Association',
-        'stereotypes': ['OfAggregate', 'GridAPPSD'],
+        'stereotypes': ['GridAPPSD', 'OfAggregate'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'inverse': 'PMUConfigurationFrame.PMUConfigurations',
@@ -2393,41 +2478,6 @@ class PMUConfiguration(IdentifiedObject):
         'serialize': True,
         })
     '''
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://gridappsd.org/CIM/extension#'
-    @property
-    def __package__(self):
-        return 'MeasEXT'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.GridAPPSD)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class PointOnWaveValue(IdentifiedObject):
-    '''
-    '''
-
-    Analog: Optional[Analog] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'Analog.PointOnWaveValues',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': True,
-        })
-    '''
-    Analog class representing the data source
     '''
     
     @property
@@ -2514,7 +2564,7 @@ class CommunicationLink(PowerSystemResource):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['GridAPPSD', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'GridAPPSD', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -2527,7 +2577,7 @@ class CommunicationLink(PowerSystemResource):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['GridAPPSD', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'GridAPPSD', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -2614,7 +2664,70 @@ class Equipment(PowerSystemResource):
         return 'unbounded'
     
 @dataclass(repr=False, eq=False)
-class Sensor(Equipment):
+class AuxiliaryEquipment(Equipment):
+    '''
+    AuxiliaryEquipment describe equipment that is not performing any primary
+    functions but support for the equipment performing the primary function.
+    AuxiliaryEquipment is attached to primary equipment via an association
+    with Terminal.
+    This class is for AC equipment only.
+    '''
+
+    Terminal: Optional[Terminal] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['ShadowExtension'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'Terminal.AuxiliaryEquipment',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The Terminal at the equipment where the AuxiliaryEquipment is attached.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'AuxiliaryEquipment'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class FaultIndicator(AuxiliaryEquipment):
+    '''
+    A FaultIndicator is typically only an indicator (which may or may not be
+    remotely monitored), and not a piece of equipment that actually initiates
+    a protection event. It is used for FLISR (Fault Location, Isolation and
+    Restoration) purposes, assisting with the dispatch of crews to "most likely"
+    part of the network (i.e. assists with determining circuit section where
+    the fault most likely happened).
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'AuxiliaryEquipment'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@dataclass(repr=False, eq=False)
+class Sensor(AuxiliaryEquipment):
     '''
     This class describe devices that transform a measured quantity into signals
     that can be presented at displays, used in control or be recorded.
@@ -2714,6 +2827,27 @@ class CurrentTransformer(Sensor):
     def __maxOccurs__(self):
         return 'unbounded'
     
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class PostLineSensor(Sensor):
+    '''
+    A sensor used mainly in overhead distribution networks as the source of
+    both current and voltage measurements.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'AuxiliaryEquipment'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
 @stereotype(CIMStereotype.ShadowExtension)
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
@@ -2754,6 +2888,49 @@ class PotentialTransformer(Sensor):
     Potential transformer construction type.
     '''
     
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'AuxiliaryEquipment'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class SurgeArrester(AuxiliaryEquipment):
+    '''
+    Shunt device, installed on the network, usually in the proximity of electrical
+    equipment in order to protect the said equipment against transient voltage
+    transients caused by lightning or switching activity.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'AuxiliaryEquipment'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class WaveTrap(AuxiliaryEquipment):
+    '''
+    Wave traps are devices that impede high frequency power line carrier signals
+    yet present a negligible impedance at the main power frequency.
+    '''
+
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -2911,7 +3088,7 @@ class PhasorMeasurementUnit(MeasurementSystem):
         default=None,
         metadata={
         'type': 'Association',
-        'stereotypes': ['OfAggregate', 'GridAPPSD'],
+        'stereotypes': ['GridAPPSD', 'OfAggregate'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'inverse': 'PhasorDataConcentrator.PhasorMeasurementUnits',
@@ -3115,7 +3292,7 @@ class RemoteUnit(PowerSystemResource):
         metadata={
         'type': 'Association',
         'stereotypes': ['ShadowExtension'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': 'unbounded',
         'inverse': 'CommunicationLink.RemoteUnits',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -3150,7 +3327,7 @@ class RemotePoint(IdentifiedObject):
         metadata={
         'type': 'Association',
         'stereotypes': ['OfAggregate'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'RemoteUnit.RemotePoints',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -3228,7 +3405,7 @@ class RemoteControl(RemotePoint):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'Control.RemoteControl',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -3320,7 +3497,7 @@ class RemoteSource(RemotePoint):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'MeasurementValue.RemoteSource',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -3674,7 +3851,7 @@ class ValueToAlias(IdentifiedObject):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'ValueAliasSet.Values',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -3697,6 +3874,100 @@ class ValueToAlias(IdentifiedObject):
     def __maxOccurs__(self):
         return 'unbounded'
     
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class IrregularTimePoint(Identity):
+    '''
+    TimePoints for a schedule where the time between the points varies.
+    '''
+
+    value1: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The first value at the time. The meaning of the value is defined by
+    the derived type of the associated schedule.
+    '''
+    
+    value2: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The second value at the time. The meaning of the value is defined by
+    the derived type of the associated schedule.
+    '''
+    
+    value3: Optional[float] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The third value at the time. The meaning of the value is defined by
+    the derived type of the associated schedule.
+    '''
+    
+    time: Optional[ Seconds ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The time is relative to the schedule starting time.
+    '''
+    
+    IntervalSchedule: Optional[IrregularIntervalSchedule] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['OfAggregate'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'IrregularIntervalSchedule.TimePoints',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    An IrregularTimePoint belongs to an IrregularIntervalSchedule.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Core'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
 @stereotype(CIMStereotype.AggregateOf)
 @dataclass(repr=False, eq=False)
 class MeasurementValueQuality(Identity):
@@ -3711,7 +3982,7 @@ class MeasurementValueQuality(Identity):
         metadata={
         'type': 'Association',
         'stereotypes': ['OfAggregate'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'MeasurementValue.MeasurementValueQuality',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
