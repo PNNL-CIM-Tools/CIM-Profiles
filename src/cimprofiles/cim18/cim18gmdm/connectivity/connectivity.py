@@ -28,6 +28,7 @@ class CIMStereotype(Enum):
 
 BASE_URI = 'http://www.ucaiug.org/gmdm/connectivity/unbalanced#'
 ONTOLOGY_URI = 'http://cim.ucaiug.io/CIM101/draft#'
+NAMESPACES = {'cim': 'http://cim.ucaiug.io/CIM101/draft#', 'gmdm': 'http://epri.com/gmdm/2025#'}
 
 @dataclass(repr=False, eq=False)
 class IdentifiedObject(Identity):
@@ -2764,7 +2765,7 @@ class WindingConnection(Enum):
         return 'unbounded'
 
 @stereotype(CIMStereotype.CIMDatatype)
-@dataclass(repr=False)
+@dataclass(repr=False, eq=False)
 class Voltage(CIMUnit):
     '''
     Electrical voltage, can be both AC and DC.

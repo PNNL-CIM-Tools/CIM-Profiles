@@ -2,7 +2,9 @@
 .metadata/*
 # Compiled class file
 *.class
-
+*.puml
+*/Profiles/*.py
+*/Profiles/*.context.jsonld
 # Log file
 *.log
 

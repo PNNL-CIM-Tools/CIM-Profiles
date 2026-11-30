@@ -1,0 +1,2638 @@
+{
+  "@context": {
+    "cim": "http://iec.ch/TC57/CIM100#",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "md": "http://iec.ch/TC57/61970-552/ModelDescription/1#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "dct:conformsTo": {
+      "@type": "@id"
+    },
+    "dct:issued": {
+      "@type": "xsd:dateTime"
+    },
+    "dct:references": {
+      "@type": "@id"
+    },
+    "dct:requires": {
+      "@type": "@id"
+    },
+    "dct:replaces": {
+      "@type": "@id"
+    },
+    "dcat:isVersionOf": {
+      "@type": "@id"
+    },
+    "dcat:startDate": {
+      "@type": "xsd:dateTimeStamp"
+    },
+    "dcat:endDate": {
+      "@type": "xsd:dateTimeStamp"
+    },
+    "prov:atLocation": {
+      "@type": "@id"
+    },
+    "prov:generatedAtTime": {
+      "@type": "xsd:dateTime"
+    },
+    "prov:invalidatedAtTime": {
+      "@type": "xsd:dateTime"
+    },
+    "cim:ACDCTerminal.connected": {
+      "@type": "xsd:boolean"
+    },
+    "cim:ACDCTerminal.sequenceNumber": {
+      "@type": "xsd:integer"
+    },
+    "cim:ACLineSegment.b0ch": {
+      "@type": "xsd:float"
+    },
+    "cim:ACLineSegment.bch": {
+      "@type": "xsd:float"
+    },
+    "cim:ACLineSegment.g0ch": {
+      "@type": "xsd:float"
+    },
+    "cim:ACLineSegment.gch": {
+      "@type": "xsd:float"
+    },
+    "cim:ACLineSegment.r": {
+      "@type": "xsd:float"
+    },
+    "cim:ACLineSegment.r0": {
+      "@type": "xsd:float"
+    },
+    "cim:ACLineSegment.shortCircuitEndTemperature": {
+      "@type": "xsd:float"
+    },
+    "cim:ACLineSegment.x": {
+      "@type": "xsd:float"
+    },
+    "cim:ACLineSegment.x0": {
+      "@type": "xsd:float"
+    },
+    "cim:ACLineSegmentPhase.sequenceNumber": {
+      "@type": "xsd:integer"
+    },
+    "cim:ACLineSegmentPhase.phase": {
+      "@type": "@id"
+    },
+    "cim:AcceptanceTest.success": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Accumulator.maxValue": {
+      "@type": "xsd:integer"
+    },
+    "cim:AccumulatorLimit.value": {
+      "@type": "xsd:integer"
+    },
+    "cim:AccumulatorValue.value": {
+      "@type": "xsd:integer"
+    },
+    "cim:ActivePowerLimit.normalValue": {
+      "@type": "xsd:float"
+    },
+    "cim:ActivePowerLimit.value": {
+      "@type": "xsd:float"
+    },
+    "cim:AirCompressor.airCompressorRating": {
+      "@type": "xsd:float"
+    },
+    "cim:Analog.maxValue": {
+      "@type": "xsd:float"
+    },
+    "cim:Analog.minValue": {
+      "@type": "xsd:float"
+    },
+    "cim:Analog.normalValue": {
+      "@type": "xsd:float"
+    },
+    "cim:Analog.positiveFlowIn": {
+      "@type": "xsd:boolean"
+    },
+    "cim:AnalogControl.maxValue": {
+      "@type": "xsd:float"
+    },
+    "cim:AnalogControl.minValue": {
+      "@type": "xsd:float"
+    },
+    "cim:AnalogLimit.value": {
+      "@type": "xsd:float"
+    },
+    "cim:AnalogValue.value": {
+      "@type": "xsd:float"
+    },
+    "cim:Analytic.bestValue": {
+      "@type": "xsd:float"
+    },
+    "cim:Analytic.worstValue": {
+      "@type": "xsd:float"
+    },
+    "cim:AnalyticScore.value": {
+      "@type": "xsd:float"
+    },
+    "cim:ApparentPowerLimit.normalValue": {
+      "@type": "xsd:float"
+    },
+    "cim:ApparentPowerLimit.value": {
+      "@type": "xsd:float"
+    },
+    "cim:Appointment.callAhead": {
+      "@type": "xsd:boolean"
+    },
+    "cim:AssetDeployment.likelihoodOfFailure": {
+      "@type": "xsd:integer"
+    },
+    "cim:AsynchronousMachine.converterFedDrive": {
+      "@type": "xsd:boolean"
+    },
+    "cim:AsynchronousMachine.iaIrRatio": {
+      "@type": "xsd:float"
+    },
+    "cim:AsynchronousMachine.polePairNumber": {
+      "@type": "xsd:integer"
+    },
+    "cim:AsynchronousMachine.reversible": {
+      "@type": "xsd:boolean"
+    },
+    "cim:AsynchronousMachine.rxLockedRotorRatio": {
+      "@type": "xsd:float"
+    },
+    "cim:AsynchronousMachine.asynchronousMachineType": {
+      "@type": "@id"
+    },
+    "cim:AsynchronousMachine.efficiency": {
+      "@type": "xsd:float"
+    },
+    "cim:AsynchronousMachine.nominalFrequency": {
+      "@type": "xsd:float"
+    },
+    "cim:AsynchronousMachine.nominalSpeed": {
+      "@type": "xsd:float"
+    },
+    "cim:AsynchronousMachine.ratedMechanicalPower": {
+      "@type": "xsd:float"
+    },
+    "cim:AtmosphericPhenomenon.direction": {
+      "@type": "xsd:float"
+    },
+    "cim:AtmosphericPhenomenon.maxCoverage": {
+      "@type": "xsd:float"
+    },
+    "cim:AtmosphericPhenomenon.minCoverage": {
+      "@type": "xsd:float"
+    },
+    "cim:AtmosphericPhenomenon.speed": {
+      "@type": "xsd:float"
+    },
+    "cim:BaseFrequency.frequency": {
+      "@type": "xsd:float"
+    },
+    "cim:BasePower.basePower": {
+      "@type": "xsd:float"
+    },
+    "cim:BaseVoltage.nominalVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:BasicIntervalSchedule.value1Multiplier": {
+      "@type": "@id"
+    },
+    "cim:BasicIntervalSchedule.value1Unit": {
+      "@type": "@id"
+    },
+    "cim:BasicIntervalSchedule.value2Multiplier": {
+      "@type": "@id"
+    },
+    "cim:BasicIntervalSchedule.value2Unit": {
+      "@type": "@id"
+    },
+    "cim:BatteryUnit.ratedE": {
+      "@type": "xsd:float"
+    },
+    "cim:BatteryUnit.storedE": {
+      "@type": "xsd:float"
+    },
+    "cim:Bay.bayEnergyMeasFlag": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Bay.bayPowerMeasFlag": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Bay.breakerConfiguration": {
+      "@type": "@id"
+    },
+    "cim:Bay.busBarConfiguration": {
+      "@type": "@id"
+    },
+    "cim:BranchGroup.monitorActivePower": {
+      "@type": "xsd:boolean"
+    },
+    "cim:BranchGroup.monitorReactivePower": {
+      "@type": "xsd:boolean"
+    },
+    "cim:BranchGroup.maximumActivePower": {
+      "@type": "xsd:float"
+    },
+    "cim:BranchGroup.maximumReactivePower": {
+      "@type": "xsd:float"
+    },
+    "cim:BranchGroup.minimumActivePower": {
+      "@type": "xsd:float"
+    },
+    "cim:BranchGroup.minimumReactivePower": {
+      "@type": "xsd:float"
+    },
+    "cim:BranchGroupTerminal.positiveFlowIn": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Breaker.inTransitTime": {
+      "@type": "xsd:float"
+    },
+    "cim:BusNameMarker.priority": {
+      "@type": "xsd:integer"
+    },
+    "cim:BusbarSection.ipMax": {
+      "@type": "xsd:float"
+    },
+    "cim:BusbarSectionInfo.ratedCurrent": {
+      "@type": "xsd:float"
+    },
+    "cim:BusbarSectionInfo.ratedVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:BushingInfo.c1Capacitance": {
+      "@type": "xsd:float"
+    },
+    "cim:BushingInfo.c1PowerFactor": {
+      "@type": "xsd:float"
+    },
+    "cim:BushingInfo.c2Capacitance": {
+      "@type": "xsd:float"
+    },
+    "cim:BushingInfo.c2PowerFactor": {
+      "@type": "xsd:float"
+    },
+    "cim:BushingInfo.ratedCurrent": {
+      "@type": "xsd:float"
+    },
+    "cim:BushingInfo.ratedImpulseWithstandVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:BushingInfo.ratedLineToGroundVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:BushingInfo.ratedVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:CAESPlant.energyStorageCapacity": {
+      "@type": "xsd:float"
+    },
+    "cim:CAESPlant.ratedCapacityP": {
+      "@type": "xsd:float"
+    },
+    "cim:CableInfo.isStrandFill": {
+      "@type": "xsd:boolean"
+    },
+    "cim:CableInfo.sheathAsNeutral": {
+      "@type": "xsd:boolean"
+    },
+    "cim:CableInfo.diameterOverCore": {
+      "@type": "xsd:float"
+    },
+    "cim:CableInfo.diameterOverInsulation": {
+      "@type": "xsd:float"
+    },
+    "cim:CableInfo.diameterOverJacket": {
+      "@type": "xsd:float"
+    },
+    "cim:CableInfo.diameterOverScreen": {
+      "@type": "xsd:float"
+    },
+    "cim:CableInfo.nominalTemperature": {
+      "@type": "xsd:float"
+    },
+    "cim:CatalogAssetType.stockItem": {
+      "@type": "xsd:boolean"
+    },
+    "cim:CatalogAssetType.estimatedUnitCost": {
+      "@type": "xsd:float"
+    },
+    "cim:Channel.isVirtual": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Clamp.lengthFromTerminal1": {
+      "@type": "xsd:float"
+    },
+    "cim:ClassificationCondition.duration": {
+      "@type": "xsd:float"
+    },
+    "cim:CogenerationPlant.cogenHPSendoutRating": {
+      "@type": "xsd:float"
+    },
+    "cim:CogenerationPlant.cogenHPSteamRating": {
+      "@type": "xsd:float"
+    },
+    "cim:CogenerationPlant.cogenLPSendoutRating": {
+      "@type": "xsd:float"
+    },
+    "cim:CogenerationPlant.cogenLPSteamRating": {
+      "@type": "xsd:float"
+    },
+    "cim:CogenerationPlant.ratedP": {
+      "@type": "xsd:float"
+    },
+    "cim:ComModule.supportsAutonomousDst": {
+      "@type": "xsd:boolean"
+    },
+    "cim:ComModule.timeZoneOffset": {
+      "@type": "xsd:float"
+    },
+    "cim:CombinedCyclePlant.combCyclePlantRating": {
+      "@type": "xsd:float"
+    },
+    "cim:Command.normalValue": {
+      "@type": "xsd:integer"
+    },
+    "cim:Command.value": {
+      "@type": "xsd:integer"
+    },
+    "cim:ConcentricNeutralCableInfo.neutralStrandCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:ConcentricNeutralCableInfo.diameterOverNeutral": {
+      "@type": "xsd:float"
+    },
+    "cim:ConcentricNeutralCableInfo.neutralStrandGmr": {
+      "@type": "xsd:float"
+    },
+    "cim:ConcentricNeutralCableInfo.neutralStrandRadius": {
+      "@type": "xsd:float"
+    },
+    "cim:ConcentricNeutralCableInfo.neutralStrandRDC20": {
+      "@type": "xsd:float"
+    },
+    "cim:Conductor.length": {
+      "@type": "xsd:float"
+    },
+    "cim:Control.operationInProgress": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Control.unitMultiplier": {
+      "@type": "@id"
+    },
+    "cim:Control.unitSymbol": {
+      "@type": "@id"
+    },
+    "cim:ControlledAppliance.isElectricVehicle": {
+      "@type": "xsd:boolean"
+    },
+    "cim:ControlledAppliance.isExteriorLighting": {
+      "@type": "xsd:boolean"
+    },
+    "cim:ControlledAppliance.isGenerationSystem": {
+      "@type": "xsd:boolean"
+    },
+    "cim:ControlledAppliance.isHvacCompressorOrFurnace": {
+      "@type": "xsd:boolean"
+    },
+    "cim:ControlledAppliance.isInteriorLighting": {
+      "@type": "xsd:boolean"
+    },
+    "cim:ControlledAppliance.isIrrigationPump": {
+      "@type": "xsd:boolean"
+    },
+    "cim:ControlledAppliance.isManagedCommercialIndustrialLoad": {
+      "@type": "xsd:boolean"
+    },
+    "cim:ControlledAppliance.isPoolPumpSpaJacuzzi": {
+      "@type": "xsd:boolean"
+    },
+    "cim:ControlledAppliance.isSimpleMiscLoad": {
+      "@type": "xsd:boolean"
+    },
+    "cim:ControlledAppliance.isSmartAppliance": {
+      "@type": "xsd:boolean"
+    },
+    "cim:ControlledAppliance.isStripAndBaseboardHeater": {
+      "@type": "xsd:boolean"
+    },
+    "cim:ControlledAppliance.isWaterHeater": {
+      "@type": "xsd:boolean"
+    },
+    "cim:CurrentLimit.normalValue": {
+      "@type": "xsd:float"
+    },
+    "cim:CurrentLimit.value": {
+      "@type": "xsd:float"
+    },
+    "cim:Curve.curveStyle": {
+      "@type": "@id"
+    },
+    "cim:Curve.xMultiplier": {
+      "@type": "@id"
+    },
+    "cim:Curve.xUnit": {
+      "@type": "@id"
+    },
+    "cim:Curve.y1Multiplier": {
+      "@type": "@id"
+    },
+    "cim:Curve.y1Unit": {
+      "@type": "@id"
+    },
+    "cim:Curve.y2Multiplier": {
+      "@type": "@id"
+    },
+    "cim:Curve.y2Unit": {
+      "@type": "@id"
+    },
+    "cim:Curve.y3Multiplier": {
+      "@type": "@id"
+    },
+    "cim:Curve.y3Unit": {
+      "@type": "@id"
+    },
+    "cim:CurveData.xvalue": {
+      "@type": "xsd:float"
+    },
+    "cim:CurveData.y1value": {
+      "@type": "xsd:float"
+    },
+    "cim:CurveData.y2value": {
+      "@type": "xsd:float"
+    },
+    "cim:CurveData.y3value": {
+      "@type": "xsd:float"
+    },
+    "cim:Customer.vip": {
+      "@type": "xsd:boolean"
+    },
+    "cim:CustomerAccount.lastBillAmount": {
+      "@type": "xsd:float"
+    },
+    "cim:CustomerAgreement.isPrePay": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Cut.lengthFromTerminal1": {
+      "@type": "xsd:float"
+    },
+    "cim:Cyclone.windForce": {
+      "@type": "xsd:integer"
+    },
+    "cim:Cyclone.centralPressure": {
+      "@type": "xsd:float"
+    },
+    "cim:Cyclone.maxSurfaceWindSpeed": {
+      "@type": "xsd:float"
+    },
+    "cim:DERCurveData.intervalNumber": {
+      "@type": "xsd:integer"
+    },
+    "cim:DERCurveData.maxYValue": {
+      "@type": "xsd:float"
+    },
+    "cim:DERCurveData.minYValue": {
+      "@type": "xsd:float"
+    },
+    "cim:DERCurveData.nominalYValue": {
+      "@type": "xsd:float"
+    },
+    "cim:DERFunction.connectDisconnect": {
+      "@type": "xsd:boolean"
+    },
+    "cim:DERFunction.frequencyWattCurveFunction": {
+      "@type": "xsd:boolean"
+    },
+    "cim:DERFunction.maxRealPowerLimiting": {
+      "@type": "xsd:boolean"
+    },
+    "cim:DERFunction.rampRateControl": {
+      "@type": "xsd:boolean"
+    },
+    "cim:DERFunction.reactivePowerDispatch": {
+      "@type": "xsd:boolean"
+    },
+    "cim:DERFunction.realPowerDispatch": {
+      "@type": "xsd:boolean"
+    },
+    "cim:DERFunction.voltageRegulation": {
+      "@type": "xsd:boolean"
+    },
+    "cim:DERFunction.voltVarCurveFunction": {
+      "@type": "xsd:boolean"
+    },
+    "cim:DERFunction.voltWattCurveFunction": {
+      "@type": "xsd:boolean"
+    },
+    "cim:DERMonitorableParameter.yUnitInstalledMax": {
+      "@type": "xsd:float"
+    },
+    "cim:DERMonitorableParameter.yUnitInstalledMin": {
+      "@type": "xsd:float"
+    },
+    "cim:DERMonitorableParameter.yMultiplier": {
+      "@type": "@id"
+    },
+    "cim:DecimalQuantity.currency": {
+      "@type": "@id"
+    },
+    "cim:DecimalQuantity.multiplier": {
+      "@type": "@id"
+    },
+    "cim:DecimalQuantity.unit": {
+      "@type": "@id"
+    },
+    "cim:DiagnosisDataSet.phaseCode": {
+      "@type": "@id"
+    },
+    "cim:Discrete.maxValue": {
+      "@type": "xsd:integer"
+    },
+    "cim:Discrete.minValue": {
+      "@type": "xsd:integer"
+    },
+    "cim:Discrete.normalValue": {
+      "@type": "xsd:integer"
+    },
+    "cim:DiscreteValue.value": {
+      "@type": "xsd:integer"
+    },
+    "cim:DispatchSchedule.numberOfIntervals": {
+      "@type": "xsd:integer"
+    },
+    "cim:DispatchSchedule.timeIntervalDuration": {
+      "@type": "xsd:integer"
+    },
+    "cim:DispatchSchedule.confidence": {
+      "@type": "xsd:float"
+    },
+    "cim:DispatchSchedule.curveStyleKind": {
+      "@type": "@id"
+    },
+    "cim:DispatchablePowerCapability.currentActivePower": {
+      "@type": "xsd:float"
+    },
+    "cim:DispatchablePowerCapability.currentApparentPower": {
+      "@type": "xsd:float"
+    },
+    "cim:DispatchablePowerCapability.currentReactivePower": {
+      "@type": "xsd:float"
+    },
+    "cim:DispatchablePowerCapability.maxActivePower": {
+      "@type": "xsd:float"
+    },
+    "cim:DispatchablePowerCapability.maxApparentPower": {
+      "@type": "xsd:float"
+    },
+    "cim:DispatchablePowerCapability.maxReactivePower": {
+      "@type": "xsd:float"
+    },
+    "cim:DispatchablePowerCapability.minActivePower": {
+      "@type": "xsd:float"
+    },
+    "cim:DispatchablePowerCapability.minApparentPower": {
+      "@type": "xsd:float"
+    },
+    "cim:DispatchablePowerCapability.minReactivePower": {
+      "@type": "xsd:float"
+    },
+    "cim:DuctBank.circuitCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:EarthFaultCompensator.r": {
+      "@type": "xsd:float"
+    },
+    "cim:Earthquake.intensity": {
+      "@type": "xsd:integer"
+    },
+    "cim:Earthquake.magnitude": {
+      "@type": "xsd:float"
+    },
+    "cim:EmissionAccount.emissionType": {
+      "@type": "@id"
+    },
+    "cim:EmissionAccount.emissionValueSource": {
+      "@type": "@id"
+    },
+    "cim:EmissionCurve.isNetGrossP": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EmissionCurve.emissionContent": {
+      "@type": "xsd:float"
+    },
+    "cim:EmissionCurve.emissionType": {
+      "@type": "@id"
+    },
+    "cim:EndDevice.isPan": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDevice.isSmartInverter": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDevice.isVirtual": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDevice.timeZoneOffset": {
+      "@type": "xsd:float"
+    },
+    "cim:EndDeviceAction.durationIndefinite": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDeviceAction.duration": {
+      "@type": "xsd:float"
+    },
+    "cim:EndDeviceCapability.autonomousDst": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDeviceCapability.communication": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDeviceCapability.connectDisconnect": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDeviceCapability.demandResponse": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDeviceCapability.electricMetering": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDeviceCapability.gasMetering": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDeviceCapability.metrology": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDeviceCapability.onRequestRead": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDeviceCapability.outageHistory": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDeviceCapability.pressureCompensation": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDeviceCapability.pricingInfo": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDeviceCapability.pulseOutput": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDeviceCapability.relaysProgramming": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDeviceCapability.reverseFlow": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDeviceCapability.superCompressibilityCompensation": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDeviceCapability.temperatureCompensation": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDeviceCapability.textMessage": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDeviceCapability.waterMetering": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDeviceControl.drProgramLevel": {
+      "@type": "xsd:integer"
+    },
+    "cim:EndDeviceControl.drProgramMandatory": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDeviceFunction.enabled": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDeviceInfo.isSolidState": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDeviceInfo.phaseCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:EndDeviceInfo.ratedCurrent": {
+      "@type": "xsd:float"
+    },
+    "cim:EndDeviceInfo.ratedVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:EndDeviceTiming.durationIndefinite": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EndDeviceTiming.duration": {
+      "@type": "xsd:float"
+    },
+    "cim:EnergyConsumer.customerCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:EnergyConsumer.grounded": {
+      "@type": "xsd:boolean"
+    },
+    "cim:EnergyConsumer.p": {
+      "@type": "xsd:float"
+    },
+    "cim:EnergyConsumer.phaseConnection": {
+      "@type": "@id"
+    },
+    "cim:EnergyConsumer.q": {
+      "@type": "xsd:float"
+    },
+    "cim:EnergyConsumerPhase.p": {
+      "@type": "xsd:float"
+    },
+    "cim:EnergyConsumerPhase.phase": {
+      "@type": "@id"
+    },
+    "cim:EnergyConsumerPhase.q": {
+      "@type": "xsd:float"
+    },
+    "cim:EnergySource.nominalVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:EnergySource.r": {
+      "@type": "xsd:float"
+    },
+    "cim:EnergySource.r0": {
+      "@type": "xsd:float"
+    },
+    "cim:EnergySource.voltageAngle": {
+      "@type": "xsd:float"
+    },
+    "cim:EnergySource.voltageMagnitude": {
+      "@type": "xsd:float"
+    },
+    "cim:EnergySource.x": {
+      "@type": "xsd:float"
+    },
+    "cim:EnergySource.x0": {
+      "@type": "xsd:float"
+    },
+    "cim:EnergySourcePhase.phase": {
+      "@type": "@id"
+    },
+    "cim:EnvironmentalCodedValue.probabilityPercent": {
+      "@type": "xsd:float"
+    },
+    "cim:Equipment.aggregate": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Equipment.inService": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Equipment.networkAnalysisEnabled": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Equipment.normallyInService": {
+      "@type": "xsd:boolean"
+    },
+    "cim:ExternalNetworkInjection.ikSecond": {
+      "@type": "xsd:boolean"
+    },
+    "cim:ExternalNetworkInjection.maxR0ToX0Ratio": {
+      "@type": "xsd:float"
+    },
+    "cim:ExternalNetworkInjection.maxR1ToX1Ratio": {
+      "@type": "xsd:float"
+    },
+    "cim:ExternalNetworkInjection.maxZ0ToZ1Ratio": {
+      "@type": "xsd:float"
+    },
+    "cim:ExternalNetworkInjection.minR0ToX0Ratio": {
+      "@type": "xsd:float"
+    },
+    "cim:ExternalNetworkInjection.minR1ToX1Ratio": {
+      "@type": "xsd:float"
+    },
+    "cim:ExternalNetworkInjection.minZ0ToZ1Ratio": {
+      "@type": "xsd:float"
+    },
+    "cim:ExternalNetworkInjection.referencePriority": {
+      "@type": "xsd:integer"
+    },
+    "cim:ExternalNetworkInjection.governorSCD": {
+      "@type": "xsd:float"
+    },
+    "cim:ExternalNetworkInjection.maxInitialSymShCCurrent": {
+      "@type": "xsd:float"
+    },
+    "cim:ExternalNetworkInjection.maxP": {
+      "@type": "xsd:float"
+    },
+    "cim:ExternalNetworkInjection.maxQ": {
+      "@type": "xsd:float"
+    },
+    "cim:ExternalNetworkInjection.minInitialSymShCCurrent": {
+      "@type": "xsd:float"
+    },
+    "cim:ExternalNetworkInjection.minP": {
+      "@type": "xsd:float"
+    },
+    "cim:ExternalNetworkInjection.minQ": {
+      "@type": "xsd:float"
+    },
+    "cim:ExternalNetworkInjection.p": {
+      "@type": "xsd:float"
+    },
+    "cim:ExternalNetworkInjection.q": {
+      "@type": "xsd:float"
+    },
+    "cim:ExternalNetworkInjection.voltageFactor": {
+      "@type": "xsd:float"
+    },
+    "cim:Fault.kind": {
+      "@type": "@id"
+    },
+    "cim:Fault.phases": {
+      "@type": "@id"
+    },
+    "cim:FaultImpedance.rGround": {
+      "@type": "xsd:float"
+    },
+    "cim:FaultImpedance.rLineToLine": {
+      "@type": "xsd:float"
+    },
+    "cim:FaultImpedance.xGround": {
+      "@type": "xsd:float"
+    },
+    "cim:FaultImpedance.xLineToLine": {
+      "@type": "xsd:float"
+    },
+    "cim:FieldDispatchStep.sequenceNumber": {
+      "@type": "xsd:integer"
+    },
+    "cim:FinancialInfo.actualPurchaseCost": {
+      "@type": "xsd:float"
+    },
+    "cim:FinancialInfo.financialValue": {
+      "@type": "xsd:float"
+    },
+    "cim:FloatQuantity.value": {
+      "@type": "xsd:float"
+    },
+    "cim:FloatQuantity.multiplier": {
+      "@type": "@id"
+    },
+    "cim:FloatQuantity.unit": {
+      "@type": "@id"
+    },
+    "cim:FossilFuel.fuelHeatContent": {
+      "@type": "xsd:float"
+    },
+    "cim:FossilFuel.fossilFuelType": {
+      "@type": "@id"
+    },
+    "cim:FossilFuel.fuelCost": {
+      "@type": "xsd:float"
+    },
+    "cim:FossilFuel.fuelDispatchCost": {
+      "@type": "xsd:float"
+    },
+    "cim:FossilFuel.fuelEffFactor": {
+      "@type": "xsd:float"
+    },
+    "cim:FossilFuel.fuelHandlingCost": {
+      "@type": "xsd:float"
+    },
+    "cim:FossilFuel.fuelMixture": {
+      "@type": "xsd:float"
+    },
+    "cim:FossilFuel.fuelSulfur": {
+      "@type": "xsd:float"
+    },
+    "cim:FossilFuel.highBreakpointP": {
+      "@type": "xsd:float"
+    },
+    "cim:FossilFuel.lowBreakpointP": {
+      "@type": "xsd:float"
+    },
+    "cim:FrequencyConverter.frequency": {
+      "@type": "xsd:float"
+    },
+    "cim:FrequencyConverter.maxP": {
+      "@type": "xsd:float"
+    },
+    "cim:FrequencyConverter.maxU": {
+      "@type": "xsd:float"
+    },
+    "cim:FrequencyConverter.minP": {
+      "@type": "xsd:float"
+    },
+    "cim:FrequencyConverter.minU": {
+      "@type": "xsd:float"
+    },
+    "cim:FuelAllocationSchedule.maxFuelAllocation": {
+      "@type": "xsd:float"
+    },
+    "cim:FuelAllocationSchedule.minFuelAllocation": {
+      "@type": "xsd:float"
+    },
+    "cim:FuelAllocationSchedule.fuelType": {
+      "@type": "@id"
+    },
+    "cim:GenUnitOpCostCurve.isNetGrossP": {
+      "@type": "xsd:boolean"
+    },
+    "cim:GeneratingUnit.maxOperatingP": {
+      "@type": "xsd:float"
+    },
+    "cim:GeneratingUnit.minOperatingP": {
+      "@type": "xsd:float"
+    },
+    "cim:GroundingImpedance.x": {
+      "@type": "xsd:float"
+    },
+    "cim:HeatInputCurve.isNetGrossP": {
+      "@type": "xsd:boolean"
+    },
+    "cim:HeatInputCurve.auxPowerMult": {
+      "@type": "xsd:float"
+    },
+    "cim:HeatInputCurve.auxPowerOffset": {
+      "@type": "xsd:float"
+    },
+    "cim:HeatInputCurve.heatInputEff": {
+      "@type": "xsd:float"
+    },
+    "cim:HeatInputCurve.heatInputOffset": {
+      "@type": "xsd:float"
+    },
+    "cim:HeatRateCurve.isNetGrossP": {
+      "@type": "xsd:boolean"
+    },
+    "cim:House.coolingSetpoint": {
+      "@type": "xsd:float"
+    },
+    "cim:House.floorArea": {
+      "@type": "xsd:float"
+    },
+    "cim:House.heatingSetpoint": {
+      "@type": "xsd:float"
+    },
+    "cim:Hurricane.category": {
+      "@type": "xsd:integer"
+    },
+    "cim:HydroGeneratingUnit.energyConversionCapability": {
+      "@type": "@id"
+    },
+    "cim:HydroGeneratingUnit.hydroUnitWaterCost": {
+      "@type": "xsd:float"
+    },
+    "cim:HydroPowerPlant.dischargeTravelDelay": {
+      "@type": "xsd:float"
+    },
+    "cim:HydroPowerPlant.genRatedP": {
+      "@type": "xsd:float"
+    },
+    "cim:HydroPowerPlant.hydroPlantStorageType": {
+      "@type": "@id"
+    },
+    "cim:HydroPowerPlant.plantDischargeCapacity": {
+      "@type": "xsd:float"
+    },
+    "cim:HydroPowerPlant.plantRatedHead": {
+      "@type": "xsd:float"
+    },
+    "cim:HydroPowerPlant.pumpRatedP": {
+      "@type": "xsd:float"
+    },
+    "cim:HydroPowerPlant.surgeTankCrestLevel": {
+      "@type": "xsd:float"
+    },
+    "cim:HydroPump.pumpDischAtMaxHead": {
+      "@type": "xsd:float"
+    },
+    "cim:HydroPump.pumpDischAtMinHead": {
+      "@type": "xsd:float"
+    },
+    "cim:HydroPump.pumpPowerAtMaxHead": {
+      "@type": "xsd:float"
+    },
+    "cim:HydroPump.pumpPowerAtMinHead": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.constantPowerFactor": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.constantReactivePower": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.enterServiceIntentionalDelay": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.enterServiceMaxFrequency": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.enterServiceMaxVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.enterServiceMinFrequency": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.enterServiceMinVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.frequencyDroopResponseTime": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.openLoopResponseTimeP": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.overFrequencyDeadband": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.overFrequencyDroop": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.timeConstantOpenLoop": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.timeConstantReferenceVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.underFrequencyDeadband": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.underFrequencyDroop": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.voltVarQ1": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.voltVarQ2": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.voltVarQ3": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.voltVarQ4": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.voltVarV1": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.voltVarV2": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.voltVarV3": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.voltVarV4": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.voltWattP1": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.voltWattP2": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.voltWattV1": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.voltWattV2": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.wattVarP1": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.wattVarP2": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.wattVarP3": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.wattVarP4": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.wattVarQ1": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.wattVarQ2": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.wattVarQ3": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547ControlSettings.wattVarQ4": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Info.overExcitedPF": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Info.supportsDynamicReactiveCurrent": {
+      "@type": "xsd:boolean"
+    },
+    "cim:IEEE1547Info.supportsIEC61850": {
+      "@type": "xsd:boolean"
+    },
+    "cim:IEEE1547Info.supportsIEEE1815": {
+      "@type": "xsd:boolean"
+    },
+    "cim:IEEE1547Info.supportsIEEE20305": {
+      "@type": "xsd:boolean"
+    },
+    "cim:IEEE1547Info.supportsIslanding": {
+      "@type": "xsd:boolean"
+    },
+    "cim:IEEE1547Info.supportsSunSpecModBusEthernet": {
+      "@type": "xsd:boolean"
+    },
+    "cim:IEEE1547Info.supportsSunSpecModBusRS485": {
+      "@type": "xsd:boolean"
+    },
+    "cim:IEEE1547Info.supportsVoltWatt": {
+      "@type": "xsd:boolean"
+    },
+    "cim:IEEE1547Info.supportsWattVar": {
+      "@type": "xsd:boolean"
+    },
+    "cim:IEEE1547Info.underExcitedPF": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Info.maximumU": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Info.minimumU": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Info.ratedPatUnityPF": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Info.ratedPcharge": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Info.ratedPoverExcited": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Info.ratedPunderExcited": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Info.ratedQabsorbed": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Info.ratedQinjected": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Info.ratedS": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Info.ratedScharge": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Info.ratedU": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Info.susceptanceCeaseToEnergize": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Setting.constantPowerFactor": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Setting.constantReactivePower": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Setting.enterServiceIntentionalDelay": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Setting.enterServiceMaxFrequency": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Setting.enterServiceMaxVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Setting.enterServiceMinFrequency": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Setting.enterServiceMinVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Setting.frequencyDroopResponseTime": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Setting.islandClearingTime": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Setting.openLoopResponseTimeP": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Setting.overFrequencyDeadband": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Setting.overFrequencyDroop": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Setting.timeConstantOpenLoop": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Setting.timeConstantReferenceVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Setting.underFrequencyDeadband": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547Setting.underFrequencyDroop": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547TripSettings.OF1frequency": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547TripSettings.OF1time": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547TripSettings.OF2frequency": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547TripSettings.OF2time": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547TripSettings.OV1time": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547TripSettings.OV1voltage": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547TripSettings.OV2time": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547TripSettings.OV2voltage": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547TripSettings.UF1frequency": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547TripSettings.UF1time": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547TripSettings.UF2frequency": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547TripSettings.UF2time": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547TripSettings.UV1time": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547TripSettings.UV1voltage": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547TripSettings.UV2time": {
+      "@type": "xsd:float"
+    },
+    "cim:IEEE1547TripSettings.UV2voltage": {
+      "@type": "xsd:float"
+    },
+    "cim:IncrementalHeatRateCurve.isNetGrossP": {
+      "@type": "xsd:boolean"
+    },
+    "cim:IntegerQuantity.value": {
+      "@type": "xsd:integer"
+    },
+    "cim:IntegerQuantity.multiplier": {
+      "@type": "@id"
+    },
+    "cim:IntegerQuantity.unit": {
+      "@type": "@id"
+    },
+    "cim:IrregularTimePoint.value1": {
+      "@type": "xsd:float"
+    },
+    "cim:IrregularTimePoint.value2": {
+      "@type": "xsd:float"
+    },
+    "cim:IrregularTimePoint.time": {
+      "@type": "xsd:float"
+    },
+    "cim:LightningStrike.negativePolarity": {
+      "@type": "xsd:boolean"
+    },
+    "cim:LightningStrike.errorEllipseConfidence": {
+      "@type": "xsd:float"
+    },
+    "cim:LightningStrike.errorEllipseMajorSemiAxis": {
+      "@type": "xsd:float"
+    },
+    "cim:LightningStrike.errorEllipseMinorSemiAxis": {
+      "@type": "xsd:float"
+    },
+    "cim:LightningStrike.errorEllipseOrientation": {
+      "@type": "xsd:float"
+    },
+    "cim:LightningStrike.peakAmplitude": {
+      "@type": "xsd:float"
+    },
+    "cim:LimitSet.isPercentageLimits": {
+      "@type": "xsd:boolean"
+    },
+    "cim:LineFault.lengthFromTerminal1": {
+      "@type": "xsd:float"
+    },
+    "cim:LinearShuntCompensator.b0PerSection": {
+      "@type": "xsd:float"
+    },
+    "cim:LinearShuntCompensator.bPerSection": {
+      "@type": "xsd:float"
+    },
+    "cim:LinearShuntCompensator.g0PerSection": {
+      "@type": "xsd:float"
+    },
+    "cim:LinearShuntCompensator.gPerSection": {
+      "@type": "xsd:float"
+    },
+    "cim:LinearShuntCompensatorPhase.bPerSection": {
+      "@type": "xsd:float"
+    },
+    "cim:LinearShuntCompensatorPhase.gPerSection": {
+      "@type": "xsd:float"
+    },
+    "cim:LoadResponseCharacteristic.exponentModel": {
+      "@type": "xsd:boolean"
+    },
+    "cim:LoadResponseCharacteristic.pConstantCurrent": {
+      "@type": "xsd:float"
+    },
+    "cim:LoadResponseCharacteristic.pConstantImpedance": {
+      "@type": "xsd:float"
+    },
+    "cim:LoadResponseCharacteristic.pConstantPower": {
+      "@type": "xsd:float"
+    },
+    "cim:LoadResponseCharacteristic.pVoltageExponent": {
+      "@type": "xsd:float"
+    },
+    "cim:LoadResponseCharacteristic.qConstantCurrent": {
+      "@type": "xsd:float"
+    },
+    "cim:LoadResponseCharacteristic.qConstantImpedance": {
+      "@type": "xsd:float"
+    },
+    "cim:LoadResponseCharacteristic.qConstantPower": {
+      "@type": "xsd:float"
+    },
+    "cim:LoadResponseCharacteristic.qVoltageExponent": {
+      "@type": "xsd:float"
+    },
+    "cim:MagneticStorm.changeDst": {
+      "@type": "xsd:float"
+    },
+    "cim:Measurement.phases": {
+      "@type": "@id"
+    },
+    "cim:MeasurementValue.sensorAccuracy": {
+      "@type": "xsd:float"
+    },
+    "cim:Medium.volumeSpec": {
+      "@type": "xsd:float"
+    },
+    "cim:MeterMultiplier.value": {
+      "@type": "xsd:float"
+    },
+    "cim:MeterReading.isCoincidentTrigger": {
+      "@type": "xsd:boolean"
+    },
+    "cim:MutualCoupling.b0ch": {
+      "@type": "xsd:float"
+    },
+    "cim:MutualCoupling.distance11": {
+      "@type": "xsd:float"
+    },
+    "cim:MutualCoupling.distance12": {
+      "@type": "xsd:float"
+    },
+    "cim:MutualCoupling.distance21": {
+      "@type": "xsd:float"
+    },
+    "cim:MutualCoupling.distance22": {
+      "@type": "xsd:float"
+    },
+    "cim:MutualCoupling.g0ch": {
+      "@type": "xsd:float"
+    },
+    "cim:MutualCoupling.r0": {
+      "@type": "xsd:float"
+    },
+    "cim:MutualCoupling.x0": {
+      "@type": "xsd:float"
+    },
+    "cim:NoLoadTest.energisedEndVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:NoLoadTest.excitingCurrent": {
+      "@type": "xsd:float"
+    },
+    "cim:NoLoadTest.excitingCurrentZero": {
+      "@type": "xsd:float"
+    },
+    "cim:NoLoadTest.loss": {
+      "@type": "xsd:float"
+    },
+    "cim:NoLoadTest.lossZero": {
+      "@type": "xsd:float"
+    },
+    "cim:NonlinearShuntCompensatorPhasePoint.sectionNumber": {
+      "@type": "xsd:integer"
+    },
+    "cim:NonlinearShuntCompensatorPhasePoint.b": {
+      "@type": "xsd:float"
+    },
+    "cim:NonlinearShuntCompensatorPhasePoint.g": {
+      "@type": "xsd:float"
+    },
+    "cim:NonlinearShuntCompensatorPoint.sectionNumber": {
+      "@type": "xsd:integer"
+    },
+    "cim:NonlinearShuntCompensatorPoint.b": {
+      "@type": "xsd:float"
+    },
+    "cim:NonlinearShuntCompensatorPoint.b0": {
+      "@type": "xsd:float"
+    },
+    "cim:NonlinearShuntCompensatorPoint.g": {
+      "@type": "xsd:float"
+    },
+    "cim:NonlinearShuntCompensatorPoint.g0": {
+      "@type": "xsd:float"
+    },
+    "cim:OilSpecimen.oilSampleTemperature": {
+      "@type": "xsd:float"
+    },
+    "cim:OpenCircuitTest.energisedEndStep": {
+      "@type": "xsd:integer"
+    },
+    "cim:OpenCircuitTest.openEndStep": {
+      "@type": "xsd:integer"
+    },
+    "cim:OpenCircuitTest.energisedEndVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:OpenCircuitTest.openEndVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:OpenCircuitTest.phaseShift": {
+      "@type": "xsd:float"
+    },
+    "cim:OperatingMechanismInfo.closeAmps": {
+      "@type": "xsd:float"
+    },
+    "cim:OperatingMechanismInfo.closeVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:OperatingMechanismInfo.motorRunCurrent": {
+      "@type": "xsd:float"
+    },
+    "cim:OperatingMechanismInfo.motorStartCurrent": {
+      "@type": "xsd:float"
+    },
+    "cim:OperatingMechanismInfo.motorVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:OperatingMechanismInfo.tripAmps": {
+      "@type": "xsd:float"
+    },
+    "cim:OperatingMechanismInfo.tripVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:OperatingShare.percentage": {
+      "@type": "xsd:float"
+    },
+    "cim:OperationalLimitType.acceptableDuration": {
+      "@type": "xsd:float"
+    },
+    "cim:OperationalLimitType.direction": {
+      "@type": "@id"
+    },
+    "cim:OverfrequencyTripCurveData.f": {
+      "@type": "xsd:float"
+    },
+    "cim:OverfrequencyTripCurveData.t": {
+      "@type": "xsd:float"
+    },
+    "cim:OvervoltageTripCurveData.t": {
+      "@type": "xsd:float"
+    },
+    "cim:OvervoltageTripCurveData.v": {
+      "@type": "xsd:float"
+    },
+    "cim:Ownership.share": {
+      "@type": "xsd:float"
+    },
+    "cim:PanDemandResponse.cancelNow": {
+      "@type": "xsd:boolean"
+    },
+    "cim:PanDemandResponse.avgLoadAdjustment": {
+      "@type": "xsd:float"
+    },
+    "cim:PanDemandResponse.coolingOffset": {
+      "@type": "xsd:float"
+    },
+    "cim:PanDemandResponse.coolingSetpoint": {
+      "@type": "xsd:float"
+    },
+    "cim:PanDemandResponse.dutyCycle": {
+      "@type": "xsd:float"
+    },
+    "cim:PanDemandResponse.heatingOffset": {
+      "@type": "xsd:float"
+    },
+    "cim:PanDemandResponse.heatingSetpoint": {
+      "@type": "xsd:float"
+    },
+    "cim:PanDisplay.confirmationRequired": {
+      "@type": "xsd:boolean"
+    },
+    "cim:PanPricing.providerID": {
+      "@type": "xsd:integer"
+    },
+    "cim:PanPricingDetail.alternateCostDelivered": {
+      "@type": "xsd:float"
+    },
+    "cim:PanPricingDetail.generationPriceRatio": {
+      "@type": "xsd:float"
+    },
+    "cim:PanPricingDetail.priceRatio": {
+      "@type": "xsd:float"
+    },
+    "cim:PanPricingDetail.priceTier": {
+      "@type": "xsd:integer"
+    },
+    "cim:PanPricingDetail.priceTierCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:PanPricingDetail.generationPrice": {
+      "@type": "xsd:float"
+    },
+    "cim:PanPricingDetail.price": {
+      "@type": "xsd:float"
+    },
+    "cim:ParallelLineSegment.sequenceNumber": {
+      "@type": "xsd:integer"
+    },
+    "cim:PendingCalculation.multiplyBeforeAdd": {
+      "@type": "xsd:boolean"
+    },
+    "cim:PendingCalculation.offset": {
+      "@type": "xsd:integer"
+    },
+    "cim:PendingCalculation.scalarDenominator": {
+      "@type": "xsd:integer"
+    },
+    "cim:PendingCalculation.scalarFloat": {
+      "@type": "xsd:float"
+    },
+    "cim:PendingCalculation.scalarNumerator": {
+      "@type": "xsd:integer"
+    },
+    "cim:PerLengthPhaseImpedance.conductorCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:PerLengthSequenceImpedance.b0ch": {
+      "@type": "xsd:float"
+    },
+    "cim:PerLengthSequenceImpedance.bch": {
+      "@type": "xsd:float"
+    },
+    "cim:PerLengthSequenceImpedance.g0ch": {
+      "@type": "xsd:float"
+    },
+    "cim:PerLengthSequenceImpedance.gch": {
+      "@type": "xsd:float"
+    },
+    "cim:PerLengthSequenceImpedance.r": {
+      "@type": "xsd:float"
+    },
+    "cim:PerLengthSequenceImpedance.r0": {
+      "@type": "xsd:float"
+    },
+    "cim:PerLengthSequenceImpedance.x": {
+      "@type": "xsd:float"
+    },
+    "cim:PerLengthSequenceImpedance.x0": {
+      "@type": "xsd:float"
+    },
+    "cim:PetersenCoil.mode": {
+      "@type": "@id"
+    },
+    "cim:PetersenCoil.nominalU": {
+      "@type": "xsd:float"
+    },
+    "cim:PetersenCoil.offsetCurrent": {
+      "@type": "xsd:float"
+    },
+    "cim:PetersenCoil.positionCurrent": {
+      "@type": "xsd:float"
+    },
+    "cim:PetersenCoil.xGroundMax": {
+      "@type": "xsd:float"
+    },
+    "cim:PetersenCoil.xGroundMin": {
+      "@type": "xsd:float"
+    },
+    "cim:PetersenCoil.xGroundNominal": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseImpedanceData.column": {
+      "@type": "xsd:integer"
+    },
+    "cim:PhaseImpedanceData.row": {
+      "@type": "xsd:integer"
+    },
+    "cim:PhaseImpedanceData.b": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseImpedanceData.g": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseImpedanceData.r": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseImpedanceData.x": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseTapChangerAsymmetrical.windingConnectionAngle": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseTapChangerLinear.stepPhaseShiftIncrement": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseTapChangerLinear.xMax": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseTapChangerLinear.xMin": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseTapChangerNonLinear.voltageStepIncrement": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseTapChangerNonLinear.xMax": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseTapChangerNonLinear.xMin": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseTapChangerTablePoint.angle": {
+      "@type": "xsd:float"
+    },
+    "cim:PositionPoint.groupNumber": {
+      "@type": "xsd:integer"
+    },
+    "cim:PositionPoint.sequenceNumber": {
+      "@type": "xsd:integer"
+    },
+    "cim:PowerCutZone.cutLevel1": {
+      "@type": "xsd:float"
+    },
+    "cim:PowerCutZone.cutLevel2": {
+      "@type": "xsd:float"
+    },
+    "cim:PowerElectronicsConnection.maxIFault": {
+      "@type": "xsd:float"
+    },
+    "cim:PowerElectronicsConnection.maxQ": {
+      "@type": "xsd:float"
+    },
+    "cim:PowerElectronicsConnection.minQ": {
+      "@type": "xsd:float"
+    },
+    "cim:PowerElectronicsConnection.p": {
+      "@type": "xsd:float"
+    },
+    "cim:PowerElectronicsConnection.q": {
+      "@type": "xsd:float"
+    },
+    "cim:PowerElectronicsConnection.ratedS": {
+      "@type": "xsd:float"
+    },
+    "cim:PowerElectronicsConnection.ratedU": {
+      "@type": "xsd:float"
+    },
+    "cim:PowerElectronicsConnectionPhase.p": {
+      "@type": "xsd:float"
+    },
+    "cim:PowerElectronicsConnectionPhase.phase": {
+      "@type": "@id"
+    },
+    "cim:PowerElectronicsConnectionPhase.q": {
+      "@type": "xsd:float"
+    },
+    "cim:PowerElectronicsUnit.maxP": {
+      "@type": "xsd:float"
+    },
+    "cim:PowerElectronicsUnit.minP": {
+      "@type": "xsd:float"
+    },
+    "cim:PowerTransformerEnd.phaseAngleClock": {
+      "@type": "xsd:integer"
+    },
+    "cim:PowerTransformerEnd.connectionKind": {
+      "@type": "@id"
+    },
+    "cim:PowerTransformerEnd.r": {
+      "@type": "xsd:float"
+    },
+    "cim:PowerTransformerEnd.ratedS": {
+      "@type": "xsd:float"
+    },
+    "cim:PowerTransformerEnd.ratedU": {
+      "@type": "xsd:float"
+    },
+    "cim:PricingStructure.dailyCeilingUsage": {
+      "@type": "xsd:integer"
+    },
+    "cim:PricingStructure.dailyEstimatedUsage": {
+      "@type": "xsd:integer"
+    },
+    "cim:PricingStructure.dailyFloorUsage": {
+      "@type": "xsd:integer"
+    },
+    "cim:PricingStructure.taxExemption": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Priority.rank": {
+      "@type": "xsd:integer"
+    },
+    "cim:ProductAssetModel.overallLength": {
+      "@type": "xsd:float"
+    },
+    "cim:ProtectedSwitch.breakingCapacity": {
+      "@type": "xsd:float"
+    },
+    "cim:Quality61850.badReference": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Quality61850.estimatorReplaced": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Quality61850.failure": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Quality61850.oldData": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Quality61850.operatorBlocked": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Quality61850.oscillatory": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Quality61850.outOfRange": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Quality61850.overFlow": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Quality61850.suspect": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Quality61850.test": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Quality61850.validity": {
+      "@type": "@id"
+    },
+    "cim:RatioTapChanger.stepVoltageIncrement": {
+      "@type": "xsd:float"
+    },
+    "cim:RationalNumber.denominator": {
+      "@type": "xsd:integer"
+    },
+    "cim:RationalNumber.numerator": {
+      "@type": "xsd:integer"
+    },
+    "cim:ReactiveCapabilityCurve.coolantTemperature": {
+      "@type": "xsd:float"
+    },
+    "cim:ReactiveCapabilityCurve.hydrogenPressure": {
+      "@type": "xsd:float"
+    },
+    "cim:ReadingInterharmonic.denominator": {
+      "@type": "xsd:integer"
+    },
+    "cim:ReadingInterharmonic.numerator": {
+      "@type": "xsd:integer"
+    },
+    "cim:ReadingType.consumptionTier": {
+      "@type": "xsd:integer"
+    },
+    "cim:ReadingType.cpp": {
+      "@type": "xsd:integer"
+    },
+    "cim:ReadingType.tou": {
+      "@type": "xsd:integer"
+    },
+    "cim:ReadingType.currency": {
+      "@type": "@id"
+    },
+    "cim:ReadingType.multiplier": {
+      "@type": "@id"
+    },
+    "cim:ReadingType.phases": {
+      "@type": "@id"
+    },
+    "cim:ReadingType.unit": {
+      "@type": "@id"
+    },
+    "cim:Register.isVirtual": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Register.leftDigitCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:Register.rightDigitCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:RegularIntervalSchedule.timeStep": {
+      "@type": "xsd:float"
+    },
+    "cim:RegularTimePoint.sequenceNumber": {
+      "@type": "xsd:integer"
+    },
+    "cim:RegularTimePoint.value1": {
+      "@type": "xsd:float"
+    },
+    "cim:RegularTimePoint.value2": {
+      "@type": "xsd:float"
+    },
+    "cim:RegulatingCondEq.controlEnabled": {
+      "@type": "xsd:boolean"
+    },
+    "cim:RegulatingControl.discrete": {
+      "@type": "xsd:boolean"
+    },
+    "cim:RegulatingControl.enabled": {
+      "@type": "xsd:boolean"
+    },
+    "cim:RegulatingControl.targetDeadband": {
+      "@type": "xsd:float"
+    },
+    "cim:RegulatingControl.targetValue": {
+      "@type": "xsd:float"
+    },
+    "cim:RegulatingControl.mode": {
+      "@type": "@id"
+    },
+    "cim:RegulatingControl.monitoredPhase": {
+      "@type": "@id"
+    },
+    "cim:RelativeDisplacement.displacement": {
+      "@type": "xsd:float"
+    },
+    "cim:ReportingCapability.reportingIntervalPeriod": {
+      "@type": "xsd:integer"
+    },
+    "cim:Reservoir.energyStorageRating": {
+      "@type": "xsd:float"
+    },
+    "cim:Reservoir.spillwayCapacity": {
+      "@type": "xsd:float"
+    },
+    "cim:Reservoir.activeStorageCapacity": {
+      "@type": "xsd:float"
+    },
+    "cim:Reservoir.fullSupplyLevel": {
+      "@type": "xsd:float"
+    },
+    "cim:Reservoir.grossCapacity": {
+      "@type": "xsd:float"
+    },
+    "cim:Reservoir.normalMinOperateLevel": {
+      "@type": "xsd:float"
+    },
+    "cim:Reservoir.spillTravelDelay": {
+      "@type": "xsd:float"
+    },
+    "cim:Reservoir.spillwayCrestLength": {
+      "@type": "xsd:float"
+    },
+    "cim:Reservoir.spillwayCrestLevel": {
+      "@type": "xsd:float"
+    },
+    "cim:RotatingMachine.ratedPowerFactor": {
+      "@type": "xsd:float"
+    },
+    "cim:RotatingMachine.p": {
+      "@type": "xsd:float"
+    },
+    "cim:RotatingMachine.q": {
+      "@type": "xsd:float"
+    },
+    "cim:RotatingMachine.ratedS": {
+      "@type": "xsd:float"
+    },
+    "cim:RotatingMachine.ratedU": {
+      "@type": "xsd:float"
+    },
+    "cim:ScheduledEvent.duration": {
+      "@type": "xsd:float"
+    },
+    "cim:SeriesCompensator.varistorPresent": {
+      "@type": "xsd:boolean"
+    },
+    "cim:SeriesCompensator.r": {
+      "@type": "xsd:float"
+    },
+    "cim:SeriesCompensator.r0": {
+      "@type": "xsd:float"
+    },
+    "cim:SeriesCompensator.varistorRatedCurrent": {
+      "@type": "xsd:float"
+    },
+    "cim:SeriesCompensator.varistorVoltageThreshold": {
+      "@type": "xsd:float"
+    },
+    "cim:SeriesCompensator.x": {
+      "@type": "xsd:float"
+    },
+    "cim:SeriesCompensator.x0": {
+      "@type": "xsd:float"
+    },
+    "cim:ServiceLocation.needsInspection": {
+      "@type": "xsd:boolean"
+    },
+    "cim:ServiceMultiplier.value": {
+      "@type": "xsd:float"
+    },
+    "cim:SetPoint.normalValue": {
+      "@type": "xsd:float"
+    },
+    "cim:SetPoint.value": {
+      "@type": "xsd:float"
+    },
+    "cim:ShortCircuitTest.energisedEndStep": {
+      "@type": "xsd:integer"
+    },
+    "cim:ShortCircuitTest.groundedEndStep": {
+      "@type": "xsd:integer"
+    },
+    "cim:ShortCircuitTest.leakageImpedance": {
+      "@type": "xsd:float"
+    },
+    "cim:ShortCircuitTest.leakageImpedanceZero": {
+      "@type": "xsd:float"
+    },
+    "cim:ShortCircuitTest.loss": {
+      "@type": "xsd:float"
+    },
+    "cim:ShortCircuitTest.lossZero": {
+      "@type": "xsd:float"
+    },
+    "cim:ShuntCompensator.grounded": {
+      "@type": "xsd:boolean"
+    },
+    "cim:ShuntCompensator.maximumSections": {
+      "@type": "xsd:integer"
+    },
+    "cim:ShuntCompensator.normalSections": {
+      "@type": "xsd:integer"
+    },
+    "cim:ShuntCompensator.sections": {
+      "@type": "xsd:float"
+    },
+    "cim:ShuntCompensator.aVRDelay": {
+      "@type": "xsd:float"
+    },
+    "cim:ShuntCompensator.nomU": {
+      "@type": "xsd:float"
+    },
+    "cim:ShuntCompensator.phaseConnection": {
+      "@type": "@id"
+    },
+    "cim:ShuntCompensatorInfo.maxPowerLoss": {
+      "@type": "xsd:float"
+    },
+    "cim:ShuntCompensatorInfo.ratedCurrent": {
+      "@type": "xsd:float"
+    },
+    "cim:ShuntCompensatorInfo.ratedReactivePower": {
+      "@type": "xsd:float"
+    },
+    "cim:ShuntCompensatorInfo.ratedVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:ShuntCompensatorPhase.maximumSections": {
+      "@type": "xsd:integer"
+    },
+    "cim:ShuntCompensatorPhase.normalSections": {
+      "@type": "xsd:integer"
+    },
+    "cim:ShuntCompensatorPhase.sections": {
+      "@type": "xsd:float"
+    },
+    "cim:ShuntCompensatorPhase.phase": {
+      "@type": "@id"
+    },
+    "cim:ShutdownCurve.shutdownCost": {
+      "@type": "xsd:float"
+    },
+    "cim:Specimen.ambientTemperatureAtSampling": {
+      "@type": "xsd:float"
+    },
+    "cim:Specimen.humidityAtSampling": {
+      "@type": "xsd:float"
+    },
+    "cim:StartIgnFuelCurve.ignitionFuelType": {
+      "@type": "@id"
+    },
+    "cim:StartMainFuelCurve.mainFuelType": {
+      "@type": "@id"
+    },
+    "cim:StartRampCurve.hotStandbyRamp": {
+      "@type": "xsd:float"
+    },
+    "cim:StartupModel.startupPriority": {
+      "@type": "xsd:integer"
+    },
+    "cim:StartupModel.fixedMaintCost": {
+      "@type": "xsd:float"
+    },
+    "cim:StartupModel.hotStandbyHeat": {
+      "@type": "xsd:float"
+    },
+    "cim:StartupModel.incrementalMaintCost": {
+      "@type": "xsd:float"
+    },
+    "cim:StartupModel.minimumDownTime": {
+      "@type": "xsd:float"
+    },
+    "cim:StartupModel.minimumRunTime": {
+      "@type": "xsd:float"
+    },
+    "cim:StartupModel.riskFactorCost": {
+      "@type": "xsd:float"
+    },
+    "cim:StartupModel.startupCost": {
+      "@type": "xsd:float"
+    },
+    "cim:StartupModel.stbyAuxP": {
+      "@type": "xsd:float"
+    },
+    "cim:StaticVarCompensator.capacitiveRating": {
+      "@type": "xsd:float"
+    },
+    "cim:StaticVarCompensator.inductiveRating": {
+      "@type": "xsd:float"
+    },
+    "cim:StaticVarCompensator.q": {
+      "@type": "xsd:float"
+    },
+    "cim:StaticVarCompensator.slope": {
+      "@type": "xsd:float"
+    },
+    "cim:StaticVarCompensator.sVCControlMode": {
+      "@type": "@id"
+    },
+    "cim:StaticVarCompensator.voltageSetPoint": {
+      "@type": "xsd:float"
+    },
+    "cim:StreetDetail.withinTownLimits": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Streetlight.armLength": {
+      "@type": "xsd:float"
+    },
+    "cim:Streetlight.lightRating": {
+      "@type": "xsd:float"
+    },
+    "cim:StringQuantity.multiplier": {
+      "@type": "@id"
+    },
+    "cim:StringQuantity.unit": {
+      "@type": "@id"
+    },
+    "cim:Structure.removeWeed": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Structure.height": {
+      "@type": "xsd:float"
+    },
+    "cim:Structure.ratedVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:StructureSupport.anchorRodCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:StructureSupport.anchorRodLength": {
+      "@type": "xsd:float"
+    },
+    "cim:StructureSupport.direction": {
+      "@type": "xsd:float"
+    },
+    "cim:StructureSupport.length": {
+      "@type": "xsd:float"
+    },
+    "cim:SvEstVoltage.angleVariance": {
+      "@type": "xsd:float"
+    },
+    "cim:SvEstVoltage.vVariance": {
+      "@type": "xsd:float"
+    },
+    "cim:SvInjection.phase": {
+      "@type": "@id"
+    },
+    "cim:SvInjection.pInjection": {
+      "@type": "xsd:float"
+    },
+    "cim:SvInjection.qInjection": {
+      "@type": "xsd:float"
+    },
+    "cim:SvPowerFlow.p": {
+      "@type": "xsd:float"
+    },
+    "cim:SvPowerFlow.phase": {
+      "@type": "@id"
+    },
+    "cim:SvPowerFlow.q": {
+      "@type": "xsd:float"
+    },
+    "cim:SvShuntCompensatorSections.sections": {
+      "@type": "xsd:float"
+    },
+    "cim:SvShuntCompensatorSections.phase": {
+      "@type": "@id"
+    },
+    "cim:SvStatus.inService": {
+      "@type": "xsd:boolean"
+    },
+    "cim:SvStatus.phase": {
+      "@type": "@id"
+    },
+    "cim:SvSwitch.phase": {
+      "@type": "@id"
+    },
+    "cim:SvTapStep.position": {
+      "@type": "xsd:float"
+    },
+    "cim:SvVoltage.angle": {
+      "@type": "xsd:float"
+    },
+    "cim:SvVoltage.phase": {
+      "@type": "@id"
+    },
+    "cim:SvVoltage.v": {
+      "@type": "xsd:float"
+    },
+    "cim:Switch.normalOpen": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Switch.open": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Switch.retained": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Switch.ratedCurrent": {
+      "@type": "xsd:float"
+    },
+    "cim:SwitchInfo.isSinglePhase": {
+      "@type": "xsd:boolean"
+    },
+    "cim:SwitchInfo.isUnganged": {
+      "@type": "xsd:boolean"
+    },
+    "cim:SwitchInfo.breakingCapacity": {
+      "@type": "xsd:float"
+    },
+    "cim:SwitchInfo.lowPressureAlarm": {
+      "@type": "xsd:float"
+    },
+    "cim:SwitchInfo.lowPressureLockOut": {
+      "@type": "xsd:float"
+    },
+    "cim:SwitchInfo.oilVolumePerTank": {
+      "@type": "xsd:float"
+    },
+    "cim:SwitchInfo.ratedCurrent": {
+      "@type": "xsd:float"
+    },
+    "cim:SwitchInfo.ratedFrequency": {
+      "@type": "xsd:float"
+    },
+    "cim:SwitchInfo.ratedImpulseWithstandVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:SwitchInfo.ratedInterruptingTime": {
+      "@type": "xsd:float"
+    },
+    "cim:SwitchInfo.ratedVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:SwitchOperationSummary.lifetimeFaultOperations": {
+      "@type": "xsd:integer"
+    },
+    "cim:SwitchOperationSummary.lifetimeMotorStarts": {
+      "@type": "xsd:integer"
+    },
+    "cim:SwitchOperationSummary.lifetimeTotalOperations": {
+      "@type": "xsd:integer"
+    },
+    "cim:SwitchPhase.closed": {
+      "@type": "xsd:boolean"
+    },
+    "cim:SwitchPhase.normalOpen": {
+      "@type": "xsd:boolean"
+    },
+    "cim:SwitchPhase.phaseSide1": {
+      "@type": "@id"
+    },
+    "cim:SwitchPhase.phaseSide2": {
+      "@type": "@id"
+    },
+    "cim:SwitchPhase.ratedCurrent": {
+      "@type": "xsd:float"
+    },
+    "cim:SynchronousMachine.ikk": {
+      "@type": "xsd:float"
+    },
+    "cim:SynchronousMachine.maxQ": {
+      "@type": "xsd:float"
+    },
+    "cim:SynchronousMachine.minQ": {
+      "@type": "xsd:float"
+    },
+    "cim:SynchronousMachine.operatingMode": {
+      "@type": "@id"
+    },
+    "cim:SynchronousMachine.type": {
+      "@type": "@id"
+    },
+    "cim:TapChanger.controlEnabled": {
+      "@type": "xsd:boolean"
+    },
+    "cim:TapChanger.highStep": {
+      "@type": "xsd:integer"
+    },
+    "cim:TapChanger.lowStep": {
+      "@type": "xsd:integer"
+    },
+    "cim:TapChanger.ltcFlag": {
+      "@type": "xsd:boolean"
+    },
+    "cim:TapChanger.neutralStep": {
+      "@type": "xsd:integer"
+    },
+    "cim:TapChanger.normalStep": {
+      "@type": "xsd:integer"
+    },
+    "cim:TapChanger.step": {
+      "@type": "xsd:float"
+    },
+    "cim:TapChanger.initialDelay": {
+      "@type": "xsd:float"
+    },
+    "cim:TapChanger.neutralU": {
+      "@type": "xsd:float"
+    },
+    "cim:TapChanger.subsequentDelay": {
+      "@type": "xsd:float"
+    },
+    "cim:TapChangerControl.lineDropCompensation": {
+      "@type": "xsd:boolean"
+    },
+    "cim:TapChangerControl.limitVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:TapChangerControl.lineDropR": {
+      "@type": "xsd:float"
+    },
+    "cim:TapChangerControl.lineDropX": {
+      "@type": "xsd:float"
+    },
+    "cim:TapChangerControl.reverseLineDropR": {
+      "@type": "xsd:float"
+    },
+    "cim:TapChangerControl.reverseLineDropX": {
+      "@type": "xsd:float"
+    },
+    "cim:TapChangerInfo.ctRatio": {
+      "@type": "xsd:float"
+    },
+    "cim:TapChangerInfo.ptRatio": {
+      "@type": "xsd:float"
+    },
+    "cim:TapChangerInfo.ctRating": {
+      "@type": "xsd:float"
+    },
+    "cim:TapChangerTablePoint.ratio": {
+      "@type": "xsd:float"
+    },
+    "cim:TapChangerTablePoint.step": {
+      "@type": "xsd:integer"
+    },
+    "cim:TapChangerTablePoint.b": {
+      "@type": "xsd:float"
+    },
+    "cim:TapChangerTablePoint.g": {
+      "@type": "xsd:float"
+    },
+    "cim:TapChangerTablePoint.r": {
+      "@type": "xsd:float"
+    },
+    "cim:TapChangerTablePoint.x": {
+      "@type": "xsd:float"
+    },
+    "cim:TapeShieldCableInfo.tapeLap": {
+      "@type": "xsd:float"
+    },
+    "cim:TapeShieldCableInfo.tapeThickness": {
+      "@type": "xsd:float"
+    },
+    "cim:TargetLevelSchedule.highLevelLimit": {
+      "@type": "xsd:float"
+    },
+    "cim:TargetLevelSchedule.lowLevelLimit": {
+      "@type": "xsd:float"
+    },
+    "cim:ThermalGeneratingUnit.oMCost": {
+      "@type": "xsd:float"
+    },
+    "cim:ThermostatController.baseSetpoint": {
+      "@type": "xsd:float"
+    },
+    "cim:ThermostatController.priceCap": {
+      "@type": "xsd:float"
+    },
+    "cim:ThermostatController.rangeHigh": {
+      "@type": "xsd:float"
+    },
+    "cim:ThermostatController.rangeLow": {
+      "@type": "xsd:float"
+    },
+    "cim:TimePoint.sequenceNumber": {
+      "@type": "xsd:integer"
+    },
+    "cim:TimePoint.relativeTimeInterval": {
+      "@type": "xsd:float"
+    },
+    "cim:TimeSchedule.disabled": {
+      "@type": "xsd:boolean"
+    },
+    "cim:TimeSchedule.offset": {
+      "@type": "xsd:float"
+    },
+    "cim:TimeSchedule.recurrencePeriod": {
+      "@type": "xsd:float"
+    },
+    "cim:TopologicalNode.pInjection": {
+      "@type": "xsd:float"
+    },
+    "cim:TopologicalNode.qInjection": {
+      "@type": "xsd:float"
+    },
+    "cim:Tornado.width": {
+      "@type": "xsd:float"
+    },
+    "cim:TransformerCoreAdmittance.b": {
+      "@type": "xsd:float"
+    },
+    "cim:TransformerCoreAdmittance.b0": {
+      "@type": "xsd:float"
+    },
+    "cim:TransformerCoreAdmittance.g": {
+      "@type": "xsd:float"
+    },
+    "cim:TransformerCoreAdmittance.g0": {
+      "@type": "xsd:float"
+    },
+    "cim:TransformerEnd.endNumber": {
+      "@type": "xsd:integer"
+    },
+    "cim:TransformerEnd.grounded": {
+      "@type": "xsd:boolean"
+    },
+    "cim:TransformerEnd.rground": {
+      "@type": "xsd:float"
+    },
+    "cim:TransformerEnd.xground": {
+      "@type": "xsd:float"
+    },
+    "cim:TransformerEndInfo.endNumber": {
+      "@type": "xsd:integer"
+    },
+    "cim:TransformerEndInfo.phaseAngleClock": {
+      "@type": "xsd:integer"
+    },
+    "cim:TransformerEndInfo.connectionKind": {
+      "@type": "@id"
+    },
+    "cim:TransformerEndInfo.emergencyS": {
+      "@type": "xsd:float"
+    },
+    "cim:TransformerEndInfo.insulationU": {
+      "@type": "xsd:float"
+    },
+    "cim:TransformerEndInfo.r": {
+      "@type": "xsd:float"
+    },
+    "cim:TransformerEndInfo.ratedS": {
+      "@type": "xsd:float"
+    },
+    "cim:TransformerEndInfo.ratedU": {
+      "@type": "xsd:float"
+    },
+    "cim:TransformerEndInfo.shortTermS": {
+      "@type": "xsd:float"
+    },
+    "cim:TransformerMeshImpedance.r": {
+      "@type": "xsd:float"
+    },
+    "cim:TransformerMeshImpedance.r0": {
+      "@type": "xsd:float"
+    },
+    "cim:TransformerMeshImpedance.x": {
+      "@type": "xsd:float"
+    },
+    "cim:TransformerMeshImpedance.x0": {
+      "@type": "xsd:float"
+    },
+    "cim:TransformerStarImpedance.r": {
+      "@type": "xsd:float"
+    },
+    "cim:TransformerStarImpedance.r0": {
+      "@type": "xsd:float"
+    },
+    "cim:TransformerStarImpedance.x": {
+      "@type": "xsd:float"
+    },
+    "cim:TransformerStarImpedance.x0": {
+      "@type": "xsd:float"
+    },
+    "cim:TransformerTankEnd.phases": {
+      "@type": "@id"
+    },
+    "cim:TransformerTest.basePower": {
+      "@type": "xsd:float"
+    },
+    "cim:TransformerTest.temperature": {
+      "@type": "xsd:float"
+    },
+    "cim:TropicalCycloneAustralia.category": {
+      "@type": "xsd:integer"
+    },
+    "cim:TroubleTicket.multiplePremises": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Tsunami.intensity": {
+      "@type": "xsd:integer"
+    },
+    "cim:Tsunami.magnitude": {
+      "@type": "xsd:float"
+    },
+    "cim:UnderfrequencyTripCurveData.f": {
+      "@type": "xsd:float"
+    },
+    "cim:UnderfrequencyTripCurveData.t": {
+      "@type": "xsd:float"
+    },
+    "cim:UndervoltageTripCurveData.t": {
+      "@type": "xsd:float"
+    },
+    "cim:UndervoltageTripCurveData.v": {
+      "@type": "xsd:float"
+    },
+    "cim:UsagePoint.checkBilling": {
+      "@type": "xsd:boolean"
+    },
+    "cim:UsagePoint.grounded": {
+      "@type": "xsd:boolean"
+    },
+    "cim:UsagePoint.isSdp": {
+      "@type": "xsd:boolean"
+    },
+    "cim:UsagePoint.isVirtual": {
+      "@type": "xsd:boolean"
+    },
+    "cim:UsagePoint.minimalUsageExpected": {
+      "@type": "xsd:boolean"
+    },
+    "cim:UsagePoint.estimatedLoad": {
+      "@type": "xsd:float"
+    },
+    "cim:UsagePoint.nominalServiceVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:UsagePoint.phaseCode": {
+      "@type": "@id"
+    },
+    "cim:UsagePoint.ratedCurrent": {
+      "@type": "xsd:float"
+    },
+    "cim:UsagePoint.ratedPower": {
+      "@type": "xsd:float"
+    },
+    "cim:UserAttribute.sequenceNumber": {
+      "@type": "xsd:integer"
+    },
+    "cim:ValueToAlias.value": {
+      "@type": "xsd:integer"
+    },
+    "cim:Version.major": {
+      "@type": "xsd:integer"
+    },
+    "cim:Version.minor": {
+      "@type": "xsd:integer"
+    },
+    "cim:Version.revision": {
+      "@type": "xsd:integer"
+    },
+    "cim:VolcanicAshCloud.density": {
+      "@type": "xsd:float"
+    },
+    "cim:VolcanicAshCloud.particleSize": {
+      "@type": "xsd:float"
+    },
+    "cim:VoltVarCurveData.q": {
+      "@type": "xsd:float"
+    },
+    "cim:VoltVarCurveData.v": {
+      "@type": "xsd:float"
+    },
+    "cim:VoltWattCurveData.p": {
+      "@type": "xsd:float"
+    },
+    "cim:VoltWattCurveData.v": {
+      "@type": "xsd:float"
+    },
+    "cim:VoltageLevel.highVoltageLimit": {
+      "@type": "xsd:float"
+    },
+    "cim:VoltageLevel.lowVoltageLimit": {
+      "@type": "xsd:float"
+    },
+    "cim:VoltageLimit.normalValue": {
+      "@type": "xsd:float"
+    },
+    "cim:VoltageLimit.value": {
+      "@type": "xsd:float"
+    },
+    "cim:WattVarCurveData.p": {
+      "@type": "xsd:float"
+    },
+    "cim:WattVarCurveData.q": {
+      "@type": "xsd:float"
+    },
+    "cim:WindGeneratingUnit.windGenUnitType": {
+      "@type": "@id"
+    },
+    "cim:WireInfo.coreStrandCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:WireInfo.insulated": {
+      "@type": "xsd:boolean"
+    },
+    "cim:WireInfo.strandCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:WireInfo.coreRadius": {
+      "@type": "xsd:float"
+    },
+    "cim:WireInfo.gmr": {
+      "@type": "xsd:float"
+    },
+    "cim:WireInfo.insulationThickness": {
+      "@type": "xsd:float"
+    },
+    "cim:WireInfo.rAC25": {
+      "@type": "xsd:float"
+    },
+    "cim:WireInfo.rAC50": {
+      "@type": "xsd:float"
+    },
+    "cim:WireInfo.rAC75": {
+      "@type": "xsd:float"
+    },
+    "cim:WireInfo.radius": {
+      "@type": "xsd:float"
+    },
+    "cim:WireInfo.ratedCurrent": {
+      "@type": "xsd:float"
+    },
+    "cim:WireInfo.rDC20": {
+      "@type": "xsd:float"
+    },
+    "cim:WirePhaseInfo.sequenceNumber": {
+      "@type": "xsd:integer"
+    },
+    "cim:WirePhaseInfo.phaseInfo": {
+      "@type": "@id"
+    },
+    "cim:WirePosition.sequenceNumber": {
+      "@type": "xsd:integer"
+    },
+    "cim:WirePosition.xCoord": {
+      "@type": "xsd:float"
+    },
+    "cim:WirePosition.yCoord": {
+      "@type": "xsd:float"
+    },
+    "cim:WireSpacingInfo.isCable": {
+      "@type": "xsd:boolean"
+    },
+    "cim:WireSpacingInfo.phaseWireCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:WireSpacingInfo.phaseWireSpacing": {
+      "@type": "xsd:float"
+    }
+  },
+  "@id": "https://pnnl-cim-tools.github.io/CIM-Profiles/rc4_2021/0.2.0/context.jsonld",
+  "owl:versionInfo": "0.2.0"
+}

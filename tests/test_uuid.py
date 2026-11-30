@@ -4,7 +4,8 @@ import re
 import unittest
 from uuid import NAMESPACE_URL, UUID, uuid5
 
-import cimprofiles.cim17.cimhub_2023 as cim
+from fixture_profiles.cim17 import test_a as cim
+
 from cimprofiles.env_vars import get_model_authority, get_model_name
 from cimprofiles.identity import model_authority_namespace, read_identifier
 
@@ -210,8 +211,9 @@ class TestModelAuthorityUUID(unittest.TestCase):
                          uuid5(namespace, 'feeder_1+Feeder++f1+'))
         self.assertEqual(self._feeder_uuid(authority, 'feeder_1', mRID='FDR_1'),
                          uuid5(namespace, 'feeder_1+Feeder+FDR_1++'))
+        # mRID route: the name is not part of the seed
         self.assertEqual(self._feeder_uuid(authority, 'feeder_1', mRID='FDR_1', name='f1'),
-                         uuid5(namespace, 'feeder_1+Feeder+FDR_1+f1+'))
+                         uuid5(namespace, 'feeder_1+Feeder+FDR_1++'))
 
     def test_namespace_is_the_model_authority_identifier(self):
         # cim-graph writes uuid5(NAMESPACE_URL, authority) as the cim:ModelAuthority identifier
@@ -241,6 +243,16 @@ class TestModelAuthorityUUID(unittest.TestCase):
                            'http://utility.example.com/model#_LINE_650_632', ' LINE_650_632 '):
             self.assertEqual(cim.ACLineSegment(identifier=identifier).identifier, expected,
                              identifier)
+
+    def test_mrid_is_seeded_verbatim(self):
+        # CIMHub R10: '#' in an mRID is not an rdf:about fragment (IEEE8500 line codes)
+        self.assertNotEqual(cim.ConnectivityNode(mRID='lc_1p_#2acsr_#2n').identifier,
+                            cim.ConnectivityNode(mRID='lc_1p_#2arv_#2n').identifier)
+        self.assertNotEqual(cim.ACLineSegment(mRID='_LINE_1').identifier,
+                            cim.ACLineSegment(mRID='LINE_1').identifier)
+        # the uri route still strips the serialization: rdf:ID="_LINE_1" is mRID LINE_1
+        self.assertEqual(cim.ACLineSegment(identifier='_LINE_1').identifier,
+                         cim.ACLineSegment(mRID='LINE_1').identifier)
 
     def test_non_uuid_identifier_is_the_mrid(self):
         # Identity.identifier is a UUID; a non-UUID rdf:ID stands in for the mRID. It used to
@@ -307,11 +319,23 @@ class TestModelAuthorityUUID(unittest.TestCase):
 
 
     def test_renamed_object_gets_a_new_uuid(self):
-        # Built objects are the same object only with the same authority, model and name
+        # Name route (no mRID): the same object only with the same authority, model and name
         self.assertEqual(cim.ConnectivityNode(name='bus 300').identifier,
                          cim.ConnectivityNode(name='bus 300').identifier)
         self.assertNotEqual(cim.ConnectivityNode(name='bus 300').identifier,
                             cim.ConnectivityNode(name='bus 301').identifier)
+
+    def test_renamed_object_with_mrid_keeps_its_uuid(self):
+        # mRID route: the mRID is the key, so a rename is the same object
+        self.assertEqual(cim.ConnectivityNode(mRID='bus_300', name='bus 300').identifier,
+                         cim.ConnectivityNode(mRID='bus_300', name='Main St 300').identifier)
+        self.assertEqual(cim.ConnectivityNode(mRID='bus_300', name='bus 300').identifier,
+                         cim.ConnectivityNode(mRID='bus_300').identifier)
+
+    def test_non_uuid_identifier_ignores_name(self):
+        # A non-UUID rdf:ID stands in for the mRID, so it takes the mRID route too
+        self.assertEqual(cim.ACLineSegment(identifier='LINE_1', name='650632').identifier,
+                         cim.ACLineSegment(mRID='LINE_1').identifier)
 
     def test_uuid_identifier_ignores_name(self):
         # Read from a file, the identifier is the UUID whatever the object's name

@@ -1,0 +1,295 @@
+{
+  "@context": {
+    "cim": "http://cim.ucaiug.io/cim101/draft#",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "md": "http://iec.ch/TC57/61970-552/ModelDescription/1#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "dct:conformsTo": {
+      "@type": "@id"
+    },
+    "dct:issued": {
+      "@type": "xsd:dateTime"
+    },
+    "dct:references": {
+      "@type": "@id"
+    },
+    "dct:requires": {
+      "@type": "@id"
+    },
+    "dct:replaces": {
+      "@type": "@id"
+    },
+    "dcat:isVersionOf": {
+      "@type": "@id"
+    },
+    "dcat:startDate": {
+      "@type": "xsd:dateTimeStamp"
+    },
+    "dcat:endDate": {
+      "@type": "xsd:dateTimeStamp"
+    },
+    "prov:atLocation": {
+      "@type": "@id"
+    },
+    "prov:generatedAtTime": {
+      "@type": "xsd:dateTime"
+    },
+    "prov:invalidatedAtTime": {
+      "@type": "xsd:dateTime"
+    },
+    "cim:Anchor.OverheadStructure": {
+      "@type": "@id"
+    },
+    "cim:Anchor.anchorKind": {
+      "@type": "@id"
+    },
+    "cim:Anchor.anchorRodCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:Anchor.anchorRodLength": {
+      "@type": "xsd:float"
+    },
+    "cim:Asset.AssetContainer": {
+      "@type": "@id"
+    },
+    "cim:Asset.retiredReason": {
+      "@type": "@id"
+    },
+    "cim:AssetOwner.Ownerships": {
+      "@type": "@id"
+    },
+    "cim:Brace.OverheadStructure": {
+      "@type": "@id"
+    },
+    "cim:BusSegment.retained": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Bushing.FixedContact": {
+      "@type": "@id"
+    },
+    "cim:Bushing.MovingContact": {
+      "@type": "@id"
+    },
+    "cim:Bushing.Terminal": {
+      "@type": "@id"
+    },
+    "cim:CathodicSystem.OverheadStructure": {
+      "@type": "@id"
+    },
+    "cim:CathodicSystem.numberOfAnodes": {
+      "@type": "xsd:integer"
+    },
+    "cim:DuctBank.circuitCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:FACTSDevice.kind": {
+      "@type": "@id"
+    },
+    "cim:Guy.OverheadStructure": {
+      "@type": "@id"
+    },
+    "cim:Guy.angle": {
+      "@type": "xsd:float"
+    },
+    "cim:Guy.attachmentHeight": {
+      "@type": "xsd:float"
+    },
+    "cim:Guy.strandCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:Guy.tension": {
+      "@type": "xsd:float"
+    },
+    "cim:Insulator.OverheadStructure": {
+      "@type": "@id"
+    },
+    "cim:Insulator.numberOfBells": {
+      "@type": "xsd:integer"
+    },
+    "cim:InterrupterUnit.OperatingMechanism": {
+      "@type": "@id"
+    },
+    "cim:Joint.configurationKind": {
+      "@type": "@id"
+    },
+    "cim:Joint.fillKind": {
+      "@type": "@id"
+    },
+    "cim:LineAssetContainer.circuitCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:MarineStructure.hasTemperatureMeasurement": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Ownership.Asset": {
+      "@type": "@id"
+    },
+    "cim:Ownership.AssetOwner": {
+      "@type": "@id"
+    },
+    "cim:Ownership.share": {
+      "@type": "xsd:float"
+    },
+    "cim:Pole.baseKind": {
+      "@type": "@id"
+    },
+    "cim:Pole.breastBlock": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Pole.diameter": {
+      "@type": "xsd:float"
+    },
+    "cim:Pole.length": {
+      "@type": "xsd:float"
+    },
+    "cim:Pole.preservativeKind": {
+      "@type": "@id"
+    },
+    "cim:Pole.treatedDateTime": {
+      "@type": "xsd:dateTime"
+    },
+    "cim:Pole.treatmentKind": {
+      "@type": "@id"
+    },
+    "cim:Seal.AssetContainer": {
+      "@type": "@id"
+    },
+    "cim:Seal.appliedDateTime": {
+      "@type": "xsd:dateTime"
+    },
+    "cim:Seal.condition": {
+      "@type": "@id"
+    },
+    "cim:Seal.kind": {
+      "@type": "@id"
+    },
+    "cim:Span.FromStructure": {
+      "@type": "@id"
+    },
+    "cim:Span.LineAssetContainer": {
+      "@type": "@id"
+    },
+    "cim:Span.ToStructure": {
+      "@type": "@id"
+    },
+    "cim:Span.circuitCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:Span.length": {
+      "@type": "xsd:float"
+    },
+    "cim:Span.markerBallCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:Span.phaseWireCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:Span.requiredClearance": {
+      "@type": "xsd:float"
+    },
+    "cim:Span.shieldWireCount": {
+      "@type": "xsd:integer"
+    },
+    "cim:Specimen.ambientTemperatureAtSampling": {
+      "@type": "xsd:float"
+    },
+    "cim:Specimen.humidityAtSampling": {
+      "@type": "xsd:float"
+    },
+    "cim:Specimen.specimenSampleDateTime": {
+      "@type": "xsd:dateTime"
+    },
+    "cim:Specimen.specimenToLabDateTime": {
+      "@type": "xsd:dateTime"
+    },
+    "cim:Streetlight.Pole": {
+      "@type": "@id"
+    },
+    "cim:Streetlight.armLength": {
+      "@type": "xsd:float"
+    },
+    "cim:Streetlight.lampKind": {
+      "@type": "@id"
+    },
+    "cim:Streetlight.lightRating": {
+      "@type": "xsd:float"
+    },
+    "cim:Structure.fumigantAppliedDate": {
+      "@type": "xsd:date"
+    },
+    "cim:Structure.height": {
+      "@type": "xsd:float"
+    },
+    "cim:Structure.materialKind": {
+      "@type": "@id"
+    },
+    "cim:Structure.ratedVoltage": {
+      "@type": "xsd:float"
+    },
+    "cim:Structure.removeWeed": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Structure.weedRemovedDate": {
+      "@type": "xsd:date"
+    },
+    "cim:Tool.lastCalibrationDate": {
+      "@type": "xsd:date"
+    },
+    "cim:UndergroundStructure.hasVentilation": {
+      "@type": "xsd:boolean"
+    },
+    "cim:UndergroundStructure.kind": {
+      "@type": "@id"
+    },
+    "cim:UndergroundStructure.sealingWarrantyExpiresDate": {
+      "@type": "xsd:date"
+    },
+    "cim:Vehicle.odometerReadDateTime": {
+      "@type": "xsd:dateTime"
+    },
+    "cim:Vehicle.odometerReading": {
+      "@type": "xsd:float"
+    },
+    "cim:Vehicle.usageKind": {
+      "@type": "@id"
+    },
+    "cim:Warranty.Asset": {
+      "@type": "@id"
+    },
+    "cim:Warranty.guaranteeDate": {
+      "@type": "xsd:dateTime"
+    },
+    "cim:Warranty.isInherited": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Warranty.isPassOn": {
+      "@type": "xsd:boolean"
+    },
+    "cim:Warranty.warrantyEndDateTime": {
+      "@type": "xsd:dateTime"
+    },
+    "cim:Weight.Asset": {
+      "@type": "@id"
+    },
+    "cim:Weight.AssetSpecification": {
+      "@type": "@id"
+    },
+    "cim:Weight.kind": {
+      "@type": "@id"
+    },
+    "cim:Weight.maxWeight": {
+      "@type": "xsd:float"
+    },
+    "cim:Weight.minWeight": {
+      "@type": "xsd:float"
+    },
+    "cim:Weight.weight": {
+      "@type": "xsd:float"
+    }
+  },
+  "@id": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/asset/0.2.0/context.jsonld",
+  "owl:versionInfo": "0.2.0"
+}

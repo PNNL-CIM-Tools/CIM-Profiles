@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "cim": "http://cim.ucaiug.io/cim101/draft#",
+    "adms": "http://www.w3.org/ns/adms#",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "eumd": "https://cim4.eu/ns/Metadata-European#",
+    "gad": "http://gridappsd.org/CIM/extension#",
+    "md": "http://iec.ch/TC57/61970-552/ModelDescription/1#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dct": "http://purl.org/dc/terms/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "unit": "http://qudt.org/vocab/unit/"
+  },
+  "@graph": [
+    {
+      "@id": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/metadata/0.2.0/units-si.jsonld",
+      "@type": "owl:Ontology",
+      "owl:versionIRI": {
+        "@id": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/metadata/0.2.0/units-si.jsonld"
+      },
+      "dct:title": "cim18v17.metadata 0.2.0 JSON-LD units: si"
+    }
+  ]
+}

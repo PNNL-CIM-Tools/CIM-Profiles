@@ -8,17 +8,20 @@ class CIM_PROFILE(Enum):
     CIM16V33 = 'cim16v33'
     CIM17V40 = 'cim17v40'
     CIM18GMDM = 'cim18gmdm'
+    CIM18V17 = 'cim18v17'
 
 
 # Short profile names, as used by CIMG_CIM_PROFILE and cimgraph.data_profile -> package
 PROFILE_PACKAGES = {
     'cim16v33': 'cimprofiles.cim16.cim16v33',
+    'cgmes_2_4_0': 'cimprofiles.cim16.cgmes_2_4_0',
     'cgmes_3_0_0': 'cimprofiles.cim17.cgmes_3_0_0',
     'cim17v40': 'cimprofiles.cim17.cim17v40',
     'cimhub_2023': 'cimprofiles.cim17.cimhub_2023',
     'rc4_2021': 'cimprofiles.cim17.gridappsd_rc4_2021',
     'cim18gad': 'cimprofiles.cim18.cim18gad',
     'cim18gmdm': 'cimprofiles.cim18.cim18gmdm',
+    'cim18v17': 'cimprofiles.cim18.cim18v17',
     'cimhub_2026': 'cimprofiles.cim18.cimhub_2026',
 }
 
@@ -34,3 +37,15 @@ def profile_module(name: str) -> str:
         raise ValueError(f'Unknown CIM profile {name!r}; known profiles: '
                          f'{", ".join(PROFILE_PACKAGES)}')
     return PROFILE_PACKAGES[short_name] + dot + sub_profile
+
+
+def profile_name(package: str) -> str:
+    """
+    The short name of a profile package or of a part package inside one, the inverse of
+    profile_module: 'cimprofiles.cim17.cimhub_2023' -> 'cimhub_2023',
+    'cimprofiles.cim18.cim18v17.connectivity_unbalanced' -> 'cim18v17.connectivity_unbalanced'.
+    """
+    for short_name, profile_package in PROFILE_PACKAGES.items():
+        if package == profile_package or package.startswith(profile_package + '.'):
+            return short_name + package.removeprefix(profile_package)
+    raise KeyError(f'{package!r} is not in a known profile package')

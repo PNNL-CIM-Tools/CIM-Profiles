@@ -1,0 +1,378 @@
+{
+  "cgmes_2_4_0": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cgmes_2_4_0/0.2.0/context.jsonld",
+    "default": "cgmes",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cgmes_2_4_0/0.2.0/units-si.jsonld"
+      ],
+      "cgmes": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cgmes_2_4_0/0.2.0/units-cgmes.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cgmes_3_0_0": {
+    "context": "https://raw.githack.com/Sveino/Inst4CIM-KG/develop/rdf-improved/cim-context-old.jsonld",
+    "default": "cgmes",
+    "conventions": {
+      "cgmes": [
+        "http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/3.0",
+        "http://iec.ch/TC57/ns/CIM/EquipmentBoundary-EU/3.0",
+        "http://iec.ch/TC57/ns/CIM/Operation-EU/3.0",
+        "http://iec.ch/TC57/ns/CIM/ShortCircuit-EU/3.0",
+        "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/3.0",
+        "http://iec.ch/TC57/ns/CIM/StateVariables-EU/3.0",
+        "http://iec.ch/TC57/ns/CIM/Topology-EU/3.0",
+        "http://iec.ch/TC57/ns/CIM/GeographicalLocation-EU/3.0",
+        "http://iec.ch/TC57/ns/CIM/DiagramLayout-EU/3.0"
+      ]
+    }
+  },
+  "cim16v33": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim16v33/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim16v33/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim17v40": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim17v40/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim17v40/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18gmdm": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18gmdm/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18gmdm/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.asset": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/asset/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/asset/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.asset_deployment": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/asset_deployment/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/asset_deployment/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.asset_info": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/asset_info/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/asset_info/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.boundary": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/boundary/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/boundary/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.connectivity_unbalanced": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/connectivity_unbalanced/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/connectivity_unbalanced/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.construction": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/construction/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/construction/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.electrical_balanced": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/electrical_balanced/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/electrical_balanced/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.electrical_unbalanced": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/electrical_unbalanced/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/electrical_unbalanced/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.facts": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/facts/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/facts/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.function_block_control": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/function_block_control/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/function_block_control/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.generation": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/generation/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/generation/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.hvdc": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/hvdc/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/hvdc/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.load_area": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/load_area/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/load_area/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.location": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/location/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/location/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.measurement": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/measurement/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/measurement/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.metadata": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/metadata/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/metadata/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.names": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/names/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/names/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.nc_schedule": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/nc_schedule/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/nc_schedule/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.operational_limit": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/operational_limit/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/operational_limit/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.protection": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/protection/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/protection/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.regulating_control": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/regulating_control/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/regulating_control/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.short_circuit": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/short_circuit/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/short_circuit/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.simulation_result": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/simulation_result/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/simulation_result/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.state_variable": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/state_variable/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/state_variable/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.steady_state_hypothesis": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/steady_state_hypothesis/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/steady_state_hypothesis/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.substation": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/substation/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/substation/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cim18v17.topology": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/topology/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cim18v17/topology/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cimhub_2023": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cimhub_2023/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cimhub_2023/0.2.0/units-si.jsonld"
+      ],
+      "distribution": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cimhub_2023/0.2.0/units-distribution.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "cimhub_2026": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/cimhub_2026/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cimhub_2026/0.2.0/units-si.jsonld"
+      ],
+      "distribution": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/cimhub_2026/0.2.0/units-distribution.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  },
+  "rc4_2021": {
+    "context": "https://pnnl-cim-tools.github.io/CIM-Profiles/rc4_2021/0.2.0/context.jsonld",
+    "default": "si",
+    "conventions": {
+      "si": [
+        "https://pnnl-cim-tools.github.io/CIM-Profiles/rc4_2021/0.2.0/units-si.jsonld"
+      ]
+    },
+    "version": "0.2.0"
+  }
+}
