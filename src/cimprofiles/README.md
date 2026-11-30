@@ -174,22 +174,6 @@ through the comma-spec.
 | HVDC and FACTS | `facts`, `hvdc` |
 | Operations | `short_circuit`, `state_variable`, `operational_limit`, `topology`, `load_area`, `protection` |
 
-Two smaller merges of the same parts serve one kind of grid each (CIMHub's OpenDSS and
-PSS/E RAW converters):
-
-| Profile | Classes | Leaves out |
-|---|---|---|
-| `cim18v17_distribution` | 519 | `function_block_control`, `facts`, `hvdc`, `load_area` |
-| `cim18v17_transmission` | 471 | `electrical_unbalanced`, `asset`, `asset_info`, `asset_deployment`, `construction` |
-
-Both keep `connectivity_unbalanced`, the only part with `ConnectivityNode`, `Line` and
-`BusbarSection`. Their classes are distinct from `cim18v17`'s, so code that checks
-`isinstance(obj, cimprofiles.cim18.cim18v17.X)` must import the profile it loaded. Their JSON-LD
-conventions are `si` (default) plus `distribution` (kW, line constants in ohm/km and uS/km,
-wire sizes in mm) or `transmission` (MW and kV as in the CGMES vocabularies, line lengths and
-constants per km). `MicroS-PER-KiloM` and `MilliH-PER-KiloM` follow the QUDT naming pattern but
-are not defined by QUDT.
-
 ---
 
 ## Loading split exports
@@ -324,8 +308,6 @@ parts, so re-run the build after regenerating any part.
 | `cgmes_3_0_0` | 242 classes from 9 sub-profiles (EQ+EQBD+OP+SC+SSH+SV+TP+GL+DL) |
 | `cgmes_2_4_0` | 198 classes from 6 sub-profiles (EQ+OP+SC+SSH+SV+TP) |
 | `cim18v17` | 801 classes from 21 sub-profiles |
-| `cim18v17_distribution` | 519 classes from 17 sub-profiles |
-| `cim18v17_transmission` | 471 classes from 16 sub-profiles |
 
 ---
 

@@ -128,78 +128,6 @@ class Terminal(ACDCTerminal):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.NC)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class ActivePowerLimit(IdentifiedObject):
-    '''
-    Limit on active power flow.
-    '''
-
-    ActivePowerLimitSchedule: list[ActivePowerLimitSchedule] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['NC'],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'ActivePowerLimitSchedule.ActivePowerLimit',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': False,
-        })
-    '''
-    Active power limit schedule associated with an active power limit.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'OperationalLimits'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.NC)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class ApparentPowerLimit(IdentifiedObject):
-    '''
-    Apparent power limit.
-    '''
-
-    ApparentPowerLimitSchedule: list[ApparentPowerLimitSchedule] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['NC'],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'ApparentPowerLimitSchedule.ApparentPowerLimit',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': False,
-        })
-    '''
-    Apparent power limit schedule associated with an apparent power limit.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'OperationalLimits'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.Concrete)
 @stereotype(CIMStereotype.NC)
 @dataclass(repr=False, eq=False)
@@ -471,7 +399,7 @@ class AssessedElement(IdentifiedObject):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -485,7 +413,7 @@ class AssessedElement(IdentifiedObject):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -1004,7 +932,7 @@ class BaseTimeSeries(IdentifiedObject):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -1018,7 +946,7 @@ class BaseTimeSeries(IdentifiedObject):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -1984,21 +1912,6 @@ class GenericEnablingSchedule(BaseIrregularTimeSeries):
     Contingency with remedial action which has enabling schedules.
     '''
     
-    CrossBorderRelevance: Optional[CrossBorderRelevance] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['NC'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'CrossBorderRelevance.GenericEnablingSchedule',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Cross border relevant that has enabling schedules.
-    '''
-    
     FunctionBlock: Optional[FunctionBlock] = field(
         default=None,
         metadata={
@@ -2027,21 +1940,6 @@ class GenericEnablingSchedule(BaseIrregularTimeSeries):
         })
     '''
     Power transfer corridor which has generic enabling schedules.
-    '''
-    
-    RemedialActionDependency: Optional[RemedialActionDependency] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['NC'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'RemedialActionDependency.GenericEnablingSchedule',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Remedial action dependency which has enabling schedules.
     '''
     
     @property
@@ -2550,7 +2448,7 @@ class PowerBidSchedule(BaseIrregularTimeSeries):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -2564,7 +2462,7 @@ class PowerBidSchedule(BaseIrregularTimeSeries):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -2770,7 +2668,7 @@ class PowerSchedule(BaseIrregularTimeSeries):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -2784,7 +2682,7 @@ class PowerSchedule(BaseIrregularTimeSeries):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -3599,6 +3497,41 @@ class TapChangerControlSchedule(BaseIrregularTimeSeries):
     def __maxOccurs__(self):
         return 'unbounded'
     
+@stereotype(CIMStereotype.NC)
+@dataclass(repr=False, eq=False)
+class TapSchedule(BaseIrregularTimeSeries):
+    '''
+    Schedule for tap.
+    '''
+
+    TapScheduleTimePoint: list[TapScheduleTimePoint] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['AggregateOf', 'NC'],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'TapScheduleTimePoint.TapSchedule',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': False,
+        })
+    '''
+    The time point that relates to this tap schedule.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://entsoe.eu/ns/nc#'
+    @property
+    def __package__(self):
+        return 'ExtSchedule'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
 @stereotype(CIMStereotype.OfAggregate)
 @stereotype(CIMStereotype.NC)
 @stereotype(CIMStereotype.Concrete)
@@ -3831,7 +3764,7 @@ class BaseRegularIntervalSchedule(BaseTimeSeries):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -3981,7 +3914,7 @@ class CsConverterRegularSchedule(ACDCConverterRegularSchedule):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -3996,7 +3929,7 @@ class CsConverterRegularSchedule(ACDCConverterRegularSchedule):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -4169,7 +4102,7 @@ class AsynchronousMachineRegularSchedule(BaseRegularIntervalSchedule):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -4603,7 +4536,7 @@ class RegulatingControlRegularSchedule(BaseRegularIntervalSchedule):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -4710,7 +4643,7 @@ class SynchronousMachineRegularSchedule(BaseRegularIntervalSchedule):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -4781,7 +4714,7 @@ class TapRegularSchedule(BaseRegularIntervalSchedule):
         default=None,
         metadata={
         'type': 'Association',
-        'stereotypes': ['ShadowExtension', 'NC', 'gmdm'],
+        'stereotypes': ['ShadowExtension', 'gmdm', 'NC'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'inverse': 'TapChanger.TapRegularSchedule',
@@ -4985,42 +4918,6 @@ class Contingency(IdentifiedObject):
     @property
     def __package__(self):
         return 'Contingency'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.NC)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class CurrentLimit(IdentifiedObject):
-    '''
-    Operational limit on current.
-    '''
-
-    CurrentLimitSchedule: list[CurrentLimitSchedule] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['NC'],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'CurrentLimitSchedule.CurrentLimit',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': False,
-        })
-    '''
-    Current limit schedule associated with a current limit.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'OperationalLimits'
     @property
     def __minOccurs__(self):
         return '0'
@@ -5621,7 +5518,7 @@ class HourPattern(IdentifiedObject):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -5635,7 +5532,7 @@ class HourPattern(IdentifiedObject):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -5688,9 +5585,145 @@ class HourPattern(IdentifiedObject):
     def __maxOccurs__(self):
         return 'unbounded'
     
+@dataclass(repr=False, eq=False)
+class OperationalLimit(IdentifiedObject):
+    '''
+    A value and normal value associated with a specific kind of limit.
+    The sub class value and normalValue attributes vary inversely to the associated
+    OperationalLimitType.acceptableDuration (acceptableDuration for short).
+    If a particular piece of equipment has multiple operational limits of the
+    same kind (apparent power, current, etc.), the limit with the greatest
+    acceptableDuration shall have the smallest limit value and the limit with
+    the smallest acceptableDuration shall have the largest limit value. Note:
+    A large current can only be allowed to flow through a piece of equipment
+    for a short duration without causing damage, but a lesser current can be
+    allowed to flow for a longer duration.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'OperationalLimits'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.NC)
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class InfeedLimit(IdentifiedObject):
+class ActivePowerLimit(OperationalLimit):
+    '''
+    Limit on active power flow.
+    '''
+
+    ActivePowerLimitSchedule: list[ActivePowerLimitSchedule] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['NC'],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'ActivePowerLimitSchedule.ActivePowerLimit',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': False,
+        })
+    '''
+    Active power limit schedule associated with an active power limit.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'OperationalLimits'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.NC)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class ApparentPowerLimit(OperationalLimit):
+    '''
+    Apparent power limit.
+    '''
+
+    ApparentPowerLimitSchedule: list[ApparentPowerLimitSchedule] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['NC'],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'ApparentPowerLimitSchedule.ApparentPowerLimit',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': False,
+        })
+    '''
+    Apparent power limit schedule associated with an apparent power limit.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'OperationalLimits'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.NC)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class CurrentLimit(OperationalLimit):
+    '''
+    Operational limit on current.
+    '''
+
+    CurrentLimitSchedule: list[CurrentLimitSchedule] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['NC'],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'CurrentLimitSchedule.CurrentLimit',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': False,
+        })
+    '''
+    Current limit schedule associated with a current limit.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'OperationalLimits'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class InfeedLimit(OperationalLimit):
     '''
     Infeed limit set constraints fed in to the network by two or more terminals.
     '''
@@ -5776,6 +5809,45 @@ class InfeedLimit(IdentifiedObject):
     @property
     def __package__(self):
         return 'SecurityLimit'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.NC)
+@stereotype(CIMStereotype.Description)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class VoltageLimit(OperationalLimit):
+    '''
+    Operational limit applied to voltage.
+    The use of operational VoltageLimit is preferred instead of limits defined
+    at VoltageLevel. The operational VoltageLimits are used, if present.
+    '''
+
+    VoltageLimitSchedule: list[VoltageLimitSchedule] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['NC'],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'VoltageLimitSchedule.VoltageLimit',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': False,
+        })
+    '''
+    Voltage limit schedule associated with a voltage limit.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'OperationalLimits'
     @property
     def __minOccurs__(self):
         return '0'
@@ -7879,45 +7951,6 @@ class Season(IdentifiedObject):
         return 'unbounded'
     
 @stereotype(CIMStereotype.NC)
-@stereotype(CIMStereotype.Description)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class VoltageLimit(IdentifiedObject):
-    '''
-    Operational limit applied to voltage.
-    The use of operational VoltageLimit is preferred instead of limits defined
-    at VoltageLevel. The operational VoltageLimits are used, if present.
-    '''
-
-    VoltageLimitSchedule: list[VoltageLimitSchedule] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['NC'],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'VoltageLimitSchedule.VoltageLimit',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': False,
-        })
-    '''
-    Voltage limit schedule associated with a voltage limit.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'OperationalLimits'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.NC)
 @dataclass(repr=False, eq=False)
 class ACDCTimePoint(Identity):
     '''
@@ -8028,7 +8061,7 @@ class CsConverterTimePoint(ACDCTimePoint):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -8043,7 +8076,7 @@ class CsConverterTimePoint(ACDCTimePoint):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -8202,7 +8235,7 @@ class VsConverterTimePoint(ACDCTimePoint):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -8216,7 +8249,7 @@ class VsConverterTimePoint(ACDCTimePoint):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -8717,7 +8750,7 @@ class AssessedElementTimePoint(Identity):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -8910,7 +8943,7 @@ class AssessedElementWithContingency(Identity):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -9029,7 +9062,7 @@ class AssessedElementWithRemedialAction(Identity):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -9114,7 +9147,7 @@ class AsynchronousMachineTimePoint(Identity):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -9243,7 +9276,7 @@ class BatteryUnitTimePoint(Identity):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -9608,7 +9641,7 @@ class ContingencyWithRemedialAction(Identity):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -9787,7 +9820,7 @@ class CostVolumePotentialTimePoint(Identity):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -9836,43 +9869,6 @@ class CostVolumePotentialTimePoint(Identity):
     @property
     def __package__(self):
         return 'ExtSchedule'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.NC)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class CrossBorderRelevance(Identity):
-    '''
-    Combination of an assessed element and one or more bidding zone border
-    that are affected by the assessment.
-    '''
-
-    GenericEnablingSchedule: list[GenericEnablingSchedule] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['NC'],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'GenericEnablingSchedule.CrossBorderRelevance',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': False,
-        })
-    '''
-    Enabling schedule which belongs to the cross border relevant.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtAssessedElement'
     @property
     def __minOccurs__(self):
         return '0'
@@ -11138,7 +11134,7 @@ class PowerBidDependency(Identity):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -11720,7 +11716,7 @@ class RegulatingControlTimePoint(Identity):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -11766,55 +11762,6 @@ class RegulatingControlTimePoint(Identity):
     @property
     def __package__(self):
         return 'ExtSchedule'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.NC)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class RemedialActionDependency(Identity):
-    '''
-    Remedial action dependency is making two remedial actions depending on
-    each other. Multiple dependency is done by multiple instances of this class.
-    The dependency can arrive by having one of the following examples.
-    <ul>
-    <li>The dependent remedial action is controlled by different system operator
-    (Modeling Authority) (e.g. SIPS that goes across control area).</li>
-    <li>The dependent remedial action is representing two or more remedial
-    action that represent the same grid state alteration but with different
-    modeling resolution (e.g. detail direct current model versus a simplified
-    model).</li>
-    <li>The remedial action can be combined with other remedial action without
-    the need to create multiple remedial action with the same grid alteration
-    for enabling dependency.</li>
-    </ul>
-    '''
-
-    GenericEnablingSchedule: list[GenericEnablingSchedule] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['NC'],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'GenericEnablingSchedule.RemedialActionDependency',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': False,
-        })
-    '''
-    Enabling schedule associated to a remedial action dependency.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtRemedialAction'
     @property
     def __minOccurs__(self):
         return '0'
@@ -12297,7 +12244,7 @@ class SwitchTimePoint(Identity):
         default=None,
         metadata={
         'type': 'Association',
-        'stereotypes': ['OfAggregate', 'NC'],
+        'stereotypes': ['NC', 'OfAggregate'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'SwitchSchedule.SwitchTimePoint',
@@ -12347,7 +12294,7 @@ class SynchronousMachineTimePoint(Identity):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -12426,6 +12373,21 @@ class TapScheduleTimePoint(Identity):
     to oscillate or to accommodate for a continuous solution as input.
     The attribute shall be equal to or greater than lowStep and equal to
     or less than highStep.
+    '''
+    
+    TapSchedule: Optional[TapSchedule] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['OfAggregate', 'NC'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'TapSchedule.TapScheduleTimePoint',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The tap schedule that has this time point.
     '''
     
     @property

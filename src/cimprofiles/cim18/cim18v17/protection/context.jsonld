@@ -58,6 +58,21 @@
     "cim:Breaker.inTransitTime": {
       "@type": "xsd:float"
     },
+    "cim:CurveData.Curve": {
+      "@type": "@id"
+    },
+    "cim:CurveData.xvalue": {
+      "@type": "xsd:float"
+    },
+    "cim:CurveData.y1value": {
+      "@type": "xsd:float"
+    },
+    "cim:CurveData.y2value": {
+      "@type": "xsd:float"
+    },
+    "cim:CurveData.y3value": {
+      "@type": "xsd:float"
+    },
     "cim:Fuse.MiinimumMeltCurve": {
       "@type": "@id"
     },

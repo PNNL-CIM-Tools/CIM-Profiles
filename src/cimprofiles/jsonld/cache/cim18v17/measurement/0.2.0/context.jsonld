@@ -101,6 +101,9 @@
     "cim:AnalogValue.value": {
       "@type": "xsd:float"
     },
+    "cim:AuxiliaryEquipment.Terminal": {
+      "@type": "@id"
+    },
     "cim:Command.DiscreteValue": {
       "@type": "@id"
     },
@@ -184,6 +187,21 @@
     },
     "cim:IOPoint.IOPointSource": {
       "@type": "@id"
+    },
+    "cim:IrregularTimePoint.IntervalSchedule": {
+      "@type": "@id"
+    },
+    "cim:IrregularTimePoint.time": {
+      "@type": "xsd:float"
+    },
+    "cim:IrregularTimePoint.value1": {
+      "@type": "xsd:float"
+    },
+    "cim:IrregularTimePoint.value2": {
+      "@type": "xsd:float"
+    },
+    "cim:IrregularTimePoint.value3": {
+      "@type": "xsd:float"
     },
     "cim:LimitSet.isPercentageLimits": {
       "@type": "xsd:boolean"

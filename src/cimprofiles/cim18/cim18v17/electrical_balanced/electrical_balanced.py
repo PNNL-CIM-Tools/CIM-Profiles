@@ -859,6 +859,57 @@ class PerLengthSequenceImpedance(PerLengthImpedance):
     def __maxOccurs__(self):
         return 'unbounded'
     
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class PhaseTapChangerTable(IdentifiedObject):
+    '''
+    Describes a tabular curve for how the phase angle difference and impedance
+    varies with the tap step.
+    '''
+
+    PhaseTapChangerTablePoint: list[PhaseTapChangerTablePoint] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'PhaseTapChangerTablePoint.PhaseTapChangerTable',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    The points of this table.
+    '''
+    
+    PhaseTapChangerTabular: list[PhaseTapChangerTabular] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'PhaseTapChangerTabular.PhaseTapChangerTable',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    The phase tap changers to which this phase tap table applies.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Wires'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
 @stereotype(CIMStereotype.ShadowExtension)
 @dataclass(repr=False, eq=False)
 class PowerSystemResource(IdentifiedObject):
@@ -3579,6 +3630,26 @@ class TapChanger(PowerSystemResource):
     Lowest possible tap step position, retard from neutral.
     '''
     
+    neutralStep: Optional[int] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The neutral tap step position for this winding.
+    The attribute shall be equal to or greater than lowStep and equal or
+    less than highStep.
+    It is the step position where the voltage is neutralU when the other
+    terminals of the transformer are at the ratedU. If there are other
+    tap changers on the transformer those taps are kept constant at their
+    neutralStep.
+    '''
+    
     normalStep: Optional[int] = field(
         default=None,
         metadata={
@@ -3596,7 +3667,7 @@ class TapChanger(PowerSystemResource):
     or less than highStep.
     '''
     
-    step: Optional[float] = field(
+    neutralU: Optional[ Voltage ] = field(
         default=None,
         metadata={
         'type': 'Attribute',
@@ -3607,14 +3678,15 @@ class TapChanger(PowerSystemResource):
         'serialize': True,
         })
     '''
-    Tap changer position.
-    Starting step for a steady state solution. Non integer values are allowed
-    to support continuous tap variables. The reasons for continuous value
-    are to support study cases where no discrete tap changer has yet been
-    designed, a solution where a narrow voltage band forces the tap step
-    to oscillate or to accommodate for a continuous solution as input.
-    The attribute shall be equal to or greater than lowStep and equal to
-    or less than highStep.
+    Voltage at which the winding operates at the neutral tap setting. It
+    is the voltage at the terminal of the PowerTransformerEnd associated
+    with the tap changer when all tap changers on the transformer are at
+    their neutralStep position. Normally neutralU of the tap changer is
+    the same as ratedU of the PowerTransformerEnd, but it can differ in
+    special cases such as when the tapping mechanism is separate from the
+    winding more common on lower voltage transformers.
+    This attribute is not relevant for PhaseTapChangerAsymmetrical, PhaseTapChangerSymmetrical
+    and PhaseTapChangerLinear.
     '''
     
     @property
@@ -3730,6 +3802,42 @@ class PhaseTapChangerLinear(PhaseTapChanger):
     The voltage magnitude of both sides is the same.
     '''
 
+    stepPhaseShiftIncrement: Optional[ AngleDegrees ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Phase shift per step position. A positive value indicates a positive
+    angle variation from the Terminal at the PowerTransformerEnd, where
+    the TapChanger is located, into the transformer.
+    The actual phase shift increment might be more accurately computed
+    from the symmetrical or asymmetrical models or a tap step table lookup
+    if those are available.
+    '''
+    
+    xMax: Optional[ Reactance ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The reactance depends on the tap position according to a "u" shaped
+    curve. The maximum reactance (xMax) appears at the low and high tap
+    positions. Depending on the "u" curve the attribute can be either higher
+    or lower than PowerTransformerEnd.x.
+    '''
+    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -3752,6 +3860,43 @@ class PhaseTapChangerNonLinear(PhaseTapChanger):
     61970-301.
     '''
 
+    voltageStepIncrement: Optional[ PerCent ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The voltage step increment on the out of phase winding (the PowerTransformerEnd
+    where the TapChanger is located) specified in percent of rated voltage
+    of the PowerTransformerEnd. A positive value means a positive voltage
+    variation from the Terminal at the PowerTransformerEnd, where the TapChanger
+    is located, into the transformer.
+    When the increment is negative, the voltage decreases when the tap
+    step increases.
+    '''
+    
+    xMax: Optional[ Reactance ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The reactance depends on the tap position according to a "u" shaped
+    curve. The maximum reactance (xMax) appears at the low and high tap
+    positions. Depending on the "u" curve the attribute can be either higher
+    or lower than PowerTransformerEnd.x.
+    '''
+    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -3821,6 +3966,25 @@ class PhaseTapChangerAsymmetrical(PhaseTapChangerNonLinear):
     magnitude and the winding connection angle.
     '''
 
+    windingConnectionAngle: Optional[ AngleDegrees ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The phase angle between the in-phase winding and the out-of -phase
+    winding used for creating phase shift. The out-of-phase winding produces
+    what is known as the difference voltage. Setting this angle to 90 degrees
+    is not the same as a symmetrical transformer. The attribute can only
+    be multiples of 30 degrees. The allowed range is -150 degrees to 150
+    degrees excluding 0.
+    '''
+    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -3867,6 +4031,21 @@ class PhaseTapChangerTabular(PhaseTapChanger):
     tap step and the phase angle difference across the transformer.
     '''
 
+    PhaseTapChangerTable: Optional[PhaseTapChangerTable] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'PhaseTapChangerTable.PhaseTapChangerTabular',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The phase tap changer table for this phase tap changer.
+    '''
+    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -4547,7 +4726,7 @@ class WireConfiguration(IdentifiedObject):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['enumeration', 'GridAPPSD', 'Attribute'],
+        'stereotypes': ['GridAPPSD', 'enumeration', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://gridappsd.org/CIM/extension#',
@@ -4878,6 +5057,57 @@ class NonlinearShuntCompensatorPoint(Identity):
         })
     '''
     Non-linear shunt compensator owning this point.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Wires'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class PhaseTapChangerTablePoint(Identity):
+    '''
+    Describes each tap step in the phase tap changer tabular curve.
+    '''
+
+    angle: Optional[ AngleDegrees ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The angle difference in degrees. A positive value indicates a positive
+    angle variation from the Terminal at the PowerTransformerEnd, where
+    the TapChanger is located, into the transformer.
+    '''
+    
+    PhaseTapChangerTable: Optional[PhaseTapChangerTable] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'PhaseTapChangerTable.PhaseTapChangerTablePoint',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The table of this point.
     '''
     
     @property

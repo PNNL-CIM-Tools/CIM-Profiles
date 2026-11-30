@@ -333,6 +333,36 @@
       "qudt:hasQuantityKind": "cim:ReactancePerLength"
     },
     {
+      "@id": "cim:PhaseTapChangerAsymmetrical.windingConnectionAngle",
+      "qudt:hasUnit": "unit:DEG",
+      "qudt:hasQuantityKind": "cim:AngleDegrees"
+    },
+    {
+      "@id": "cim:PhaseTapChangerLinear.stepPhaseShiftIncrement",
+      "qudt:hasUnit": "unit:DEG",
+      "qudt:hasQuantityKind": "cim:AngleDegrees"
+    },
+    {
+      "@id": "cim:PhaseTapChangerLinear.xMax",
+      "qudt:hasUnit": "unit:OHM",
+      "qudt:hasQuantityKind": "cim:Reactance"
+    },
+    {
+      "@id": "cim:PhaseTapChangerNonLinear.voltageStepIncrement",
+      "qudt:hasUnit": "unit:PERCENT",
+      "qudt:hasQuantityKind": "cim:PerCent"
+    },
+    {
+      "@id": "cim:PhaseTapChangerNonLinear.xMax",
+      "qudt:hasUnit": "unit:OHM",
+      "qudt:hasQuantityKind": "cim:Reactance"
+    },
+    {
+      "@id": "cim:PhaseTapChangerTablePoint.angle",
+      "qudt:hasUnit": "unit:DEG",
+      "qudt:hasQuantityKind": "cim:AngleDegrees"
+    },
+    {
       "@id": "cim:PowerElectronicsConnection.maxQ",
       "qudt:hasUnit": "unit:V-A_Reactive",
       "qudt:hasQuantityKind": "cim:ReactivePower"
@@ -481,6 +511,11 @@
       "@id": "cim:SynchronousMachine.qPercent",
       "qudt:hasUnit": "unit:PERCENT",
       "qudt:hasQuantityKind": "cim:PerCent"
+    },
+    {
+      "@id": "cim:TapChanger.neutralU",
+      "qudt:hasUnit": "unit:V",
+      "qudt:hasQuantityKind": "cim:Voltage"
     },
     {
       "@id": "cim:TransformerCore.b",

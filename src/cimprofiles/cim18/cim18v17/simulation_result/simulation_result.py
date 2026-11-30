@@ -288,6 +288,7 @@ class ClearSimulationEvent(IdentifiedObject):
     def __maxOccurs__(self):
         return 'unbounded'
     
+@stereotype(CIMStereotype.OfAggregate)
 @dataclass(repr=False, eq=False)
 class Curve(IdentifiedObject):
     '''
@@ -492,7 +493,7 @@ class SimulationResultCharacteristic(Curve):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'SignalRecorder.SimulationCharacteristic1',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -1190,6 +1191,30 @@ class PowerFlowSettings(IdentifiedObject):
     def __maxOccurs__(self):
         return 'unbounded'
     
+@stereotype(CIMStereotype.ShadowExtension)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class PowerSystemResource(IdentifiedObject):
+    '''
+    A power system resource (PSR) can be an item of equipment such as a switch,
+    an equipment container containing many individual items of equipment such
+    as a substation, or an organisational entity such as sub-control area.
+    Power system resources can have measurements associated.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'CoreEXT'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
 class SignalConfiguration(IdentifiedObject):
@@ -1459,7 +1484,7 @@ class SimulationResult(IdentifiedObject):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'SignalConfiguration.SimulationResult',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -1489,7 +1514,7 @@ class SimulationResult(IdentifiedObject):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'SimulationSettings.SimulationResult',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -1629,7 +1654,7 @@ class SimulationSettings(IdentifiedObject):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'PowerFlowSettings.SimulationSettings',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -1725,7 +1750,7 @@ class CurveData(Identity):
         metadata={
         'type': 'Association',
         'stereotypes': ['OfAggregate'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'Curve.CurveDatas',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -1748,31 +1773,8 @@ class CurveData(Identity):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.ShadowExtension)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class PowerSystemResource(Identity):
-    '''
-    A power system resource (PSR) can be an item of equipment such as a switch,
-    an equipment container containing many individual items of equipment such
-    as a substation, or an organisational entity such as sub-control area.
-    Power system resources can have measurements associated.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'CoreEXT'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
 class CurveStyle(Enum):
     '''
     Style or shape of curve.
@@ -1804,6 +1806,7 @@ class CurveStyle(Enum):
         return 'unbounded'
     
 @stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
 class ParameterChangeKind(Enum):
     '''
     Kinds of changes applied to a parameter.
@@ -1833,6 +1836,7 @@ class ParameterChangeKind(Enum):
         return 'unbounded'
     
 @stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
 class PowerFlowAlgorithmKind(Enum):
     '''
     Power flow algorithm.
@@ -1882,6 +1886,7 @@ class PowerFlowAlgorithmKind(Enum):
         return 'unbounded'
     
 @stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
 class PowerShiftKind(Enum):
     '''
     Kinds of power shift.
@@ -1921,6 +1926,7 @@ class PowerShiftKind(Enum):
         return 'unbounded'
     
 @stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
 class SignalKind(Enum):
     '''
     Kinds of signals depending on where the signal is defined or positioned.
@@ -1955,6 +1961,7 @@ class SignalKind(Enum):
         return 'unbounded'
     
 @stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
 class SlackDistributionKind(Enum):
     '''
     It defines the kind of slack distribution.

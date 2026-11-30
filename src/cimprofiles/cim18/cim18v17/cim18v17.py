@@ -4264,6 +4264,65 @@ class EnergyDemandKind(Enum):
     def __maxOccurs__(self):
         return 'unbounded'
     
+@stereotype(CIMStereotype.enumeration)
+class FACTSDeviceKind(Enum):
+    '''
+    Kind of FACTS device.
+    '''
+
+    statcom = 'statcom'
+    '''
+    Static synchronous compensator.
+    '''
+    
+    svc = 'svc'
+    '''
+    Static VAr compensator.
+    '''
+    
+    tcpar = 'tcpar'
+    '''
+    Thyristor-controlled phase-angle regulator.
+    '''
+    
+    tcsc = 'tcsc'
+    '''
+    Thyristor-controlled series capacitor.
+    '''
+    
+    tcvl = 'tcvl'
+    '''
+    Thyristor-controlled voltage limiter.
+    '''
+    
+    tsbr = 'tsbr'
+    '''
+    Thyristor-switched braking resistor.
+    '''
+    
+    tssc = 'tssc'
+    '''
+    Thyristor-switched series capacitor.
+    '''
+    
+    upfc = 'upfc'
+    '''
+    Unified power flow controller.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'InfAssets'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
 @stereotype(CIMStereotype.CIMDatatype)
 @dataclass(repr=False, eq=False)
 class Force(CIMUnit):
@@ -5391,7 +5450,7 @@ class AssessedElementTimePoint(Identity):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -5584,7 +5643,7 @@ class AssessedElementWithContingency(Identity):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -5703,7 +5762,7 @@ class AssessedElementWithRemedialAction(Identity):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -5788,7 +5847,7 @@ class AsynchronousMachineTimePoint(Identity):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -5869,7 +5928,7 @@ class AutomationBlockGroup(Identity):
         metadata={
         'type': 'Association',
         'stereotypes': ['OfAggregate'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'AutomationFunction.AutomationBlockGroup',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -5983,7 +6042,7 @@ class BatteryUnitTimePoint(Identity):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -6692,7 +6751,7 @@ class ContingencyWithRemedialAction(Identity):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -6871,7 +6930,7 @@ class CostVolumePotentialTimePoint(Identity):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -6930,43 +6989,6 @@ class CostVolumePotentialTimePoint(Identity):
 @stereotype(CIMStereotype.NC)
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class CrossBorderRelevance(Identity):
-    '''
-    Combination of an assessed element and one or more bidding zone border
-    that are affected by the assessment.
-    '''
-
-    GenericEnablingSchedule: list[GenericEnablingSchedule] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['NC'],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'GenericEnablingSchedule.CrossBorderRelevance',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': False,
-        })
-    '''
-    Enabling schedule which belongs to the cross border relevant.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtAssessedElement'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.NC)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
 class CsConverterTimePoint(ACDCTimePoint):
     '''
     CSConverter values for a given point in time.
@@ -6976,7 +6998,7 @@ class CsConverterTimePoint(ACDCTimePoint):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -6991,7 +7013,7 @@ class CsConverterTimePoint(ACDCTimePoint):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -7218,7 +7240,7 @@ class CurrentDroopOverride(Identity):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'SSSCController.CurrentDroopOverride',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -9078,6 +9100,21 @@ class ACPointOfCommonCoupling(IdentifiedObject):
     system (IEC 60633).
     '''
 
+    ConnectivityNode: Optional[ConnectivityNode] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['ShadowExtension'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'ConnectivityNode.ACPointOfCommonCoupling',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Connectivity node which is a point of common coupling AC.
+    '''
+    
     DCConverterUnit: Optional[DCConverterUnit] = field(
         default=None,
         metadata={
@@ -9087,7 +9124,7 @@ class ACPointOfCommonCoupling(IdentifiedObject):
         'maxOccurs': '1',
         'inverse': 'DCConverterUnit.ACPointOfCommonCoupling',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': False,
+        'serialize': True,
         })
     '''
     DC converter unit that has AC point of common coupling.
@@ -9658,7 +9695,7 @@ class AssessedElement(IdentifiedObject):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -9672,7 +9709,7 @@ class AssessedElement(IdentifiedObject):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -10177,6 +10214,49 @@ class Asset(IdentifiedObject):
         })
     '''
     Reason asset retired.
+    '''
+    
+    Ownerships: list[Ownership] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'Ownership.Asset',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    All ownerships of this asset.
+    '''
+    
+    Warranty: list[Warranty] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'Warranty.Asset',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    '''
+    
+    Weight: list[Weight] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'Weight.Asset',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
     '''
     
     AssetContainer: Optional[AssetContainer] = field(
@@ -10895,6 +10975,33 @@ class AssetRequirement(IdentifiedObject):
     It is related to AssetInfo.
     '''
 
+    Weight: list[Weight] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'Weight.AssetSpecification',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Assets'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
     type: Optional[str] = field(
         default=None,
         metadata={
@@ -10922,19 +11029,6 @@ class AssetRequirement(IdentifiedObject):
         })
     '''
     '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Assets'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
     
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
@@ -11141,7 +11235,7 @@ class BaseTimeSeries(IdentifiedObject):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -11155,7 +11249,7 @@ class BaseTimeSeries(IdentifiedObject):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -11445,7 +11539,7 @@ class BaseRegularIntervalSchedule(BaseTimeSeries):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -11648,7 +11742,7 @@ class AsynchronousMachineRegularSchedule(BaseRegularIntervalSchedule):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -12064,29 +12158,6 @@ class BilateralExchangeActor(IdentifiedObject):
     @property
     def __package__(self):
         return 'ICCPConfiguration'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class BooleanLogic(IdentifiedObject):
-    '''
-    Specialization of FunctionBlock class intended to define a boolean logic
-    gate. Its inputs should be specified by FunctionFunctionLink instances.
-    If the comparisonValue attribute is defined, operate against the comparisonValue
-    (same number of inputs as outputs).
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return '62361Draft'
     @property
     def __minOccurs__(self):
         return '0'
@@ -14245,7 +14316,6 @@ class ConductorInfo(ConductingAssetInfo):
 @stereotype(CIMStereotype.ShadowExtension)
 @stereotype(CIMStereotype.Concrete)
 @stereotype(CIMStereotype.Description)
-@stereotype(CIMStereotype.ByReference)
 @stereotype(CIMStereotype.European)
 @dataclass(repr=False, eq=False)
 class ConnectivityNode(IdentifiedObject):
@@ -14317,6 +14387,21 @@ class ConnectivityNode(IdentifiedObject):
     def __maxOccurs__(self):
         return 'unbounded'
     
+    ACPointOfCommonCoupling: Optional[ACPointOfCommonCoupling] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'ACPointOfCommonCoupling.ConnectivityNode',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    Identifies this ConnectivityNode as a point of common coupling AC.
+    '''
+    
     TopologicalNode: Optional[TopologicalNode] = field(
         default=None,
         metadata={
@@ -14347,29 +14432,6 @@ class ConnectivityNode(IdentifiedObject):
     '''
     The boundary point associated with the connectivity node.
     '''
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class ConstantFunctionBlock(IdentifiedObject):
-    '''
-    Class to define a function block containing a constant value. A FunctionBlockType
-    should be associated along with a FunctionLogicDescription with an specified
-    language attribute. The typeConstant attribute should be aligned with available
-    data types in the chosen programing language.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return '62361Draft'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
     
 @stereotype(CIMStereotype.NC)
 @stereotype(CIMStereotype.Concrete)
@@ -15005,7 +15067,7 @@ class CsConverterRegularSchedule(ACDCConverterRegularSchedule):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -15020,7 +15082,7 @@ class CsConverterRegularSchedule(ACDCConverterRegularSchedule):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -16039,27 +16101,6 @@ class DayType(IdentifiedObject):
         return 'unbounded'
     
 @stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class DelayTimer(IdentifiedObject):
-    '''
-    Class to define a DelayTimer. Behavior matches that of the On Delay Timer
-    and Off Delay Timer standard function blocks from IEC 61131-3.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return '62361Draft'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
 @stereotype(CIMStereotype.gk)
 @dataclass(repr=False, eq=False)
 class Dimension(IdentifiedObject):
@@ -16488,6 +16529,19 @@ class DynamicsFunctionBlock(IdentifiedObject):
     Abstract parent class for all Dynamics function blocks.
     '''
 
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'StandardModels'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
     enabled: Optional[bool] = field(
         default=None,
         metadata={
@@ -16518,19 +16572,6 @@ class DynamicsFunctionBlock(IdentifiedObject):
     '''
     The signal recorder where this signal is recorded.
     '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'StandardModels'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
     
 @stereotype(CIMStereotype.Concrete)
 @stereotype(CIMStereotype.GridAPPSD)
@@ -16624,27 +16665,6 @@ class EarthResistivity(IdentifiedObject):
     '''
     The set of AC and DC per length impedances referencing this earth resistivity
     '''
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class EdgeDetector(IdentifiedObject):
-    '''
-    Class to define an Edge detector. Similar to the R_TRIG and F_TRIG standard
-    function blocks from IEC 61131-3.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return '62361Draft'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
     
 @stereotype(CIMStereotype.AggregateOf)
 @stereotype(CIMStereotype.Concrete)
@@ -17513,6 +17533,20 @@ class FACTSDevice(Asset):
     FACTS device asset.
     '''
 
+    kind: Optional[ FACTSDeviceKind ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['enumeration', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Kind of FACTS device.
+    '''
+    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -17762,27 +17796,6 @@ class Fault(IdentifiedObject):
     @property
     def __package__(self):
         return 'Faults'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class FlipFlop(IdentifiedObject):
-    '''
-    Class to define a Flipflop. Behavior matches that of the SR or RS Bistable
-    standard function blocks from IEC 61131-3.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return '62361Draft'
     @property
     def __minOccurs__(self):
         return '0'
@@ -18308,6 +18321,52 @@ class FunctionBlock(IdentifiedObject):
     Enabling schedule associated to a function block.
     '''
     
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class BooleanLogic(FunctionBlock):
+    '''
+    Specialization of FunctionBlock class intended to define a boolean logic
+    gate. Its inputs should be specified by FunctionFunctionLink instances.
+    If the comparisonValue attribute is defined, operate against the comparisonValue
+    (same number of inputs as outputs).
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return '62361Draft'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class ConstantFunctionBlock(FunctionBlock):
+    '''
+    Class to define a function block containing a constant value. A FunctionBlockType
+    should be associated along with a FunctionLogicDescription with an specified
+    language attribute. The typeConstant attribute should be aligned with available
+    data types in the chosen programing language.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return '62361Draft'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
 @dataclass(repr=False, eq=False)
 class ControlFunctionBlock(FunctionBlock):
     '''
@@ -18788,6 +18847,69 @@ class DCVoltageControlFunction(ControlFunctionBlock):
     
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
+class DelayTimer(FunctionBlock):
+    '''
+    Class to define a DelayTimer. Behavior matches that of the On Delay Timer
+    and Off Delay Timer standard function blocks from IEC 61131-3.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return '62361Draft'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class EdgeDetector(FunctionBlock):
+    '''
+    Class to define an Edge detector. Similar to the R_TRIG and F_TRIG standard
+    function blocks from IEC 61131-3.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return '62361Draft'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class FlipFlop(FunctionBlock):
+    '''
+    Class to define a Flipflop. Behavior matches that of the SR or RS Bistable
+    standard function blocks from IEC 61131-3.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return '62361Draft'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
 class FrequencyControlFunction(ControlFunctionBlock):
     '''
     Frequency control function is a function block that calculate the operating
@@ -19253,21 +19375,6 @@ class GenericEnablingSchedule(BaseIrregularTimeSeries):
     Contingency with remedial action which has enabling schedules.
     '''
     
-    CrossBorderRelevance: Optional[CrossBorderRelevance] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['NC'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'CrossBorderRelevance.GenericEnablingSchedule',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Cross border relevant that has enabling schedules.
-    '''
-    
     FunctionBlock: Optional[FunctionBlock] = field(
         default=None,
         metadata={
@@ -19296,21 +19403,6 @@ class GenericEnablingSchedule(BaseIrregularTimeSeries):
         })
     '''
     Power transfer corridor which has generic enabling schedules.
-    '''
-    
-    RemedialActionDependency: Optional[RemedialActionDependency] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['NC'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'RemedialActionDependency.GenericEnablingSchedule',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': True,
-        })
-    '''
-    Remedial action dependency which has enabling schedules.
     '''
     
     @property
@@ -20068,9 +20160,66 @@ class Guy(Anchor):
     def __maxOccurs__(self):
         return 'unbounded'
     
+@dataclass(repr=False, eq=False)
+class HVDCDynamics(DynamicsFunctionBlock):
+    '''
+    HVDC whose behaviour is described by reference to a standard model <font
+    color="#0f0f0f">or by definition of a user-defined model.</font>
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'HVDCDynamics'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class HVDCInterconnectionDynamics(IdentifiedObject):
+class CSCDynamics(HVDCDynamics):
+    '''
+    CSC function block whose behaviour is described by reference to a standard
+    model <font color="#0f0f0f">or by definition of a user-defined model.</font>
+    '''
+
+    CSConverter: Optional[CsConverter] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'CsConverter.CSCDynamics',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Current source converter to which current source converter dynamics
+    model applies.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'HVDCDynamics'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class HVDCInterconnectionDynamics(HVDCDynamics):
     '''
     HVDC interconnection function block whose behaviour is described by reference
     to a standard model <font color="#0f0f0f">or by definition of a user-defined
@@ -20279,7 +20428,7 @@ class HourPattern(IdentifiedObject):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -20293,7 +20442,7 @@ class HourPattern(IdentifiedObject):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -20573,7 +20722,7 @@ class AccumulatorReset(Control):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'AccumulatorValue.AccumulatorReset',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -20637,7 +20786,7 @@ class AnalogControl(Control):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'AnalogValue.AnalogControl',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -20700,7 +20849,7 @@ class Command(Control):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'DiscreteValue.Command',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -21354,101 +21503,6 @@ class InductancePerLength(CIMUnit):
         return '1'
     
 
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class InfeedLimit(IdentifiedObject):
-    '''
-    Infeed limit set constraints fed in to the network by two or more terminals.
-    '''
-
-    normalValueA: Optional[ CurrentFlow ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The normal current limit. The attribute shall be a positive value or
-    zero.
-    '''
-    
-    normalValueW: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The normal value of active power limit. The attribute shall be a positive
-    value or zero.
-    '''
-    
-    valueA: Optional[ CurrentFlow ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Value of current limit. The attribute shall be a positive value or
-    zero.
-    '''
-    
-    valueW: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Value of active power limit. The attribute shall be a positive value
-    or zero.
-    '''
-    
-    InfeedLimitSchedule: list[InfeedLimitSchedule] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'InfeedLimitSchedule.InfeedLimit',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': False,
-        })
-    '''
-    Infeed limit schedule associated with an infeed limit.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'SecurityLimit'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.OfAggregate)
 @stereotype(CIMStereotype.NC)
 @stereotype(CIMStereotype.Concrete)
@@ -22770,7 +22824,7 @@ class AccumulatorLimit(Limit):
         metadata={
         'type': 'Association',
         'stereotypes': ['OfAggregate'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'AccumulatorLimitSet.Limits',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -22819,7 +22873,7 @@ class AnalogLimit(Limit):
         metadata={
         'type': 'Association',
         'stereotypes': ['OfAggregate'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'AnalogLimitSet.Limits',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -23617,7 +23671,6 @@ class LoadResponseCharacteristic(IdentifiedObject):
         return 'unbounded'
     
 @stereotype(CIMStereotype.Concrete)
-@stereotype(CIMStereotype.Description)
 @dataclass(repr=False, eq=False)
 class Location(IdentifiedObject):
     '''
@@ -23756,25 +23809,9 @@ class Location(IdentifiedObject):
     def __maxOccurs__(self):
         return 'unbounded'
     
-    Frames: list[Frame] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'Frame.Location',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': False,
-        })
-    '''
-    The set of frames from different profile parts that are part of the
-    same location
-    '''
-    
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class LogicalOperation(IdentifiedObject):
+class LogicalOperation(FunctionBlock):
     '''
     Specialization of FunctionBlock class intended to define a logical operation.
     Its inputs should be specified by FunctionFunctionLink instances. If the
@@ -24198,7 +24235,7 @@ class Measurement(IdentifiedObject):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['GridAPPSD', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'GridAPPSD', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -24778,7 +24815,7 @@ class MeasurementValue(IOPoint):
         default=None,
         metadata={
         'type': 'Association',
-        'stereotypes': ['informative', 'deprecated'],
+        'stereotypes': ['deprecated', 'informative'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'inverse': 'OldPerson.MeasurementValues',
@@ -24808,7 +24845,7 @@ class MeasurementValue(IOPoint):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'MeasurementValueSource.MeasurementValues',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -24874,7 +24911,7 @@ class AccumulatorValue(MeasurementValue):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'Accumulator.AccumulatorValues',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -24938,7 +24975,7 @@ class AnalogValue(MeasurementValue):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'Analog.AnalogValues',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -25047,7 +25084,7 @@ class DiscreteValue(MeasurementValue):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'Discrete.DiscreteValues',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -25084,7 +25121,7 @@ class MeasurementValueQuality(Identity):
         metadata={
         'type': 'Association',
         'stereotypes': ['OfAggregate'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'MeasurementValue.MeasurementValueQuality',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -25448,21 +25485,6 @@ class Frame(MetaThing):
         'serialize': False,
         })
     '''
-    '''
-    
-    Location: Optional[Location] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'Location.Frames',
-        'namespace': 'http://gridappsd.org/CIM/extension#',
-        'serialize': True,
-        })
-    '''
-    The location describing the overall footprint of a set of frames
     '''
     
     ModelAuthority: Optional[ModelAuthority] = field(
@@ -28090,7 +28112,7 @@ class NuclearReactorKind(Enum):
     
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class NumericOperation(IdentifiedObject):
+class NumericOperation(FunctionBlock):
     '''
     Class to represent a numerical operation.
     '''
@@ -28887,6 +28909,101 @@ class CurrentLimit(OperationalLimit):
     Current limit schedule associated with a current limit.
     '''
     
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class InfeedLimit(OperationalLimit):
+    '''
+    Infeed limit set constraints fed in to the network by two or more terminals.
+    '''
+
+    normalValueA: Optional[ CurrentFlow ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The normal current limit. The attribute shall be a positive value or
+    zero.
+    '''
+    
+    normalValueW: Optional[ ActivePower ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The normal value of active power limit. The attribute shall be a positive
+    value or zero.
+    '''
+    
+    valueA: Optional[ CurrentFlow ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Value of current limit. The attribute shall be a positive value or
+    zero.
+    '''
+    
+    valueW: Optional[ ActivePower ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Value of active power limit. The attribute shall be a positive value
+    or zero.
+    '''
+    
+    InfeedLimitSchedule: list[InfeedLimitSchedule] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'InfeedLimitSchedule.InfeedLimit',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': False,
+        })
+    '''
+    Infeed limit schedule associated with an infeed limit.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'SecurityLimit'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
 @stereotype(CIMStereotype.enumeration)
 @stereotype(CIMStereotype.Attribute)
 class OperationalLimitDirectionKind(Enum):
@@ -29247,6 +29364,21 @@ class Ownership(IdentifiedObject):
     Share of this ownership.
     '''
     
+    Asset: Optional[Asset] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'Asset.Ownerships',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Asset that is object of this ownership.
+    '''
+    
     AssetOwner: Optional[AssetOwner] = field(
         default=None,
         metadata={
@@ -29256,7 +29388,7 @@ class Ownership(IdentifiedObject):
         'maxOccurs': '1',
         'inverse': 'AssetOwner.Ownerships',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': False,
+        'serialize': True,
         })
     '''
     Asset owner that is subject in this ownership.
@@ -29533,7 +29665,7 @@ class PMUConfiguration(IdentifiedObject):
         default=None,
         metadata={
         'type': 'Association',
-        'stereotypes': ['OfAggregate', 'GridAPPSD'],
+        'stereotypes': ['GridAPPSD', 'OfAggregate'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'inverse': 'PMUConfigurationFrame.PMUConfigurations',
@@ -29741,6 +29873,7 @@ class PU(CIMUnit):
     
 
 @stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
 class ParameterChangeKind(Enum):
     '''
     Kinds of changes applied to a parameter.
@@ -31554,7 +31687,7 @@ class PipeBusbarKind(Enum):
 @stereotype(CIMStereotype.GridAPPSD)
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class PointOnWaveValue(IdentifiedObject):
+class PointOnWaveValue(IrregularIntervalSchedule):
     '''
     '''
 
@@ -31563,7 +31696,7 @@ class PointOnWaveValue(IdentifiedObject):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'Analog.PointOnWaveValues',
         'namespace': 'http://gridappsd.org/CIM/extension#',
@@ -32075,7 +32208,7 @@ class PowerBidDependency(Identity):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -32314,7 +32447,7 @@ class PowerBidSchedule(BaseIrregularTimeSeries):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -32328,7 +32461,7 @@ class PowerBidSchedule(BaseIrregularTimeSeries):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -32711,6 +32844,7 @@ class PowerFactorControlFunction(ControlFunctionBlock):
         return 'unbounded'
     
 @stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
 class PowerFlowAlgorithmKind(Enum):
     '''
     Power flow algorithm.
@@ -33307,7 +33441,7 @@ class PowerSchedule(BaseIrregularTimeSeries):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -33321,7 +33455,7 @@ class PowerSchedule(BaseIrregularTimeSeries):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -33748,6 +33882,7 @@ class PowerShiftKeySchedule(BaseIrregularTimeSeries):
         return 'unbounded'
     
 @stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
 class PowerShiftKind(Enum):
     '''
     Kinds of power shift.
@@ -34478,7 +34613,7 @@ class BoundaryPoint(PowerSystemResource):
         default=None,
         metadata={
         'type': 'Association',
-        'stereotypes': ['ShadowExtension', 'European', 'ByReference'],
+        'stereotypes': ['ShadowExtension', 'European'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'ConnectivityNode.BoundaryPoint',
@@ -34777,7 +34912,7 @@ class CommunicationLink(PowerSystemResource):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['GridAPPSD', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'GridAPPSD', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -34790,7 +34925,7 @@ class CommunicationLink(PowerSystemResource):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['GridAPPSD', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'GridAPPSD', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -35907,6 +36042,44 @@ class Equipment(PowerSystemResource):
     '''
     In service schedule associated with an equipment.
     '''
+    
+@dataclass(repr=False, eq=False)
+class AuxiliaryEquipment(Equipment):
+    '''
+    AuxiliaryEquipment describe equipment that is not performing any primary
+    functions but support for the equipment performing the primary function.
+    AuxiliaryEquipment is attached to primary equipment via an association
+    with Terminal.
+    This class is for AC equipment only.
+    '''
+
+    Terminal: Optional[Terminal] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['ShadowExtension'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'Terminal.AuxiliaryEquipment',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The Terminal at the equipment where the AuxiliaryEquipment is attached.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'AuxiliaryEquipment'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
     
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
@@ -37212,6 +37385,22 @@ class CsConverter(ACDCConverter):
     '''
     DC current target value. It is converter's control variable used in
     power flow. The attribute shall be a positive value.
+    '''
+    
+    CSCDynamics: Optional[CSCDynamics] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'CSCDynamics.CSConverter',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Current source converter dynamics model used to describe dynamic behaviour
+    of this converter.
     '''
     
     @property
@@ -39416,7 +39605,7 @@ class ACDCConverterController(DirectCurrentEquipmentController):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'ACDCConverter.ACDCConverterController',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -39727,7 +39916,7 @@ class DirectCurrentSubstationBipoleController(DirectCurrentSubstationController)
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'DCSubstationBipole.DirectCurrentSubstationBipoleController',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -39762,7 +39951,7 @@ class DirectCurrentSubstationPoleController(DirectCurrentSubstationController):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'DCSubstationPole.DirectCurrentSubstationPoleController',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -40469,6 +40658,31 @@ class ExtendedWardEquivalent(EquivalentInjection):
     '''
     Negative sequence reactance. Used to represent (extended) Ward equivalent.
     '''
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class FaultIndicator(AuxiliaryEquipment):
+    '''
+    A FaultIndicator is typically only an indicator (which may or may not be
+    remotely monitored), and not a piece of equipment that actually initiates
+    a protection event. It is used for FLISR (Fault Location, Isolation and
+    Restoration) purposes, assisting with the dispatch of crews to "most likely"
+    part of the network (i.e. assists with determining circuit section where
+    the fault most likely happened).
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'AuxiliaryEquipment'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
     
 @stereotype(CIMStereotype.ShadowExtension)
 @stereotype(CIMStereotype.Concrete)
@@ -42337,7 +42551,7 @@ class PhasorMeasurementUnit(MeasurementSystem):
         default=None,
         metadata={
         'type': 'Association',
-        'stereotypes': ['OfAggregate', 'GridAPPSD'],
+        'stereotypes': ['GridAPPSD', 'OfAggregate'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'inverse': 'PhasorDataConcentrator.PhasorMeasurementUnits',
@@ -44852,7 +45066,7 @@ class ProtectionFunction(AutomationFunction):
         return 'unbounded'
     
 @dataclass(repr=False, eq=False)
-class ProtectionFunctionBlock(IdentifiedObject):
+class ProtectionFunctionBlock(FunctionBlock):
     '''
     Protection function block is a function block that contains an algorithm
     for protecting the equipment.
@@ -45295,7 +45509,7 @@ class ProtectionOperationCharacteristicKind(Enum):
         return 'unbounded'
     
 @dataclass(repr=False, eq=False)
-class ProtectionRelatedFunctionBlock(IdentifiedObject):
+class ProtectionRelatedFunctionBlock(FunctionBlock):
     '''
     Protection related functions that do not have an operate output but can
     be part of a protection scheme or logic.
@@ -45321,7 +45535,7 @@ class ProtectionRelatedFunctionBlock(IdentifiedObject):
         metadata={
         'type': 'Association',
         'stereotypes': ['OfAggregate'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'ProtectionEquipment.ProtectionRelatedFunctionBlock',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -46548,7 +46762,7 @@ class RecloseSequence(IdentifiedObject):
         metadata={
         'type': 'Association',
         'stereotypes': ['OfAggregate'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'ProtectedSwitch.RecloseSequences',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -48288,7 +48502,7 @@ class RegulatingControlRegularSchedule(BaseRegularIntervalSchedule):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -48448,7 +48662,7 @@ class RegulatingControlTimePoint(Identity):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -48856,55 +49070,6 @@ class PowerRemedialAction(RemedialAction):
         })
     '''
     Power schedule which contains the power remedial action.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://entsoe.eu/ns/nc#'
-    @property
-    def __package__(self):
-        return 'ExtRemedialAction'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.NC)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class RemedialActionDependency(Identity):
-    '''
-    Remedial action dependency is making two remedial actions depending on
-    each other. Multiple dependency is done by multiple instances of this class.
-    The dependency can arrive by having one of the following examples.
-    <ul>
-    <li>The dependent remedial action is controlled by different system operator
-    (Modeling Authority) (e.g. SIPS that goes across control area).</li>
-    <li>The dependent remedial action is representing two or more remedial
-    action that represent the same grid state alteration but with different
-    modeling resolution (e.g. detail direct current model versus a simplified
-    model).</li>
-    <li>The remedial action can be combined with other remedial action without
-    the need to create multiple remedial action with the same grid alteration
-    for enabling dependency.</li>
-    </ul>
-    '''
-
-    GenericEnablingSchedule: list[GenericEnablingSchedule] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['NC'],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'GenericEnablingSchedule.RemedialActionDependency',
-        'namespace': 'http://entsoe.eu/ns/nc#',
-        'serialize': False,
-        })
-    '''
-    Enabling schedule associated to a remedial action dependency.
     '''
     
     @property
@@ -49460,7 +49625,7 @@ class RemotePoint(IdentifiedObject):
         metadata={
         'type': 'Association',
         'stereotypes': ['OfAggregate'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'RemoteUnit.RemotePoints',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -49538,7 +49703,7 @@ class RemoteControl(RemotePoint):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'Control.RemoteControl',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -49630,7 +49795,7 @@ class RemoteSource(RemotePoint):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'MeasurementValue.RemoteSource',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -49702,7 +49867,7 @@ class RemoteUnit(PowerSystemResource):
         metadata={
         'type': 'Association',
         'stereotypes': ['ShadowExtension'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': 'unbounded',
         'inverse': 'CommunicationLink.RemoteUnits',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -50869,7 +51034,7 @@ class Dataset(Model, Resource):
         default=None,
         metadata={
         'type': 'Association',
-        'stereotypes': ['dct', 'Compound', 'Attribute'],
+        'stereotypes': ['Compound', 'dct', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'inverse': '',
@@ -52902,7 +53067,7 @@ class SelfSaturatedReactorInfo(SVCInfo):
         return 'unbounded'
     
 @dataclass(repr=False, eq=False)
-class Sensor(Equipment):
+class Sensor(AuxiliaryEquipment):
     '''
     This class describe devices that transform a measured quantity into signals
     that can be presented at displays, used in control or be recorded.
@@ -52989,6 +53154,27 @@ class CurrentTransformer(Sensor):
     Power burden of the CT core.
     '''
     
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'AuxiliaryEquipment'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class PostLineSensor(Sensor):
+    '''
+    A sensor used mainly in overhead distribution networks as the source of
+    both current and voltage measurements.
+    '''
+
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -54531,6 +54717,7 @@ class SignalConfiguration(IdentifiedObject):
         return 'unbounded'
     
 @stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
 class SignalKind(Enum):
     '''
     Kinds of signals depending on where the signal is defined or positioned.
@@ -54782,7 +54969,7 @@ class SimulationResult(IdentifiedObject):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'SignalConfiguration.SimulationResult',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -54812,7 +54999,7 @@ class SimulationResult(IdentifiedObject):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'SimulationSettings.SimulationResult',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -54878,7 +55065,7 @@ class SimulationResultCharacteristic(Curve):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'SignalRecorder.SimulationCharacteristic1',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -55048,7 +55235,7 @@ class SimulationSettings(IdentifiedObject):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'PowerFlowSettings.SimulationSettings',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -55142,6 +55329,7 @@ class SinglePhaseKind(Enum):
         return 'unbounded'
     
 @stereotype(CIMStereotype.enumeration)
+@stereotype(CIMStereotype.Attribute)
 class SlackDistributionKind(Enum):
     '''
     It defines the kind of slack distribution.
@@ -55685,29 +55873,6 @@ class ConductorPosition(SpacingPosition):
     WirePosition or a SubConductorPosition.
     '''
     
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'New Classes'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class MulticoreCablePosition(ConductorPosition):
-    '''
-    Position of a multicore cable: one cable with several cores in a common
-    sheath, which may include phase, neutral and ground conductors. The inherited
-    coordinates locate the reference point, typically the cable center. Each
-    core shall be described by a SubConductorPosition with coordinates.
-    '''
-
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -56576,73 +56741,6 @@ class StartupModel(IdentifiedObject):
     @property
     def __package__(self):
         return 'Production'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class StatCom(Equipment):
-    '''
-    StatCom - Static Synchronous Compensator High speed continuous reactor
-    and capacitor.
-    '''
-
-    maxNegativePower: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    If an active power source is available in the STATCOM, the Maximum
-    MW that the STATCOM can absorb from the grid.
-    '''
-    
-    maxPositivePower: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    If an active power source is available in the STATCOM, the Maximum
-    MW that the STATCOM can provide to the grid
-    '''
-    
-    p: Optional[ ActivePower ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Active power injection. Load sign convention is used, i.e. positive
-    sign means flow out from a node.
-    Starting value for a steady state solution.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'Assets'
     @property
     def __minOccurs__(self):
         return '0'
@@ -58764,7 +58862,7 @@ class StringMeasurementValue(MeasurementValue):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'StringMeasurement.StringMeasurementValues',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -60100,6 +60198,28 @@ class SurfaceTreatmentInfo(AssetInfo):
     @property
     def __package__(self):
         return 'AssetInfo'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class SurgeArrester(AuxiliaryEquipment):
+    '''
+    Shunt device, installed on the network, usually in the proximity of electrical
+    equipment in order to protect the said equipment against transient voltage
+    transients caused by lightning or switching activity.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'AuxiliaryEquipment'
     @property
     def __minOccurs__(self):
         return '0'
@@ -61901,7 +62021,7 @@ class SwitchTimePoint(Identity):
         default=None,
         metadata={
         'type': 'Association',
-        'stereotypes': ['OfAggregate', 'NC'],
+        'stereotypes': ['NC', 'OfAggregate'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'SwitchSchedule.SwitchTimePoint',
@@ -62527,7 +62647,7 @@ class SynchronousMachineRegularSchedule(BaseRegularIntervalSchedule):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -62643,7 +62763,7 @@ class SynchronousMachineTimePoint(Identity):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -63133,7 +63253,7 @@ class TCSCCompensationPoint(Identity):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'ThyristorControlledSeriesCompensator.TCSCCompensationPoint',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -63317,6 +63437,26 @@ class TapChanger(PowerSystemResource):
     Lowest possible tap step position, retard from neutral.
     '''
     
+    neutralStep: Optional[int] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The neutral tap step position for this winding.
+    The attribute shall be equal to or greater than lowStep and equal or
+    less than highStep.
+    It is the step position where the voltage is neutralU when the other
+    terminals of the transformer are at the ratedU. If there are other
+    tap changers on the transformer those taps are kept constant at their
+    neutralStep.
+    '''
+    
     normalStep: Optional[int] = field(
         default=None,
         metadata={
@@ -63332,6 +63472,28 @@ class TapChanger(PowerSystemResource):
     For a "Fixed" tap changer indicates the current physical tap setting.
     The attribute shall be equal to or greater than lowStep and equal to
     or less than highStep.
+    '''
+    
+    neutralU: Optional[ Voltage ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Voltage at which the winding operates at the neutral tap setting. It
+    is the voltage at the terminal of the PowerTransformerEnd associated
+    with the tap changer when all tap changers on the transformer are at
+    their neutralStep position. Normally neutralU of the tap changer is
+    the same as ratedU of the PowerTransformerEnd, but it can differ in
+    special cases such as when the tapping mechanism is separate from the
+    winding more common on lower voltage transformers.
+    This attribute is not relevant for PhaseTapChangerAsymmetrical, PhaseTapChangerSymmetrical
+    and PhaseTapChangerLinear.
     '''
     
     step: Optional[float] = field(
@@ -63414,26 +63576,6 @@ class TapChanger(PowerSystemResource):
     Specifies whether or not a TapChanger has load tap changing capabilities.
     '''
     
-    neutralStep: Optional[int] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    The neutral tap step position for this winding.
-    The attribute shall be equal to or greater than lowStep and equal or
-    less than highStep.
-    It is the step position where the voltage is neutralU when the other
-    terminals of the transformer are at the ratedU. If there are other
-    tap changers on the transformer those taps are kept constant at their
-    neutralStep.
-    '''
-    
     ptRatio: Optional[float] = field(
         default=None,
         metadata={
@@ -63465,28 +63607,6 @@ class TapChanger(PowerSystemResource):
     '''
     For an LTC, the delay for initial tap changer operation (first step
     change).
-    '''
-    
-    neutralU: Optional[ Voltage ] = field(
-        default=None,
-        metadata={
-        'type': 'Attribute',
-        'stereotypes': ['Attribute'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Voltage at which the winding operates at the neutral tap setting. It
-    is the voltage at the terminal of the PowerTransformerEnd associated
-    with the tap changer when all tap changers on the transformer are at
-    their neutralStep position. Normally neutralU of the tap changer is
-    the same as ratedU of the PowerTransformerEnd, but it can differ in
-    special cases such as when the tapping mechanism is separate from the
-    winding more common on lower voltage transformers.
-    This attribute is not relevant for PhaseTapChangerAsymmetrical, PhaseTapChangerSymmetrical
-    and PhaseTapChangerLinear.
     '''
     
     ptPhase: Optional[ PhaseCode ] = field(
@@ -63530,21 +63650,6 @@ class TapChanger(PowerSystemResource):
         })
     '''
     The regulating control scheme in which this tap changer participates.
-    '''
-    
-    TapSchedules: list[TapSchedule] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'TapSchedule.TapChanger',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': False,
-        })
-    '''
-    A TapChanger can have TapSchedules.
     '''
     
     SvTapStep: Optional[SvTapStep] = field(
@@ -63645,8 +63750,8 @@ class ImpedanceTapChangerTabular(TapChanger):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.Concrete)
 @stereotype(CIMStereotype.Description)
+@stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
 class PhaseTapChanger(TapChanger):
     '''
@@ -63744,6 +63849,7 @@ class PhaseTapChangerLinear(PhaseTapChanger):
     or lower than PowerTransformerEnd.x.
     '''
     
+@stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
 class PhaseTapChangerNonLinear(PhaseTapChanger):
     '''
@@ -64923,7 +65029,7 @@ class TapRegularSchedule(BaseRegularIntervalSchedule):
         default=None,
         metadata={
         'type': 'Association',
-        'stereotypes': ['ShadowExtension', 'NC', 'gmdm'],
+        'stereotypes': ['ShadowExtension', 'gmdm', 'NC'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'inverse': 'TapChanger.TapRegularSchedule',
@@ -64947,34 +65053,34 @@ class TapRegularSchedule(BaseRegularIntervalSchedule):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.Concrete)
+@stereotype(CIMStereotype.NC)
 @dataclass(repr=False, eq=False)
-class TapSchedule(IdentifiedObject):
+class TapSchedule(BaseIrregularTimeSeries):
     '''
-    A pre-established pattern over time for a tap step.
+    Schedule for tap.
     '''
 
-    TapChanger: Optional[TapChanger] = field(
-        default=None,
+    TapScheduleTimePoint: list[TapScheduleTimePoint] = field(
+        default_factory=list,
         metadata={
         'type': 'Association',
-        'stereotypes': ['ShadowExtension', 'gmdm'],
+        'stereotypes': ['AggregateOf', 'NC'],
         'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'TapChanger.TapSchedules',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
+        'maxOccurs': 'unbounded',
+        'inverse': 'TapScheduleTimePoint.TapSchedule',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': False,
         })
     '''
-    A TapSchedule is associated with a TapChanger.
+    The time point that relates to this tap schedule.
     '''
     
     @property
     def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
+        return 'http://entsoe.eu/ns/nc#'
     @property
     def __package__(self):
-        return 'Wires'
+        return 'ExtSchedule'
     @property
     def __minOccurs__(self):
         return '0'
@@ -65023,6 +65129,21 @@ class TapScheduleTimePoint(Identity):
     to oscillate or to accommodate for a continuous solution as input.
     The attribute shall be equal to or greater than lowStep and equal to
     or less than highStep.
+    '''
+    
+    TapSchedule: Optional[TapSchedule] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['OfAggregate', 'NC'],
+        'minOccurs': '1',
+        'maxOccurs': '1',
+        'inverse': 'TapSchedule.TapScheduleTimePoint',
+        'namespace': 'http://entsoe.eu/ns/nc#',
+        'serialize': True,
+        })
+    '''
+    The tap schedule that has this time point.
     '''
     
     @property
@@ -65317,6 +65438,21 @@ class Terminal(ACDCTerminal):
         })
     '''
     Frequency monitoring terminal that has a terminal.
+    '''
+    
+    AuxiliaryEquipment: list[AuxiliaryEquipment] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'AuxiliaryEquipment.Terminal',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    The auxiliary equipment connected to the terminal.
     '''
     
     Bushing: Optional[Bushing] = field(
@@ -66268,7 +66404,7 @@ class TieFlow(IdentifiedObject):
         return 'unbounded'
     
 @dataclass(repr=False, eq=False)
-class TimeCurrentCurve(IdentifiedObject):
+class TimeCurrentCurve(Curve):
     '''
     Specialization of Curve class to restrict the usage to Time in the y-axis
     and CurrentFlow in the x-axis. Serves as base to many special use-cases,
@@ -66537,6 +66673,20 @@ class Tool(Asset):
     Tool asset.
     '''
 
+    lastCalibrationDate: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    (if applicable) Date the tool was last calibrated.
+    '''
+    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -69447,102 +69597,10 @@ class ImpedanceLossTest(TransformerTest):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.ShadowExtension)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class NoLoadTest(TransformerTest):
-    '''
-    No-load test results determine core admittance parameters. They include
-    exciting current and core loss measurements from applying voltage to one
-    winding. The excitation may be positive sequence or zero sequence. The
-    test may be repeated at different voltages to measure saturation.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'AssetInfo'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.ToBeDeleted)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class OpenCircuitTest(TransformerTest):
-    '''
-    Open-circuit test results verify winding turn ratios and phase shifts.
-    They include induced voltage and phase shift measurements on open-circuit
-    windings, with voltage applied to the energised end. For three-phase windings,
-    the excitation can be a positive sequence (the default) or a zero sequence.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'AssetInfo'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.GridAPPSD)
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
 class RatioPolarityTest(TransformerTest):
-    '''
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://gridappsd.org/CIM/extension#'
-    @property
-    def __package__(self):
-        return 'AssetEXT'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.ToBeDeleted)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class ShortCircuitTest(TransformerTest):
-    '''
-    Short-circuit test results determine mesh impedance parameters. They include
-    load losses and leakage impedances. For three-phase windings, the excitation
-    can be a positive sequence (the default) or a zero sequence. There shall
-    be at least one grounded winding.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'AssetInfo'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.GridAPPSD)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class ShortCircuitWithstandTest(TransformerTest):
     '''
     '''
 
@@ -70138,6 +70196,48 @@ class UndergroundStructure(Structure):
     Underground structure.
     '''
 
+    hasVentilation: Optional[bool] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    True if vault is ventilating.
+    '''
+    
+    sealingWarrantyExpiresDate: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Date sealing warranty expires.
+    '''
+    
+    kind: Optional[ UndergroundStructureKind ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['enumeration', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    True if vault is ventilating.
+    '''
+    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -70398,7 +70498,7 @@ class UnitCostTimePoint(Identity):
     
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class UpDownCounter(IdentifiedObject):
+class UpDownCounter(FunctionBlock):
     '''
     Class to define a rising or falling edge counter. Similar to the CTU and
     CTD standard function blocks from IEC 61131-3.
@@ -70441,7 +70541,7 @@ class UserAttribute(Identity):
     
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class VSCDynamics(IdentifiedObject):
+class VSCDynamics(HVDCDynamics):
     '''
     VSC function block whose behaviour is described by reference to a standard
     model <font color="#0f0f0f">or by definition of a user-defined model.</font>
@@ -70632,7 +70732,7 @@ class ValueToAlias(IdentifiedObject):
         metadata={
         'type': 'Association',
         'stereotypes': [],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'ValueAliasSet.Values',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
@@ -70662,6 +70762,49 @@ class Vehicle(Asset):
     Vehicle asset.
     '''
 
+    odometerReadDateTime: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Date and time the last odometer reading was recorded.
+    '''
+    
+    odometerReading: Optional[ Length ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Odometer reading of this vehicle as of the 'odometerReadingDateTime'.
+    Refer to associated ActivityRecords for earlier readings.
+    '''
+    
+    usageKind: Optional[ VehicleUsageKind ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['enumeration', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Kind of usage of the vehicle.
+    '''
+    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -70834,6 +70977,45 @@ class ElectricVehicleInfo(VehicleInfo):
     @property
     def __package__(self):
         return 'AssetInfoEXT'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.enumeration)
+class VehicleUsageKind(Enum):
+    '''
+    Usage of a vehicle.
+    '''
+
+    contractor = 'contractor'
+    '''
+    Contractor vehicle.
+    '''
+    
+    crew = 'crew'
+    '''
+    Crew vehicle.
+    '''
+    
+    other = 'other'
+    '''
+    Other vehicle.
+    '''
+    
+    user = 'user'
+    '''
+    User vehicle.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Work'
     @property
     def __minOccurs__(self):
         return '0'
@@ -72108,7 +72290,7 @@ class VsConverterTimePoint(ACDCTimePoint):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -72122,7 +72304,7 @@ class VsConverterTimePoint(ACDCTimePoint):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '1',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -72334,6 +72516,76 @@ class Warranty(IdentifiedObject):
     but may also cover physical abuse.
     '''
 
+    guaranteeDate: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Guarantee date.
+    '''
+    
+    isInherited: Optional[bool] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    True if the item is inherited
+    '''
+    
+    isPassOn: Optional[bool] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    True if the item is a pass on
+    '''
+    
+    warrantyEndDateTime: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Date and time warranty on asset expires.
+    '''
+    
+    Asset: Optional[Asset] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'Asset.Warranty',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -72377,11 +72629,10 @@ class WaterLevel(CIMUnit):
 
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class Weight(IdentifiedObject):
+class WaveTrap(AuxiliaryEquipment):
     '''
-    As applicable, the basic linear, area, or volume dimensions of an asset,
-    asset type (AssetModel) or other type of object (such as land area). Units
-    and multipliers are specified per dimension.
+    Wave traps are devices that impede high frequency power line carrier signals
+    yet present a negligible impedance at the main power frequency.
     '''
 
     @property
@@ -72389,7 +72640,167 @@ class Weight(IdentifiedObject):
         return 'http://cim.ucaiug.io/cim101/draft#'
     @property
     def __package__(self):
+        return 'AuxiliaryEquipment'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class Weight(IdentifiedObject):
+    '''
+    As applicable, the basic linear, area, or volume dimensions of an asset,
+    asset type (AssetModel) or other type of object (such as land area). Units
+    and multipliers are specified per dimension.
+    '''
+
+    otherKind: Optional[str] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Other kind if "kind" field is populated with "other"
+    '''
+    
+    kind: Optional[ WeightKind ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['enumeration', 'Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Kind weight
+    '''
+    
+    maxWeight: Optional[ Mass ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Max weight
+    '''
+    
+    minWeight: Optional[ Mass ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Minimum weight
+    '''
+    
+    weight: Optional[ Mass ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Weight
+    '''
+    
+    Asset: Optional[Asset] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'Asset.Weight',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
+    AssetSpecification: Optional[AssetRequirement] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'AssetRequirement.Weight',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
         return 'BIM'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.enumeration)
+class WeightKind(Enum):
+    '''
+    Kind of weight
+    '''
+
+    empty = 'empty'
+    '''
+    Net weight without medium filled such as transmission transformer without
+    oil filled.
+    '''
+    
+    installed = 'installed'
+    '''
+    Total weight at installation
+    '''
+    
+    other = 'other'
+    '''
+    Other
+    '''
+    
+    transportation = 'transportation'
+    '''
+    Transportation weight
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Assets'
     @property
     def __minOccurs__(self):
         return '0'
@@ -72990,7 +73401,7 @@ class WireConfiguration(EquipmentConfiguration):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['enumeration', 'GridAPPSD', 'Attribute'],
+        'stereotypes': ['GridAPPSD', 'enumeration', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://gridappsd.org/CIM/extension#',
@@ -74654,6 +75065,29 @@ class BundlePosition(ConductorGroupPosition):
     in an overhead conductor bundle whose sub-conductors act as one parallel
     conductor. They may instead have different sequence numbers and circuits,
     as in a trefoil formation or an aerial bundled cable.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'New Classes'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class MulticoreCablePosition(ConductorGroupPosition):
+    '''
+    Position of a multicore cable: one cable with several cores in a common
+    sheath, which may include phase, neutral and ground conductors. The inherited
+    coordinates locate the reference point, typically the cable center. Each
+    core shall be described by a SubConductorPosition with coordinates.
     '''
 
     @property

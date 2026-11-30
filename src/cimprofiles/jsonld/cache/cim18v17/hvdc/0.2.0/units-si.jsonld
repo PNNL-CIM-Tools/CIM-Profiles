@@ -177,6 +177,16 @@
       "qudt:hasQuantityKind": "cim:Voltage"
     },
     {
+      "@id": "cim:DCCurrentControlFunction.droopCompensation",
+      "qudt:hasUnit": "unit:OHM",
+      "qudt:hasQuantityKind": "cim:Resistance"
+    },
+    {
+      "@id": "cim:DCCurrentControlFunction.targetValue",
+      "qudt:hasUnit": "unit:A",
+      "qudt:hasQuantityKind": "cim:CurrentFlow"
+    },
+    {
       "@id": "cim:DCGround.inductance",
       "qudt:hasUnit": "unit:H",
       "qudt:hasQuantityKind": "cim:Inductance"

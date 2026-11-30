@@ -27,6 +27,11 @@
       "qudt:hasQuantityKind": "cim:ActivePower"
     },
     {
+      "@id": "cim:IrregularTimePoint.time",
+      "qudt:hasUnit": "unit:SEC",
+      "qudt:hasQuantityKind": "cim:Seconds"
+    },
+    {
       "@id": "gad:MeasurementSystem.reportingRate",
       "qudt:hasUnit": "unit:HZ",
       "qudt:hasQuantityKind": "cim:Frequency"

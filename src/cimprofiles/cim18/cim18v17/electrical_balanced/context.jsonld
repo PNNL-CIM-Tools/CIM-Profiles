@@ -327,6 +327,30 @@
     "cim:PhaseTapChanger.TransformerEnd": {
       "@type": "@id"
     },
+    "cim:PhaseTapChangerAsymmetrical.windingConnectionAngle": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseTapChangerLinear.stepPhaseShiftIncrement": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseTapChangerLinear.xMax": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseTapChangerNonLinear.voltageStepIncrement": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseTapChangerNonLinear.xMax": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseTapChangerTablePoint.PhaseTapChangerTable": {
+      "@type": "@id"
+    },
+    "cim:PhaseTapChangerTablePoint.angle": {
+      "@type": "xsd:float"
+    },
+    "cim:PhaseTapChangerTabular.PhaseTapChangerTable": {
+      "@type": "@id"
+    },
     "cim:PowerElectronicsConnection.maxIFault": {
       "@type": "xsd:float"
     },
@@ -465,11 +489,14 @@
     "cim:TapChanger.lowStep": {
       "@type": "xsd:integer"
     },
-    "cim:TapChanger.normalStep": {
+    "cim:TapChanger.neutralStep": {
       "@type": "xsd:integer"
     },
-    "cim:TapChanger.step": {
+    "cim:TapChanger.neutralU": {
       "@type": "xsd:float"
+    },
+    "cim:TapChanger.normalStep": {
+      "@type": "xsd:integer"
     },
     "cim:TransformerCore.b": {
       "@type": "xsd:float"

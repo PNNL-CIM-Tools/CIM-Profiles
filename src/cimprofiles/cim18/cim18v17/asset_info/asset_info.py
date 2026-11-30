@@ -25,7 +25,6 @@ class CIMStereotype(Enum):
     NeedsWork = "NeedsWork"
     Primitive = "Primitive"
     ShadowExtension = "ShadowExtension"
-    ToBeDeleted = "ToBeDeleted"
     add = "add"
     archive = "archive"
     enumeration = "enumeration"
@@ -6822,102 +6821,10 @@ class ImpedanceLossTest(TransformerTest):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.ShadowExtension)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class NoLoadTest(TransformerTest):
-    '''
-    No-load test results determine core admittance parameters. They include
-    exciting current and core loss measurements from applying voltage to one
-    winding. The excitation may be positive sequence or zero sequence. The
-    test may be repeated at different voltages to measure saturation.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'AssetInfo'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.ToBeDeleted)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class OpenCircuitTest(TransformerTest):
-    '''
-    Open-circuit test results verify winding turn ratios and phase shifts.
-    They include induced voltage and phase shift measurements on open-circuit
-    windings, with voltage applied to the energised end. For three-phase windings,
-    the excitation can be a positive sequence (the default) or a zero sequence.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'AssetInfo'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.GridAPPSD)
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
 class RatioPolarityTest(TransformerTest):
-    '''
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://gridappsd.org/CIM/extension#'
-    @property
-    def __package__(self):
-        return 'AssetEXT'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.ToBeDeleted)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class ShortCircuitTest(TransformerTest):
-    '''
-    Short-circuit test results determine mesh impedance parameters. They include
-    load losses and leakage impedances. For three-phase windings, the excitation
-    can be a positive sequence (the default) or a zero sequence. There shall
-    be at least one grounded winding.
-    '''
-
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'AssetInfo'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.GridAPPSD)
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class ShortCircuitWithstandTest(TransformerTest):
     '''
     '''
 
@@ -7222,6 +7129,45 @@ class OperationalLimitSet(IdentifiedObject):
     @property
     def __package__(self):
         return 'OperationalLimits'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.ShadowExtension)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class PowerSystemResource(IdentifiedObject):
+    '''
+    A power system resource (PSR) can be an item of equipment such as a switch,
+    an equipment container containing many individual items of equipment such
+    as a substation, or an organisational entity such as sub-control area.
+    Power system resources can have measurements associated.
+    '''
+
+    AssetDatasheet: Optional[AssetInfo] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['ShadowExtension'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'AssetInfo.PowerSystemResources',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Datasheet information for this power system resource.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'CoreEXT'
     @property
     def __minOccurs__(self):
         return '0'
@@ -8193,44 +8139,6 @@ class MeterInfo(Identity):
     @property
     def __package__(self):
         return 'AssetInfo'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.ShadowExtension)
-@dataclass(repr=False, eq=False)
-class PowerSystemResource(Identity):
-    '''
-    A power system resource (PSR) can be an item of equipment such as a switch,
-    an equipment container containing many individual items of equipment such
-    as a substation, or an organisational entity such as sub-control area.
-    Power system resources can have measurements associated.
-    '''
-
-    AssetDatasheet: Optional[AssetInfo] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': ['ShadowExtension'],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'AssetInfo.PowerSystemResources',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': True,
-        })
-    '''
-    Datasheet information for this power system resource.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'CoreEXT'
     @property
     def __minOccurs__(self):
         return '0'

@@ -636,9 +636,6 @@
     "cim:TapChangerTablePoint.x": {
       "@type": "xsd:float"
     },
-    "cim:TapSchedule.TapChanger": {
-      "@type": "@id"
-    },
     "cim:VoltageControlFunction.targetValue": {
       "@type": "xsd:float"
     },

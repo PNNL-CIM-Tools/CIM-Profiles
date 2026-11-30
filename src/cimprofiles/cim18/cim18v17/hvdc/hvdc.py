@@ -161,6 +161,28 @@ class ACDCTerminal(IdentifiedObject):
     nodes.
     '''
 
+    connected: Optional[bool] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    The connected status is related to a bus-branch model and the topological
+    node to terminal relation. True implies the terminal is connected to
+    the related topological node and false implies it is not.
+    In a bus-branch model, the connected status is used to tell if equipment
+    is disconnected without having to change the connectivity described
+    by the topological node to terminal relation. A valid case is that
+    conducting equipment can be connected in one end and open in the other.
+    In particular for an AC line segment, where the reactive line charging
+    can be significant, this is a relevant case.
+    '''
+    
     sequenceNumber: Optional[int] = field(
         default=None,
         metadata={
@@ -444,6 +466,21 @@ class ACPointOfCommonCoupling(IdentifiedObject):
     system (IEC 60633).
     '''
 
+    ConnectivityNode: Optional[ConnectivityNode] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': ['ShadowExtension'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'ConnectivityNode.ACPointOfCommonCoupling',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Connectivity node which is a point of common coupling AC.
+    '''
+    
     DCConverterUnit: Optional[DCConverterUnit] = field(
         default=None,
         metadata={
@@ -453,7 +490,7 @@ class ACPointOfCommonCoupling(IdentifiedObject):
         'maxOccurs': '1',
         'inverse': 'DCConverterUnit.ACPointOfCommonCoupling',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': False,
+        'serialize': True,
         })
     '''
     DC converter unit that has AC point of common coupling.
@@ -1056,6 +1093,304 @@ class DCTopologicalNode(IdentifiedObject):
     def __maxOccurs__(self):
         return 'unbounded'
     
+@dataclass(repr=False, eq=False)
+class DynamicsFunctionBlock(IdentifiedObject):
+    '''
+    Abstract parent class for all Dynamics function blocks.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'StandardModels'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@dataclass(repr=False, eq=False)
+class HVDCDynamics(DynamicsFunctionBlock):
+    '''
+    HVDC whose behaviour is described by reference to a standard model <font
+    color="#0f0f0f">or by definition of a user-defined model.</font>
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'HVDCDynamics'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class CSCDynamics(HVDCDynamics):
+    '''
+    CSC function block whose behaviour is described by reference to a standard
+    model <font color="#0f0f0f">or by definition of a user-defined model.</font>
+    '''
+
+    CSConverter: Optional[CsConverter] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'CsConverter.CSCDynamics',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Current source converter to which current source converter dynamics
+    model applies.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'HVDCDynamics'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class HVDCInterconnectionDynamics(HVDCDynamics):
+    '''
+    HVDC interconnection function block whose behaviour is described by reference
+    to a standard model <font color="#0f0f0f">or by definition of a user-defined
+    model.</font>
+    '''
+
+    DCEquipmentContainer: list[DCEquipmentContainer] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'DCEquipmentContainer.HVDCInterconnectionDynamics',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    DC equipment container to which HVDC interconnection dynamics model
+    applies.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'HVDCDynamics'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class VSCDynamics(HVDCDynamics):
+    '''
+    VSC function block whose behaviour is described by reference to a standard
+    model <font color="#0f0f0f">or by definition of a user-defined model.</font>
+    '''
+
+    VsConverter: Optional[VsConverter] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'VsConverter.VSCDynamics',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    Voltage source converter to which voltage source converter dynamics
+    model applies.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'HVDCDynamics'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@dataclass(repr=False, eq=False)
+class FunctionBlock(IdentifiedObject):
+    '''
+    Function block is a function described as a set of elementary blocks. The
+    blocks describe the function between input variables and output variables.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Control'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class DCCurrentControlFunction(FunctionBlock):
+    '''
+    DC current control function is a function block that calculates the operating
+    point of the controlled equipment to achieve the target current.
+    '''
+
+    droop: Optional[ PU ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Droop constant. The pu value is obtained as D [kV/MW] x Sb / Ubdc.
+    The attribute shall be a positive value.
+    '''
+    
+    droopCompensation: Optional[ Resistance ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Compensation constant. Used to compensate for voltage drop when controlling
+    voltage at a distant bus. The attribute shall be a positive value.
+    '''
+    
+    targetValue: Optional[ CurrentFlow ] = field(
+        default=None,
+        metadata={
+        'type': 'Attribute',
+        'stereotypes': ['Attribute'],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Target value for the current that the control function is calculating
+    to achieve by adjusting the operational setting to the controlled equipment.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Control'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class DCVoltageControlFunction(FunctionBlock):
+    '''
+    DC voltage control function is a function block that calculate the operating
+    point of the controlled equipment to achieve the target voltage.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Control'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class FunctionInputVariable(IdentifiedObject):
+    '''
+    Functional input variable defines the domain of the function.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Control'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class FunctionOutputVariable(IdentifiedObject):
+    '''
+    Functional output variable defines the codomain of the function.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Control'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
 @stereotype(CIMStereotype.OfAggregate)
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
@@ -1085,44 +1420,6 @@ class GeographicalRegion(IdentifiedObject):
     @property
     def __package__(self):
         return 'Core'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class HVDCInterconnectionDynamics(IdentifiedObject):
-    '''
-    HVDC interconnection function block whose behaviour is described by reference
-    to a standard model <font color="#0f0f0f">or by definition of a user-defined
-    model.</font>
-    '''
-
-    DCEquipmentContainer: list[DCEquipmentContainer] = field(
-        default_factory=list,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': 'unbounded',
-        'inverse': 'DCEquipmentContainer.HVDCInterconnectionDynamics',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': False,
-        })
-    '''
-    DC equipment container to which HVDC interconnection dynamics model
-    applies.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'HVDCDynamics'
     @property
     def __minOccurs__(self):
         return '0'
@@ -1325,7 +1622,7 @@ class PowerSchedule(IdentifiedObject):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -1339,7 +1636,7 @@ class PowerSchedule(IdentifiedObject):
         default=None,
         metadata={
         'type': 'Attribute',
-        'stereotypes': ['NC', 'enumeration', 'Attribute'],
+        'stereotypes': ['enumeration', 'NC', 'Attribute'],
         'minOccurs': '0',
         'maxOccurs': '1',
         'namespace': 'http://entsoe.eu/ns/nc#',
@@ -1422,6 +1719,21 @@ class ConnectivityNodeContainer(PowerSystemResource):
     nodes.
     '''
 
+    ConnectivityNodes: list[ConnectivityNode] = field(
+        default_factory=list,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': 'unbounded',
+        'inverse': 'ConnectivityNode.ConnectivityNodeContainer',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    Connectivity nodes which belong to this connectivity node container.
+    '''
+    
     @property
     def __namespace__(self):
         return 'http://cim.ucaiug.io/cim101/draft#'
@@ -2408,9 +2720,66 @@ class MonopolarDCSystem(DCSystem):
     def __maxOccurs__(self):
         return 'unbounded'
     
+@dataclass(repr=False, eq=False)
+class DirectCurrentEquipmentController(PowerSystemResource):
+    '''
+    Direct current equipment controller used to control different parts of
+    the hierarchical structure of the DC control system defined by IEC 60633.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Control'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class DirectCurrentBipoleController(PowerSystemResource):
+class ACDCConverterController(DirectCurrentEquipmentController):
+    '''
+    ACDC converter unit control. According to IEC 60633, it is the control
+    system used for the controlling, monitoring and protection of a single
+    converter unit.
+    '''
+
+    ACDCConverter: Optional[ACDCConverter] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'ACDCConverter.ACDCConverterController',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    ACDC converter controlled by the direct current controller.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Control'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class DirectCurrentBipoleController(DirectCurrentEquipmentController):
     '''
     DC system bipole control that is the control system of a bipole in accordance
     with IEC 60633.
@@ -2461,7 +2830,7 @@ class DirectCurrentBipoleController(PowerSystemResource):
     
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class DirectCurrentMasterController(PowerSystemResource):
+class DirectCurrentMasterController(DirectCurrentEquipmentController):
     '''
     Direct current system control is a control system which governs the operation
     of an entire DC system consisting of more than one DC substation and performs
@@ -2539,7 +2908,7 @@ class DirectCurrentMasterController(PowerSystemResource):
     
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class DirectCurrentPoleController(PowerSystemResource):
+class DirectCurrentPoleController(DirectCurrentEquipmentController):
     '''
     DC system pole control, which is the control system of a pole in accordance
     with IEC 60633.
@@ -2603,9 +2972,30 @@ class DirectCurrentPoleController(PowerSystemResource):
     def __maxOccurs__(self):
         return 'unbounded'
     
+@dataclass(repr=False, eq=False)
+class DirectCurrentSubstationController(DirectCurrentEquipmentController):
+    '''
+    Control system used for the controlling, monitoring and protection within
+    a DC substation (IEC 60633). A DC substation control may be implemented
+    at the bipole and/or pole level and may be referred to as local control.
+    '''
+
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Control'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class DirectCurrentSubstationBipoleController(PowerSystemResource):
+class DirectCurrentSubstationBipoleController(DirectCurrentSubstationController):
     '''
     Control system of a substation bipole (IEC 60633).
     '''
@@ -2640,7 +3030,7 @@ class DirectCurrentSubstationBipoleController(PowerSystemResource):
     
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
-class DirectCurrentSubstationPoleController(PowerSystemResource):
+class DirectCurrentSubstationPoleController(DirectCurrentSubstationController):
     '''
     Control system of a substation pole (IEC 60633).
     '''
@@ -3068,6 +3458,21 @@ class ACDCConverter(Equipment):
     converter terminals.
     '''
     
+    ACDCConverterController: Optional[ACDCConverterController] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'ACDCConverterController.ACDCConverter',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Direct current controller which controls the ACDC converter.
+    '''
+    
     PccTerminal: Optional[Terminal] = field(
         default=None,
         metadata={
@@ -3347,6 +3752,22 @@ class CsConverter(ACDCConverter):
     '''
     DC current target value. It is converter's control variable used in
     power flow. The attribute shall be a positive value.
+    '''
+    
+    CSCDynamics: Optional[CSCDynamics] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'CSCDynamics.CSConverter',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Current source converter dynamics model used to describe dynamic behaviour
+    of this converter.
     '''
     
     @property
@@ -4882,43 +5303,6 @@ class TopologicalNode(IdentifiedObject):
     def __maxOccurs__(self):
         return 'unbounded'
     
-@stereotype(CIMStereotype.Concrete)
-@dataclass(repr=False, eq=False)
-class VSCDynamics(IdentifiedObject):
-    '''
-    VSC function block whose behaviour is described by reference to a standard
-    model <font color="#0f0f0f">or by definition of a user-defined model.</font>
-    '''
-
-    VsConverter: Optional[VsConverter] = field(
-        default=None,
-        metadata={
-        'type': 'Association',
-        'stereotypes': [],
-        'minOccurs': '0',
-        'maxOccurs': '1',
-        'inverse': 'VsConverter.VSCDynamics',
-        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
-        'serialize': False,
-        })
-    '''
-    Voltage source converter to which voltage source converter dynamics
-    model applies.
-    '''
-    
-    @property
-    def __namespace__(self):
-        return 'http://cim.ucaiug.io/cim101/draft#'
-    @property
-    def __package__(self):
-        return 'HVDCDynamics'
-    @property
-    def __minOccurs__(self):
-        return '0'
-    @property
-    def __maxOccurs__(self):
-        return 'unbounded'
-    
 @stereotype(CIMStereotype.NC)
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
@@ -5007,6 +5391,58 @@ class VsConverterSchedule(IdentifiedObject):
     def __maxOccurs__(self):
         return 'unbounded'
     
+@stereotype(CIMStereotype.ShadowExtension)
+@stereotype(CIMStereotype.Concrete)
+@dataclass(repr=False, eq=False)
+class ConnectivityNode(Identity):
+    '''
+    Connectivity nodes are points where terminals of AC conducting equipment
+    are connected together with zero impedance.
+    '''
+
+    ACPointOfCommonCoupling: Optional[ACPointOfCommonCoupling] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'ACPointOfCommonCoupling.ConnectivityNode',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': False,
+        })
+    '''
+    Identifies this ConnectivityNode as a point of common coupling AC.
+    '''
+    
+    ConnectivityNodeContainer: Optional[ConnectivityNodeContainer] = field(
+        default=None,
+        metadata={
+        'type': 'Association',
+        'stereotypes': [],
+        'minOccurs': '0',
+        'maxOccurs': '1',
+        'inverse': 'ConnectivityNodeContainer.ConnectivityNodes',
+        'namespace': 'http://cim.ucaiug.io/cim101/draft#',
+        'serialize': True,
+        })
+    '''
+    Container of this connectivity node.
+    '''
+    
+    @property
+    def __namespace__(self):
+        return 'http://cim.ucaiug.io/cim101/draft#'
+    @property
+    def __package__(self):
+        return 'Core'
+    @property
+    def __minOccurs__(self):
+        return '0'
+    @property
+    def __maxOccurs__(self):
+        return 'unbounded'
+    
 @stereotype(CIMStereotype.Concrete)
 @dataclass(repr=False, eq=False)
 class CurveData(Identity):
@@ -5080,7 +5516,7 @@ class CurveData(Identity):
         metadata={
         'type': 'Association',
         'stereotypes': ['OfAggregate'],
-        'minOccurs': '0',
+        'minOccurs': '1',
         'maxOccurs': '1',
         'inverse': 'Curve.CurveDatas',
         'namespace': 'http://cim.ucaiug.io/cim101/draft#',

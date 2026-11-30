@@ -4,7 +4,6 @@
     "adms": "http://www.w3.org/ns/adms#",
     "dcat": "http://www.w3.org/ns/dcat#",
     "dcterms": "http://purl.org/dc/terms/",
-    "eu": "http://iec.ch/TC57/CIM100-European#",
     "eumd": "https://cim4.eu/ns/Metadata-European#",
     "gad": "http://gridappsd.org/CIM/extension#",
     "md": "http://iec.ch/TC57/61970-552/ModelDescription/1#",
@@ -48,19 +47,7 @@
     "gad:BoundaryModel.DefinedBoundary": {
       "@type": "@id"
     },
-    "eu:BoundaryPoint.ConnectivityNode": {
-      "@type": "@id"
-    },
-    "eu:BoundaryPoint.isDirectCurrent": {
-      "@type": "xsd:boolean"
-    },
-    "eu:BoundaryPoint.isExcludedFromAreaInterchange": {
-      "@type": "xsd:boolean"
-    },
     "dcat:Catalog": {
-      "@type": "@id"
-    },
-    "cim:ConnectivityNode.ConnectivityNodeContainer": {
       "@type": "@id"
     },
     "dcat:Dataset": {
@@ -73,9 +60,6 @@
       "@type": "@id"
     },
     "gad:EquivalentModel.JoinedBoundaryModels": {
-      "@type": "@id"
-    },
-    "gad:Frame.Location": {
       "@type": "@id"
     },
     "gad:Frame.ModelAuthority": {

@@ -1543,7 +1543,7 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>MulticoreCablePosition</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#MulticoreCablePosition"/>
-    <rdfs:subClassOf rdf:resource="#ConductorPosition"/>
+    <rdfs:subClassOf rdf:resource="#ConductorGroupPosition"/>
   </rdf:Description>
   <rdf:Description rdf:about="#Package_Base">
     <rdfs:label>Base</rdfs:label>
