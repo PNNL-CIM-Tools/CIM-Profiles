@@ -498,6 +498,24 @@
     "cim:TapChanger.normalStep": {
       "@type": "xsd:integer"
     },
+    "cim:TapChangerTablePoint.b": {
+      "@type": "xsd:float"
+    },
+    "cim:TapChangerTablePoint.g": {
+      "@type": "xsd:float"
+    },
+    "cim:TapChangerTablePoint.r": {
+      "@type": "xsd:float"
+    },
+    "cim:TapChangerTablePoint.ratio": {
+      "@type": "xsd:float"
+    },
+    "cim:TapChangerTablePoint.step": {
+      "@type": "xsd:integer"
+    },
+    "cim:TapChangerTablePoint.x": {
+      "@type": "xsd:float"
+    },
     "cim:TransformerCore.b": {
       "@type": "xsd:float"
     },

@@ -27,27 +27,71 @@
     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
   xml:base="http://www.gridappsd.org/vfm" > 
-  <rdf:Description rdf:nodeID="X33X8b848acXa3X1a229a48425Xa3X-7fe1">
+  <rdf:Description rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7ff4">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="X33X8b848acXa3X1a229a48425Xa3X-7fe2"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#TapChanger.neutralU"/>
+    <owl:allValuesFrom rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7ff5"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#TapChangerTablePoint.x"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="X33X8b848acXa3X1a229a48425Xa3X-7fe2">
+  <rdf:Description rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7ff5">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
     <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <rdfs:label>neutralU</rdfs:label>
-    <owl:equivalentClass rdf:resource="http://cim.ucaiug.io/cim101/draft#Voltage"/>
+    <rdfs:label>x</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://cim.ucaiug.io/cim101/draft#PerCent"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="X33X8b848acXa3X1a229a48425Xa3X-7fe3">
+  <rdf:Description rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7ff6">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:allValuesFrom rdf:nodeID="X33X8b848acXa3X1a229a48425Xa3X-7fe4"/>
-    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#TapChanger.neutralStep"/>
+    <owl:allValuesFrom rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7ff7"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#TapChangerTablePoint.step"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="X33X8b848acXa3X1a229a48425Xa3X-7fe4">
+  <rdf:Description rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7ff7">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
     <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <rdfs:label>neutralStep</rdfs:label>
+    <rdfs:label>step</rdfs:label>
     <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7ff8">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7ff9"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#TapChangerTablePoint.ratio"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7ff9">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <rdfs:label>ratio</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7ffa">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7ffb"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#TapChangerTablePoint.r"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7ffb">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <rdfs:label>r</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://cim.ucaiug.io/cim101/draft#PerCent"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7ffc">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7ffd"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#TapChangerTablePoint.g"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7ffd">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <rdfs:label>g</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://cim.ucaiug.io/cim101/draft#PerCent"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7ffe">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7fff"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#TapChangerTablePoint.b"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7fff">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <rdfs:label>b</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://cim.ucaiug.io/cim101/draft#PerCent"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7cdb">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -2237,6 +2281,28 @@
     <rdf:first rdf:resource="http://cim.ucaiug.io/cim101/draft#WireUsageKind.other"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
+  <rdf:Description rdf:nodeID="X33X8b848acXa3X1a229a48425Xa3X-7fe1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="X33X8b848acXa3X1a229a48425Xa3X-7fe2"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#TapChanger.neutralU"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="X33X8b848acXa3X1a229a48425Xa3X-7fe2">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <rdfs:label>neutralU</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://cim.ucaiug.io/cim101/draft#Voltage"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="X33X8b848acXa3X1a229a48425Xa3X-7fe3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:nodeID="X33X8b848acXa3X1a229a48425Xa3X-7fe4"/>
+    <owl:onProperty rdf:resource="http://cim.ucaiug.io/cim101/draft#TapChanger.neutralStep"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="X33X8b848acXa3X1a229a48425Xa3X-7fe4">
+    <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#attribute"/>
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <rdfs:label>neutralStep</rdfs:label>
+    <owl:equivalentClass rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
   <rdf:Description rdf:nodeID="X33X8b848acXa3X1a229a48425Xa3X-7fe5">
     <rdf:first rdf:resource="#PhaseTapChangerTable"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
@@ -3092,6 +3158,7 @@
     <rdfs:subClassOf rdf:nodeID="X33X8b848acXa3X1a229a48425Xa3X-7fe9"/>
     <rdfs:subClassOf rdf:nodeID="X33X8b848acXa3X1a229a48425Xa3X-7feb"/>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#PhaseTapChangerTablePoint"/>
+    <rdfs:subClassOf rdf:resource="#TapChangerTablePoint"/>
   </rdf:Description>
   <rdf:Description rdf:about="#PhaseTapChangerTabular">
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#concrete"/>
@@ -3369,13 +3436,23 @@
     <uml:hasStereotype rdf:resource="http://langdale.com.au/2005/UML#shadowextension"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label>TapChanger</rdfs:label>
-    <rdfs:subClassOf rdf:nodeID="X33X8b848acXa3X1a229a48425Xa3X-7fe1"/>
-    <rdfs:subClassOf rdf:nodeID="X33X8b848acXa3X1a229a48425Xa3X-7fe3"/>
     <rdfs:subClassOf rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7e5c"/>
     <rdfs:subClassOf rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7e6c"/>
     <rdfs:subClassOf rdf:nodeID="X23Xa6568e4Xa3X1a223fdf350Xa3X-7ef0"/>
+    <rdfs:subClassOf rdf:nodeID="X33X8b848acXa3X1a229a48425Xa3X-7fe1"/>
+    <rdfs:subClassOf rdf:nodeID="X33X8b848acXa3X1a229a48425Xa3X-7fe3"/>
     <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#TapChanger"/>
     <rdfs:subClassOf rdf:resource="#PowerSystemResource"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#TapChangerTablePoint">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7ff4"/>
+    <rdfs:subClassOf rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7ff6"/>
+    <rdfs:subClassOf rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7ff8"/>
+    <rdfs:subClassOf rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7ffa"/>
+    <rdfs:subClassOf rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7ffc"/>
+    <rdfs:subClassOf rdf:nodeID="X63X8ef6efbXa3X1a229cba687Xa3X-7ffe"/>
+    <rdfs:subClassOf rdf:resource="http://cim.ucaiug.io/cim101/draft#TapChangerTablePoint"/>
   </rdf:Description>
   <rdf:Description rdf:about="#Temperature">
     <rdfs:label>Temperature</rdfs:label>
